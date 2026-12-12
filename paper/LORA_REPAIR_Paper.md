@@ -62,7 +62,7 @@ $$\min_{D} \; \|D - \Delta W_l\|_F^2 + \alpha \, \mathrm{tr}\!\left(D \tilde{\Si
 * **Phase 1B（実データ Text-to-SQL × 2 バックボーン × 非 Wikipedia 共分散）**:
   * **専門タスク**: `b-mc2/sql-create-context`（1,200 学習 / Val 50 / Test 100）。各テスト問題の `CREATE TABLE` 文からインメモリ SQLite データベースを構築し、正解 SQL 内の文字列・数値リテラルをシードに含む決定論的合成レコードを各テーブル 10 行投入した上で、正解 SQL と予測 SQL の**実行結果完全一致（SQLite Execution Accuracy: `SQL_EX`）**で厳密評価（非 SQLite 構文時のみ正規化 SQL 文字列一致へフォールバック）。また専門能力の維持評価として、全体保持率に加え **LoRA 獲得性能保持率** $R_{\text{gain}} = (S_{\text{repaired}} - S_{\text{base}}) / (S_{\text{broken}} - S_{\text{base}})$ を算出。
   * **完全非 Wikipedia 共分散**: `tatsu-lab/alpaca` の未ラベル一般指示プロンプト 128 件（Wikipedia・SQuAD 一切不使用）。
-  * **汎用評価 3 軸 ＋ `ForgettingRate`**: `HotpotQA`（Val 40 / Test 60, `F1>=0.5` 基準）、`MMLU`（`n=120`, 4 択）、`GSM8K`（`n=40`, 多段階数学生成）。問題単位忘却率は $\mathrm{FR} = \frac{\#(\text{Base正答かつAdapter誤答})}{\#(\text{Base正答})}$。
+  * **汎用評価 3 軸 ＋ `ForgettingRate`**: `HotpotQA`（Val 40 / Test 60, `F1>=0.5` 基準）、`MMLU`（`n=120`, 4 択）、`GSM8K`（`n=40`, 多段階数学生成）。問題単位忘却率は $\mathrm{FR} = \frac{N(\text{Base正答かつAdapter誤答})}{N(\text{Base正答})}$。
 * **統計検定**: 10,000 回 Paired Bootstrap（95% CI・両側 $p$ 値）。
 
 ---
