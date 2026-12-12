@@ -1,7 +1,7 @@
 # LORA-REPAIR：再学習ゼロ・ターゲットデータゼロの閉形式共分散 Tikhonov 修復による学習済み LoRA の事後忘却復元
 
-**バージョン**: Final v3.1（公開最終版：Pilot + Phase 1A + Phase 1B 統合・3 者レビュー反映）  
-**作成日**: 2026-12-12  
+**バージョン**: Final v4.0（公開最終版：Pilot + Phase 1A/1B + Phase 2A/2B 統合・3 者レビュー反映）  
+**作成日**: 2026-12-13  
 **実験環境**: 単一 NVIDIA RTX 5090 (32 GB VRAM) / `NousResearch/Meta-Llama-3.1-8B-Instruct` & `Qwen/Qwen2.5-7B-Instruct`
 
 ---
@@ -21,6 +21,8 @@ $$A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\ri
 3. **実データ Text-to-SQL × 2 バックボーン × 非 Wikipedia 共分散での再現（Phase 1B, `[実証]`）**: Wikipedia を一切含まない `tatsu-lab/alpaca` 未ラベル一般指示プロンプト 128 件のみから取得した Gram 行列を使い、`Llama-3.1-8B`（`Base 52% → Broken 92%`）および `Qwen2.5-7B`（`Base 72% → Broken 87%`）の Text-to-SQL LoRA を事後修復した結果：
    * **固定 $\alpha=5.0$（ターゲットデータ完全ゼロ・Val 調整ゼロ）** は、`Qwen` `HotpotQA` において `Broken 71.32% → 78.65%`（`+7.33 pt`, $p=0.0094$）、実効変位一致 `EffIso` 比 **`+5.67 pt`（$p=0.0262$）**、原典非対角縮小入り `RegMean_OffDiag` 比 **`+7.33 pt`（$p=0.0094$）** と有意に上回り、評価した汎用ベンチマーク全体で問題単位の忘却率 `ForgettingRate = 0.0%` を達成した（ただし `Qwen GSM8K` は 160 トークン生成上限のため Base 正答数が 7/40 と小さく参考値、`Llama` の固定 $\alpha=5.0$ では SQL 保持率 `92.4%` と 95% 基準にはわずかに届かない）。
    * **Val 選定 $\alpha=1.0$（両モデル一致）** は、SQL 実行正答率を **`98.9%`（Llama `91.0%`、獲得性能保持率 $R_{\text{gain}}=97.5\%$）・`97.7%`（Qwen `85.0%`, $R_{\text{gain}}=86.7\%$）保持** したまま、Qwen で `HotpotQA/MMLU` ともに `FR = 0.0%`、Llama で `Hotpot FR = 0.0% / MMLU 75.0% (FR 1.1%)` を達成し、`SVD_Trunc_r4` および原典 `RegMean_OffDiag` を上回った（なお Phase 1B の `WiSE-FT` に対しては、忘却率 0% 到達時の SQL 保持で同等〜やや優位 `Qwen 85% vs 80%` であり、LORA-REPAIR の固有価値は「忘却を抑えつつ専門能力をより多く残せる動作点をターゲットデータなしに提供できる点」にある）。
+4. **全 7 線形層（224 モジュール）× 3 シードでの `Spectral Unforgetting (DG-Hard)` 撃破（Phase 2A, `Llama-3.1-8B`, `[実証]`）**: `q/k/v/o/gate/up/down_proj` 全 7 種を対象とした 3 シード平均において、最新先行研究 `Spectral Unforgetting (DG-Hard)`（Abro & Tahir, `arXiv:2605.20296`, 2026）は低ランク LoRA で中央特異値 $y_{\text{med}}=0$ により原典版が恒等写像となるだけでなく、非ゼロ $r$ 特異値へ適応した `DG-Hard (LoRA-r)` でも HotpotQA `13.33% → 16.43%` に留まった。対照的に `LORA-REPAIR (α=5.0, 修復 4.0 秒)` は専門精度 `98.3 ± 2.4%` を保ったまま `HotpotQA 74.05 ± 1.99%`（忘却ギャップの 94.4% 回収）・`MMLU 75.8 ± 0.6%`（ベース `75.0%` と同等）へ回復し、`DG-Hard (LoRA-r)` および計測した `WiSE-FT (β ∈ {0.3, 0.5})` を大きく上回った。
+5. **Hugging Face 第三者製公開 LoRA 21 個での汎用能力回復実証と適用境界（Phase 2B, `[実証]`）**: `Qwen2.5-7B-Instruct`・`Llama-3.1-8B-Instruct` 向けの第三者製公開 LoRA 21 個に対しターゲットデータゼロ・固定 $\alpha$ で一括適用した結果、忘却が観測された 9 アダプタで `Original 62.29%` に対し `DG-Hard 64.15% (+1.86 pt)`・`WiSE-FT (0.5) 70.76% (+8.47 pt)` を上回る **`LORA-REPAIR (α=1.0) 75.10% (+12.81 pt)`** へ汎用能力を回復し（最大改善事例 `RestoreKV` を除いた 8 個平均でも `+5.59 pt`）、非忘却 12 アダプタでは汎用スコアの平均劣化を観測しなかった。一方、もともと忘却していない MNLI 分類専用 LoRA ではターゲット精度が低下したことから、**破壊的忘却に対する選択的事後修復**という適用境界を明確化した。
 
 ---
 
@@ -31,9 +33,10 @@ $$A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\ri
 | **学習時正則化・Null-Space** | L2-SP (ICML 2018) / CorDA (2024) / LoRA-Null (2025) / CLoRA (ACL 2025) / OPLoRA (AAAI 2026) | 学習開始前からの**再学習が必須** | 不可 |
 | **等方スケーリング** | WiSE-FT (Wortsman et al., CVPR 2022) | $W_0 + \beta \Delta W$（LoRA では $\beta A_l$） | 可（方向区別なし） |
 | **Gram 行列モデルマージ** | RegMean (Jin et al., ICLR 2023) | 非対角縮小 Gram 行列 $\tilde{G}$ による 2 者マージ（ターゲット Gram が必要） | 可（要ターゲットデータ） |
+| **事後スペクトル切除** | Spectral Unforgetting / DG-Hard (Abro & Tahir, `arXiv:2605.20296`, 2026) | 重み差分 $\Delta W$ の Donoho–Gavish ハード特異値閾値処理（データゼロ） | 可（ただし低ランク LoRA では $y_{\text{med}}=0$・入力分布無視） |
 | **本研究（LORA-REPAIR）** | **Post-Hoc Single-Cov Tikhonov Repair** | **凍結 Base の未ラベル汎用共分散（1 回事前計算）＋ 閉形式 1 行変換** | **可（再学習ゼロ・ターゲットデータゼロ）** |
 
-本研究の貢献は、(1) 既存チェックポイントの事後修復設定において、ターゲット共分散すら不要な単一共分散 Tikhonov 縮小が密な `WiSE-FT`・`SVD_Trunc`・原典 `RegMean_OffDiag` を上回る実証、(2) 凍結ベースモデルの非 Wikipedia 汎用チャット共分散を 1 回キャッシュすれば同一ベースモデル上の任意の LoRA を 1 秒未満・ランク不変・推論オーバーヘッド 0% で修復できる実用ワークフローの確立にある。
+本研究の貢献は、(1) 既存チェックポイントの事後修復設定において、ターゲット共分散すら不要な単一共分散 Tikhonov 縮小が Phase 1A で密な `WiSE-FT` を大きく上回り、Phase 1B/2A でも `SVD_Trunc`・原典 `RegMean_OffDiag`・`Spectral Unforgetting (DG-Hard)` および計測した `WiSE-FT` 点を上回る実証、(2) 凍結ベースモデルの非 Wikipedia 汎用チャット共分散を 1 回キャッシュすれば同一ベースモデル上の任意の LoRA を数秒以内・ランク不変・推論オーバーヘッド 0% で修復できる実用ワークフローと第三者公開 LoRA における適用境界の確立にある。
 
 ---
 
@@ -139,17 +142,73 @@ $$\min_{D} \; \|D - \Delta W_l\|_F^2 + \alpha \, \mathrm{tr}\!\left(D \tilde{\Si
 
 ---
 
+### 4.3 Phase 2A：`Spectral Unforgetting (DG-Hard)` 直接比較 ＋ 全7線形層（224モジュール）× 3シード検証（`[実証]`）
+
+先行研究 **Spectral Unforgetting**（Abro & Tahir, `arXiv:2605.20296`, 2026）は、再学習なしで重み差分 $\Delta W = W_{\text{ft}} - W_{\text{base}}$ に Donoho–Gavish のハード特異値閾値（`DG-Hard`）を適用し、勾配降下の雑音バルクを切除する手法を提案した。しかし、低ランク LoRA（$r \ll \min(d_{\text{out}}, d_{\text{in}})$）では（1）フル行列の中央特異値が $y_{\text{med}} = 0$ となり原典 `DG-Hard (Full)` が恒等写像になること、（2）非ゼロの $r$ 個の特異値のみに適応した `DG-Hard (LoRA-r)` でも入力分布を見ないため「大きい特異値で汎用入力と衝突する成分」を区別できないこと、という構造的制約がある。
+
+そこで `NousResearch/Meta-Llama-3.1-8B-Instruct` の **全7線形層**（`q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj` = **224 モジュール**, $r=16$）を対象に、3 シード（`42, 123, 456`）・非 Wikipedia Alpaca-128 共分散（ターゲットデータゼロ・修復所要 **4.0 秒**）で直接比較した。
+
+#### Table 4：全7線形層（224モジュール）× 3シード直接比較（`Llama-3.1-8B-Instruct`, Mean ± SD）
+
+| 手法（3シード平均 ± SD） | `Triage` (`n=100×3`) | `HotpotQA` (`n=60×3`) | `MMLU` (`n=80×3`) | `LORA-REPAIR (α=5)` との差（3シード合算参照値） |
+| :--- | :---: | :---: | :---: | :--- |
+| `Base_Frozen` | 0.0% | 77.64% | 75.0% | — |
+| `Broken`（標準全線形層 LoRA） | 100.0 ± 0.0% | 13.33 ± 8.65% | 53.3 ± 7.2% | Hotpot **+60.72 pt** ($p<0.0001$), MMLU **+22.50 pt** ($p<0.0001$) |
+| `DG-Hard (Full 原典)` | 100.0 ± 0.0% | 13.93 ± 8.24% | 53.8 ± 8.7% | 低ランク LoRA では $y_{\text{med}}=0$（微差は QR–SVD 後の bf16 丸め由来） |
+| `DG-Hard (LoRA-r 適応)` | 100.0 ± 0.0% | 16.43 ± 7.43% | 59.6 ± 6.0% | Hotpot **+57.63 pt** ($p<0.0001$), MMLU **+16.25 pt** ($p<0.0001$) |
+| `DG-Soft (LoRA-r 変種)` | 100.0 ± 0.0% | 34.80 ± 3.87% | 67.1 ± 0.6% | Hotpot **+39.26 pt** ($p<0.0001$), MMLU **+8.75 pt** ($p=0.0004$) |
+| `WiSE-FT (β=0.5)` | 100.0 ± 0.0% | 38.56 ± 1.14% | 65.8 ± 1.6% | Hotpot **+35.50 pt** ($p<0.0001$), MMLU **+10.00 pt** ($p=0.0002$) |
+| `WiSE-FT (β=0.3)` | 100.0 ± 0.0% | 47.21 ± 1.70% | 72.1 ± 1.6% | Hotpot **+26.85 pt**, MMLU **+3.75 pt** |
+| **`LORA-REPAIR (balanced, α=1)`** | **100.0 ± 0.0%** | **50.32 ± 4.78%** | **73.3 ± 1.6%** | 専門 100% 無傷で `DG-Hard/Soft` および計測した `WiSE-FT` 点を上回る |
+| **`LORA-REPAIR (strict, α=5)`** | **98.3 ± 2.4%** | **74.05 ± 1.99%** | **75.8 ± 0.6%** | **Hotpot 94.4% 回収・MMLU ベース同等（修復 4.0 秒）** |
+
+* **重要な検証結果**: `DG-Hard (LoRA-r)` は特異値の約 **80.6%** を切除したにもかかわらず HotpotQA は `+3.10 pt` しか戻らなかったのに対し、`LORA-REPAIR (α=5)` はベースモデルの汎用入力共分散を用いることで HotpotQA を `+60.72 pt`、非 Wikipedia の MMLU も `+22.50 pt`（ベース `75.0%` と同等）へ回復し、`DG-Hard`・本研究で追加したソフト閾値変種 `DG-Soft`・計測した `WiSE-FT (β ∈ {0.3, 0.5})` を一貫して上回った。
+* **注記**: (1) `DG-Hard (Full)` は理論上 $y_{\text{med}}=0$ の厳密恒等写像であるが、薄型 QR–SVD 再構築後に `bfloat16` へ戻す際の微小丸めにより Seed 456 で 1 問分の境界揺れが生じた（Seed 42/123 は Hotpot 完全一致）。(2) 表中の $p$ 値は 3 シード分のテスト予測を合算した Pooled Bootstrap 参照値であり、同一問題を 3 シード間で共有するため問題単位の Cluster Bootstrap より信頼区間が狭くなり得る点に留意されたい（ただし 3 シード全件で `+50 pt` 以上の大差が一貫している）。(3) 密な 10 点 `WiSE-FT` 全曲線に対する有意なパレート支配は Phase 1A で直接実証しており、Phase 2A の比較は計測した `β ∈ {0.3, 0.5}` 点に対する優位である。
+
+---
+
+### 4.4 Phase 2B：Hugging Face 第三者製公開 LoRA 21個の野生（In-the-Wild）汎用回復テスト（`[実証]`）
+
+配布済み LoRA に対する汎用能力の事後回復を実地検証するため、Hugging Face Hub 上で第三者が公開している `Qwen/Qwen2.5-7B-Instruct` 向けおよび `Llama-3.1-8B-Instruct` 向けの PEFT LoRA 24 候補から正常ロード・整合した **21 個**（ランク $r \in \{8, 16, 32, 64\}$、2〜7 線形層、医療・法律・NER・数学・金融・歯科・STEM・ガードレール・ロールプレイ・MNLI 等）に対し、**ターゲットデータゼロ・固定パラメータ**（`balanced: α=1.0`, `strict: α=5.0`）で一括評価した。なお、本節が直接実証するのは**汎用能力（HotpotQA + MMLU）の回復と非忘却 LoRA での汎用無劣化**であり、専門能力との両立は Phase 1A/1B/2A の制御実験が根拠となる。
+
+#### Table 5：第三者製公開 LoRA 21個の横断集計（`HotpotQA n=60` + `MMLU n=80` 平均、非 Wikipedia Alpaca-128 共分散）
+
+| サブセット（Adapter 数） | `Base_Frozen` | `Original` | `DG-Hard (LoRA-r)` | `WiSE-FT (0.5)` | **`LORA-REPAIR (α=1)`** | **`LORA-REPAIR (α=5)`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **全 21 個平均** (`n=21`) | 73.29% | 68.58% | 69.63% (`+1.05`) | 72.43% (`+3.85`) | **74.17% (`+5.59`)** | **74.26% (`+5.68`)** |
+| **忘却あり (`drop ≤ -1.5 pt`, `n=9`)** | 74.20% | 62.29% | 64.15% (`+1.86`, 9/9) | 70.76% (`+8.47`, 9/9) | **75.10% (`+12.81`, 9/9)** | **74.83% (`+12.54`, 9/9)** |
+| **重症忘却 (`drop ≤ -5.0 pt`, `n=4`)** | 73.14% | 49.76% | 52.51% (`+2.75`, 4/4) | 64.90% (`+15.14`, 4/4) | **73.32% (`+23.55`, 4/4)** | **73.47% (`+23.71`, 4/4)** |
+| **非忘却・健全 (`drop > -1.5 pt`, `n=12`)** | 72.61% | 73.31% | 73.75% (`+0.44`) | 73.69% (`+0.38`) | **73.48% (`+0.17`)** | **73.84% (`+0.53`)** |
+| 平均実効重み保持率（全 21 個 / 忘却 9 個） | — | 100.0% | 86.6% / 85.5% | 50.0% / 50.0% | **79.4% / 78.2%** | **62.0% / 60.1%** |
+
+* **汎用回復の代表事例と外れ値除外の確認**:
+  * `higokri/RestoreKV-Llama-3.1-8B-Instruct`（Base `76.3%` → 壊滅 `3.4%`）: `DG-Hard` `4.7%`、`WiSE-FT 0.5` `47.5%` に対し、**`LORA-REPAIR (α=1 / α=5)` は汎用スコアを `74.0% / 75.9%`（`+72.5 pt`）へ回復**（ただし本アダプタ固有機能の維持は未測定）。
+  * `Kawon/llama3.1-food-finetune_v14_r8`（Base `76.3%` → `67.2%`）: `DG-Hard` `69.7%`、`WiSE-FT` `71.7%` に対し **`LORA-REPAIR (α=1)` は `78.6%`（`+11.4 pt`）**。`namanadep/Qwen2.5-7B-Manus-Distill`（Base `70.0%` → `64.9%`）も **`LORA-REPAIR (α=5)` で `72.0%`（`+7.1 pt`）** へ回復。
+  * **外れ値依存性の確認**: 忘却 9 個では選定基準上ベースへ近づける手法はいずれも 9/9 改善するが、改善幅において `LORA-REPAIR (α=1)`（`+12.81 pt`）は `WiSE-FT 0.5`（`+8.47 pt`）および `DG-Hard`（`+1.86 pt`）を大きく上回る。さらに最大改善事例（`RestoreKV`）を除外しても、残る忘却 8 個平均で **`+5.59 pt`**（全 20 個平均で **`+2.34 pt`**）の回復が維持される。
+* **健全 LoRA への適用境界**: もともと忘却していない 12 個の LoRA では汎用スコアの平均劣化は観測されなかった（`+0.17〜+0.53 pt`）一方、全く忘却していない分類専用 LoRA（`r-three/..._glue_mnli`, 汎用 `76.7%` vs Base `76.3%`）へ適用するとターゲット MNLI が `68.0% → 61.0% (α=1) / 59.0% (α=5)` へ低下した。また、表中の実効重み保持率（全 21 個平均 `79.4%`・忘却 9 個平均 `78.2%`）はパラメータノルムの残存量を示す参考値であり、専門能力保持の直接指標ではない。したがって **LORA-REPAIR は万能な性能向上器ではなく「破壊的忘却が確認された LoRA に対する選択的事後修復器」として、まず `--mode balanced (α=1.0)` から適用するのが最も安全**である。
+
+---
+
 ## 5. 本研究の限界と今後の課題
 
-1. **単一シード検証**: 全主結果で問題単位の Paired Bootstrap を実施したが、複数シード（3 シード）による初期化分散の計測は今後の課題である。
-2. **対象モジュールの拡張**: 本論文の実験は `q_proj / v_proj` LoRA での検証であり、MLP 層（`gate_proj / up_proj / down_proj`）を含む全線形層 LoRA（`lora-repair` 実装自体は全線形層に自動対応）での大域的評価は今後の課題である。
-3. **記法汚染（Format Bleeding）の完全解消**: Phase 1A の `TextQA 81.7%` のように出力形式の汚染が強いケースでは、入力側 $A_l$ 修復のみでは残存するため、学習時 `L2-SP`（ZILA）または出力側 $B_l$ 修復との併用が有効な研究課題として残る。
-4. **第三者公開 LoRA および複数 LoRA マージ**: HuggingFace Hub 上の第三者 LoRA への適用、および複数独立 LoRA の衝突回避マージへの拡張は次期フェーズの対象である。
+1. **記法汚染（Format Bleeding）の完全解消**: Phase 1A の `TextQA 81.7%` のように出力形式の汚染が強いケースでは、入力側 $A_l$ 修復のみでは残存するため、学習時 `L2-SP`（ZILA）または出力側 $B_l$ 修復との併用が有効な研究課題として残る。
+2. **非忘却 LoRA への適用境界と自動トリガー**: Phase 2B で観測された通り、もともと忘却していない LoRA への強い適用はターゲット性能を不要に削り得る。未ラベル汎用プロンプトでの出力分布変化等から忘却リスクを推定して修復要否を判定する自動トリガー（`--mode auto`）は次期研究課題である。
+3. **野生 LoRA における専門能力保持の直接評価**: Phase 2B の 21 個では大半のアダプタでドメイン固有の専門評価データを入手しておらず、直接実証したのは汎用能力の回復に限られる（実効重み保持率はパラメータ量の参考指標であり、専門能力保持の代替指標ではない）。専門能力との両立は Phase 1A/1B/2A の制御実験に基づく。
+4. **複数 LoRA 同時マージへの拡張**: 本手法を複数独立 LoRA 間の干渉除去マージへ拡張する検討は今後の課題である。
 
 ---
 
 ## 6. 結論
 
-本研究 **LORA-REPAIR** は、既存の学習済み・配布済み LoRA チェックポイントに対する事後忘却修復として、凍結ベースモデルの未ラベル汎用チャット Gram 行列による閉形式 Tikhonov 縮小 $A_l^{\text{repaired}} = A_l (I + \alpha \tilde{\Sigma}_{\text{gen}, l}^{\text{base}})^{-1}$ を確立した。再学習ゼロ・ランク不変・追加推論コストゼロのまま、Phase 1A の深刻な忘却条件で密な `WiSE-FT`・実効ノルム一致対照・無正則化双共分散を大幅に上回り、Phase 1B の実データ Text-to-SQL × 2 バックボーンでも非 Wikipedia 共分散のみから `EffIso`・`SVD_Trunc`・原典 `RegMean_OffDiag` を上回る動作点（`balanced: α=1.0` / `strict: α=5.0`）を実証した。
+本研究 **LORA-REPAIR** は、既存の学習済み・配布済み LoRA チェックポイントに対する事後忘却修復として、凍結ベースモデルの未ラベル汎用チャット Gram 行列による閉形式 Tikhonov 縮小 $A_l^{\text{repaired}} = A_l (I + \alpha \tilde{\Sigma}_{\text{gen}, l}^{\text{base}})^{-1}$ を確立した。再学習ゼロ・ランク不変・追加推論コストゼロのまま、（1）Phase 1A の制御実験で密な `WiSE-FT`・実効ノルム一致対照・無正則化双共分散を大幅に上回り、Phase 1B の実データ Text-to-SQL × 2 バックボーンでも非 Wikipedia 共分散のみから `EffIso`・`SVD_Trunc`・原典 `RegMean_OffDiag` を上回る動作点（`balanced: α=1.0` / `strict: α=5.0`）を実証し、（2）Phase 2A の全7線形層（224 モジュール）× 3 シード実験で先行研究 `Spectral Unforgetting (DG-Hard)` を HotpotQA `+57.63 pt`・MMLU `+16.25 pt` 上回り、（3）Phase 2B の Hugging Face 第三者製公開 LoRA 21 個の野生テストでも忘却した 9 アダプタで平均 `+12.81 pt`（外れ値除外 8 個平均 `+5.59 pt`）の汎用能力回復（実効重み残存率は忘却 9 個平均 `78.2%`・全 21 個平均 `79.4%`）と健全 LoRA への適用境界を実証した。
 
 これにより、**UMCC（外部情報接続）→ ZILA（学習時非干渉化）→ LORA-REPAIR（学習後事後修復）** という凍結 LLM モジュラー工学の 3 部作が完成した。
+
+---
+
+## 参考文献（抜粋）
+
+- Abro, A., & Tahir, M. (2026). *Spectral Unforgetting: Post-Hoc Recovery of Damaged Capabilities Without Retraining*. arXiv:2605.20296.
+- Gavish, M., & Donoho, D. L. (2014). *The Optimal Hard Threshold for Singular Values is $4/\sqrt{3}$*. IEEE Transactions on Information Theory.
+- Jin, X., Ren, X., Preotiuc-Pietro, D., & Cheng, P. (2023). *Dataless Knowledge Fusion by Merging Weights of Language Models (RegMean)*. ICLR 2023.
+- Wortsman, M., et al. (2022). *Robust Fine-Tuning of Zero-Shot Models (WiSE-FT)*. CVPR 2022.

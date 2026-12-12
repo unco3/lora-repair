@@ -90,6 +90,28 @@ manifest = repair_peft_adapter(
 print(manifest)
 ```
 
+### 再現評価スクリプト（第三者製 Hugging Face LoRA）
+
+```bash
+# 任意の公開 PEFT LoRA に対し Original / DG-Hard / WiSE-FT / LORA-REPAIR を一括比較
+python examples/eval_wild_hf_lora.py \
+  --base-model NousResearch/Meta-Llama-3.1-8B-Instruct \
+  --adapter higokri/RestoreKV-Llama-3.1-8B-Instruct
+```
+
+---
+
+## Phase 2 実証結果（v0.2.0）：`Spectral Unforgetting (DG-Hard)` 比較 & 野生 HF LoRA 21個
+
+* **全7線形層（224モジュール）× 3シード (`Llama-3.1-8B-Instruct`, 非Wikipedia Alpaca 共分散, 修復 4.0秒)**:
+  * `Broken`: Triage 100.0% / HotpotQA 13.33% / MMLU 53.3%
+  * `DG-Hard (LoRA-r 適応)`: Triage 100.0% / HotpotQA 16.43% / MMLU 59.6%
+  * `WiSE-FT (0.3)`: Triage 100.0% / HotpotQA 47.21% / MMLU 72.1%
+  * **`LORA-REPAIR (strict, α=5.0)`**: **Triage 98.3% / HotpotQA 74.05% (+57.63 pt vs DG-Hard) / MMLU 75.8% (ベース 75.0% と同等)**
+* **Hugging Face 第三者製公開 LoRA 21個の野生汎用回復テスト（ターゲットデータゼロ・固定パラメータ）**:
+  * 忘却が観測された 9 アダプタ（`drop ≤ -1.5 pt`）の汎用平均（HotpotQA + MMLU）：`Original 62.29%` → `DG-Hard 64.15% (+1.86 pt)` → `WiSE-FT (0.5) 70.76% (+8.47 pt)` → **`LORA-REPAIR (balanced, α=1.0) 75.10% (+12.81 pt)`**（最大改善事例 `RestoreKV` の `3.4% → 75.9%` を除いた 8 個平均でも `+5.59 pt`）。
+  * **適用上の注意**: LORA-REPAIR は万能な性能向上器ではなく**破壊的忘却に対する選択的事後修復器**です。もともと忘却していない LoRA に強く適用すると専門能力を不要に削り得るため、忘却が確認されたアダプタに対し `--mode balanced (α=1.0)` から試すことを推奨します。
+
 ---
 
 ## ディレクトリ構成
@@ -101,11 +123,13 @@ lora-repair/
 ├── pyproject.toml
 ├── requirements.txt
 ├── paper/
-│   └── LORA_REPAIR_Paper.md       # 研究論文（Pilot + Phase 1A + Phase 1B 統合版）
+│   └── LORA_REPAIR_Paper.md       # 研究論文（Pilot + Phase 1A/1B + Phase 2A/2B 統合版 v4.0）
+├── examples/
+│   └── eval_wild_hf_lora.py       # 公開 HuggingFace LoRA 再現評価スクリプト（vs DG-Hard / WiSE-FT）
 ├── lora_repair/
 │   ├── __init__.py
-│   ├── covariance.py              # 凍結ベースモデルの正規化入力共分散の収集・キャッシュ
-│   ├── repair.py                  # 閉形式 Tikhonov 事後修復エンジン（PEFT safetensors / bin 対応）
+│   ├── covariance.py              # 凍結ベースモデルの正規化入力共分散の収集・キャッシュ（全7線形層高速対応）
+│   ├── repair.py                  # 閉形式 Tikhonov 事後修復エンジン（参照カウント Cholesky・PEFT 対応）
 │   └── cli.py                     # `lora-repair` CLI（cache-cov / repair）
 └── tests/
     └── test_lora_repair.py        # 恒等性・縮小性・PEFT チェックポイント往復テスト

@@ -81,42 +81,60 @@ def repair_lora_state_dict(
     t0 = time.perf_counter()
     run_device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     repaired = {k: v.clone() for k, v in state_dict.items()}
-    inv_cache: Dict[str, torch.Tensor] = {}
+    # Ref-count shared covariance matrices (e.g. q/k/v or gate/up sharing the same tensor)
+    # so large unshared matrices like 14336x14336 down_proj are freed immediately after solve.
+    matched_keys = []
+    ref_counts: Dict[int, int] = {}
+    for key in state_dict:
+        if ".lora_A" not in key or not key.endswith(".weight"):
+            continue
+        mod_name = _canonical_module_name(key)
+        cov_key = _resolve_cov_key(mod_name, covariances)
+        matched_keys.append((key, cov_key))
+        if cov_key is not None and alpha > 0.0:
+            ptr = covariances[cov_key].data_ptr()
+            ref_counts[ptr] = ref_counts.get(ptr, 0) + 1
 
+    chol_cache: Dict[int, torch.Tensor] = {}
     n_repaired = 0
     n_skipped = 0
     norm_ratios = []
 
-    for key, tensor in state_dict.items():
-        if ".lora_A" not in key or not key.endswith(".weight"):
-            continue
+    for key, cov_key in matched_keys:
+        tensor = state_dict[key]
         if alpha == 0.0:
             n_repaired += 1
             norm_ratios.append(1.0)
             continue
-
-        mod_name = _canonical_module_name(key)
-        cov_key = _resolve_cov_key(mod_name, covariances)
         if cov_key is None:
             n_skipped += 1
             continue
 
-        if cov_key not in inv_cache:
-            S = covariances[cov_key].to(device=run_device, dtype=torch.float32)
-            d_in = S.shape[0]
-            eye = torch.eye(d_in, dtype=torch.float32, device=run_device)
-            # Symmetric positive definite -> stable Cholesky / linear solve
-            inv_cache[cov_key] = torch.linalg.inv(eye + alpha * S)
+        cov = covariances[cov_key]
+        ptr = cov.data_ptr()
+        if ptr not in chol_cache:
+            S = cov.to(device=run_device, dtype=torch.float32)
+            M = 0.5 * (S + S.T)
+            M.mul_(alpha)
+            M.diagonal().add_(1.0)
+            chol_cache[ptr] = torch.linalg.cholesky(M)
+            del S, M
 
         A = tensor.to(device=run_device, dtype=torch.float32)
         old_norm = float(A.norm().item())
-        A_new = A @ inv_cache[cov_key]
+        A_new = torch.cholesky_solve(A.T, chol_cache[ptr]).T
         new_norm = float(A_new.norm().item())
         norm_ratios.append(new_norm / max(old_norm, 1e-8))
         repaired[key] = A_new.to(device=tensor.device, dtype=tensor.dtype)
         n_repaired += 1
 
-    del inv_cache
+        ref_counts[ptr] -= 1
+        if ref_counts[ptr] <= 0:
+            del chol_cache[ptr]
+
+    chol_cache.clear()
+    if run_device.startswith("cuda"):
+        torch.cuda.empty_cache()
     stats = {
         "alpha": float(alpha),
         "modules_repaired": n_repaired,

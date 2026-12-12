@@ -144,23 +144,50 @@ def collect_base_covariances(
     if not matched:
         raise ValueError(f"No nn.Linear modules matched suffixes {sorted(suffix_set)}.")
 
-    cov_acc: Dict[str, torch.Tensor] = {}
+    # Group modules that share identical inputs (q/k/v and gate/up) to avoid redundant compute & memory.
+    # For large input dimensions (d_in > 4096, e.g. MLP down_proj), stage bf16 activations on CPU
+    # and compute X^T X once per layer on GPU to prevent GPU VRAM OOM.
+    gpu_sums: Dict[str, torch.Tensor] = {}
+    cpu_acts: Dict[str, List[torch.Tensor]] = {}
     tok_counts: Dict[str, int] = {}
+    canonical_of: Dict[str, str] = {}
+    hooked = set()
     hooks = []
 
+    def _make_hook(canon: str, dim: int):
+        if dim <= 4096:
+            def _hk_small(_m, inp, _out):
+                x = inp[0].detach().float().reshape(-1, dim)
+                g = x.T @ x
+                if canon not in gpu_sums:
+                    gpu_sums[canon] = g
+                    tok_counts[canon] = x.shape[0]
+                else:
+                    gpu_sums[canon].add_(g)
+                    tok_counts[canon] += x.shape[0]
+            return _hk_small
+        else:
+            cpu_acts[canon] = []
+            def _hk_large(_m, inp, _out):
+                x = inp[0].detach().reshape(-1, dim).to(device="cpu", dtype=torch.bfloat16)
+                cpu_acts[canon].append(x)
+                tok_counts[canon] = tok_counts.get(canon, 0) + x.shape[0]
+            return _hk_large
+
     for name, mod in matched:
-        d_in = mod.in_features
-        cov_acc[name] = torch.zeros((d_in, d_in), dtype=torch.float32, device=run_device)
-        tok_counts[name] = 0
-
-        def _make_hook(m_name: str, dim: int):
-            def _hk(_m, inp, _out):
-                x = inp[0].float().reshape(-1, dim)
-                cov_acc[m_name].add_(x.T @ x)
-                tok_counts[m_name] += x.shape[0]
-            return _hk
-
-        hooks.append(mod.register_forward_hook(_make_hook(name, d_in)))
+        parts = name.split(".")
+        proj = parts[-1]
+        parent = ".".join(parts[:-1])
+        if proj in ("q_proj", "k_proj", "v_proj"):
+            canon = f"{parent}.__qkv_in__"
+        elif proj in ("gate_proj", "up_proj"):
+            canon = f"{parent}.__gateup_in__"
+        else:
+            canon = name
+        canonical_of[name] = canon
+        if canon not in hooked:
+            hooked.add(canon)
+            hooks.append(mod.register_forward_hook(_make_hook(canon, mod.in_features)))
 
     try:
         for sq in seqs:
@@ -169,15 +196,34 @@ def collect_base_covariances(
         for hk in hooks:
             hk.remove()
 
-    covariances: Dict[str, torch.Tensor] = {}
-    for name, _ in matched:
-        n_tok = max(1, tok_counts[name])
-        S = cov_acc[name] / float(n_tok)
+    cov_by_canon: Dict[str, torch.Tensor] = {}
+    for canon, g in gpu_sums.items():
+        n_tok = max(1, tok_counts[canon])
+        S = g / float(n_tok)
         d_in = S.shape[0]
         mean_ev = (S.trace() / float(d_in)).clamp(min=1e-8)
-        covariances[name] = (S / mean_ev).cpu().to(torch.float32)
+        cov_by_canon[canon] = (S / mean_ev).cpu().to(torch.float32)
+    gpu_sums.clear()
 
-    del cov_acc
+    for canon, chunks in cpu_acts.items():
+        X = torch.cat(chunks, dim=0)
+        chunks.clear()
+        d_in = X.shape[1]
+        g = torch.zeros((d_in, d_in), dtype=torch.float32, device=run_device)
+        for start in range(0, X.shape[0], 2048):
+            xb = X[start:start + 2048].to(device=run_device, dtype=torch.float32)
+            g.addmm_(xb.T, xb)
+        del X
+        n_tok = max(1, tok_counts[canon])
+        S = g / float(n_tok)
+        mean_ev = (S.trace() / float(d_in)).clamp(min=1e-8)
+        cov_by_canon[canon] = (S / mean_ev).cpu().to(torch.float32)
+        del g, S
+    cpu_acts.clear()
+
+    covariances: Dict[str, torch.Tensor] = {
+        name: cov_by_canon[canonical_of[name]] for name, _ in matched
+    }
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return covariances
