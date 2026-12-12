@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-repair"
+version = "0.1.0"
+description = "Zero-retraining closed-form post-hoc catastrophic forgetting repair for PEFT LoRA adapters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.46.0",
+    "safetensors>=0.4.0",
+    "accelerate>=1.0.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+lora-repair = "lora_repair.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/unco3/lora-repair"
+Repository = "https://github.com/unco3/lora-repair"
+
+[tool.setuptools.packages.find]
+include = ["lora_repair*"]
