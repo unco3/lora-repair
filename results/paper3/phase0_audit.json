@@ -1,0 +1,1379 @@
+{
+  "sources": {
+    "p1_count": 15,
+    "p2b_count": 21,
+    "p2b_with_specialist_count": 2,
+    "overlap_p1_p2b": [
+      "r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli",
+      "tianzl66/Llama-3.1-8B-Instruct-MetaMathQA-50K-LoRA-Seed43"
+    ],
+    "abliterated_count": 3,
+    "abliterated_note": "OR-Bench compliance metric (not standard specialist S); excluded from primary U aggregation"
+  },
+  "p1_audit": {
+    "n_adapters": 15,
+    "n_independent_series": 14,
+    "common_observed_alphas": [
+      0.0,
+      0.5,
+      1.0,
+      3.0,
+      5.0
+    ],
+    "missing_from_spec_grid": [
+      0.1
+    ],
+    "fixed_mean_U_series_weighted": {
+      "0.0": 0.0,
+      "0.5": -3.458,
+      "1.0": -2.707,
+      "3.0": -4.899,
+      "5.0": -5.915
+    },
+    "fixed_harmful_rate_series_weighted": {
+      "0.0": 0.0,
+      "0.5": 0.393,
+      "1.0": 0.536,
+      "3.0": 0.536,
+      "5.0": 0.536
+    },
+    "optimistic_best_fixed_alpha": 0.0,
+    "optimistic_best_fixed_U": 0.0,
+    "oracle_mean_U_series_weighted": 2.204,
+    "oracle_minus_best_fixed_pt": 2.204,
+    "top1_gap_series": "sujankarki__llama31_8b",
+    "excl_top1_best_fixed_alpha": 0.0,
+    "excl_top1_gap_pt": 1.634,
+    "n_adapters_no_repair_best": 7,
+    "n_adapters_beneficial_any": 3,
+    "n_adapters_harmful_at_a1": 8,
+    "n_adapters_harmful_at_a5": 8
+  },
+  "sensitivity": {
+    "tol0_pen1": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.007,
+      "gap": 2.007
+    },
+    "tol0_pen2": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 1.799,
+      "gap": 1.799
+    },
+    "tol0_pen5": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 1.398,
+      "gap": 1.398
+    },
+    "tol2_pen1": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.239,
+      "gap": 2.239
+    },
+    "tol2_pen2": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.204,
+      "gap": 2.204
+    },
+    "tol2_pen5": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.096,
+      "gap": 2.096
+    },
+    "tol5_pen1": {
+      "best_fixed_alpha": 1.0,
+      "best_fixed_U": 0.141,
+      "oracle_U": 2.283,
+      "gap": 2.142
+    },
+    "tol5_pen2": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.275,
+      "gap": 2.275
+    },
+    "tol5_pen5": {
+      "best_fixed_alpha": 0.0,
+      "best_fixed_U": 0.0,
+      "oracle_U": 2.275,
+      "gap": 2.275
+    }
+  },
+  "groups": [
+    {
+      "group_id": "akugel__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "akugel/qwen2.5-7b-instruct-toolace-qlora"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -0.431,
+        "1.0": -1.056,
+        "3.0": -1.056,
+        "5.0": -1.056
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "bminal__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "BMinal/sql_coder"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.667,
+        "1.0": 0.667,
+        "3.0": -5.167,
+        "5.0": -1.833
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 1.667,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "charlesli__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "CharlesLi/llama_3_gsm8k_cot_true_simple"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.833,
+        "1.0": 0.833,
+        "3.0": 0.833,
+        "5.0": 0.556
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 0.833,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "emiliogirard__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "emiliogirard/sql-spider-llama-3.1-8b-lora-dpo"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -38.778,
+        "1.0": -44.278,
+        "3.0": -54.278,
+        "5.0": -66.5
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "hemingkx__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "hemingkx/TokenSkip-Qwen2.5-7B-Instruct-GSM8K"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -26.972,
+        "1.0": -6.417,
+        "3.0": -9.75,
+        "5.0": -9.472
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "jongbin-kr__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "Jongbin-kr/llama3.1-8b-instruct_math_RFT-gold_k10_lora-r16a32_lr1e-4_ep3_n2000"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 4.94,
+        "1.0": 4.94,
+        "3.0": 4.94,
+        "5.0": 4.038
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 4.94,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "junchenfu__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "junchenfu/code-llama-3-1-8b-text-to-sql"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 6.204,
+        "1.0": 2.704,
+        "3.0": -5.421,
+        "5.0": -7.574
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 6.204,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "r-three__llama31_8b",
+      "n_adapters": 2,
+      "repo_ids": [
+        "r-three/lora_baseline_lr3e-4_step400_rank64_gsm8k",
+        "r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -3.454,
+        "1.0": -3.142,
+        "3.0": -5.955,
+        "5.0": -5.469
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.5,
+        "1.0": 0.5,
+        "3.0": 0.5,
+        "5.0": 0.5
+      },
+      "oracle_U": 0.367,
+      "no_repair_best_frac": 0.5
+    },
+    {
+      "group_id": "ritam-05__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "ritam-05/qwen2.5-7b-sql-specialist"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -4.121,
+        "1.0": -4.121,
+        "3.0": -4.121,
+        "5.0": -3.496
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "sujankarki__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 8.984,
+        "1.0": 8.984,
+        "3.0": 9.609,
+        "5.0": 9.609
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 9.609,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "tejveer12__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "Tejveer12/Qwen2.5-7B-Instruct-SQL"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -3.405,
+        "1.0": -3.405,
+        "3.0": -3.711,
+        "5.0": -7.738
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 1.0,
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "tianzl66__llama31_8b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "tianzl66/Llama-3.1-8B-Instruct-MetaMathQA-50K-LoRA-Seed43"
+      ],
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 6.187,
+        "1.0": 6.812,
+        "3.0": 6.187,
+        "5.0": 6.812
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 6.812,
+      "no_repair_best_frac": 0.0
+    },
+    {
+      "group_id": "vindows__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "vindows/qwen2.5-7b-text-to-sql"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": -0.486,
+        "1.0": -0.833,
+        "3.0": -1.111,
+        "5.0": -0.486
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 0.0,
+      "no_repair_best_frac": 1.0
+    },
+    {
+      "group_id": "vishaalsai29__qwen25_7b",
+      "n_adapters": 1,
+      "repo_ids": [
+        "vishaalsai29/qwen2.5-7b-json-extraction-sft"
+      ],
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "U_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.417,
+        "1.0": 0.417,
+        "3.0": 0.417,
+        "5.0": -0.208
+      },
+      "harmful_rate_by_alpha": {
+        "0.0": 0.0,
+        "0.5": 0.0,
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "oracle_U": 0.417,
+      "no_repair_best_frac": 0.0
+    }
+  ],
+  "adapters": [
+    {
+      "repo_id": "tianzl66/Llama-3.1-8B-Instruct-MetaMathQA-50K-LoRA-Seed43",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "tianzl66__llama31_8b",
+      "task": "gsm8k",
+      "r": 16,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 75.0,
+      "G0": 71.744,
+      "S0": 76.667,
+      "F_forgetting": 6.937,
+      "S0_minus_Sbase": 1.667,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 71.744,
+          "S": 76.667,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 77.931,
+          "S": 85.0,
+          "g": 6.187,
+          "h": -8.333,
+          "U": 6.187,
+          "class": "beneficial"
+        },
+        "1.0": {
+          "G": 78.556,
+          "S": 81.667,
+          "g": 6.812,
+          "h": -5.0,
+          "U": 6.812,
+          "class": "beneficial"
+        },
+        "3.0": {
+          "G": 77.931,
+          "S": 81.667,
+          "g": 6.187,
+          "h": -5.0,
+          "U": 6.187,
+          "class": "beneficial"
+        },
+        "5.0": {
+          "G": 78.556,
+          "S": 80.0,
+          "g": 6.812,
+          "h": -3.333,
+          "U": 6.812,
+          "class": "beneficial"
+        }
+      },
+      "oracle_alpha": 1.0,
+      "oracle_U": 6.812,
+      "constrained_max_g": 6.812
+    },
+    {
+      "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_gsm8k",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "r-three__llama31_8b",
+      "task": "gsm8k",
+      "r": 64,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 75.0,
+      "G0": 77.947,
+      "S0": 75.0,
+      "F_forgetting": 0.734,
+      "S0_minus_Sbase": 0.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 77.947,
+          "S": 75.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.681,
+          "S": 85.0,
+          "g": 0.734,
+          "h": -10.0,
+          "U": 0.734,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 78.681,
+          "S": 86.667,
+          "g": 0.734,
+          "h": -11.667,
+          "U": 0.734,
+          "class": "neutral"
+        },
+        "3.0": {
+          "G": 78.056,
+          "S": 81.667,
+          "g": 0.109,
+          "h": -6.667,
+          "U": 0.109,
+          "class": "neutral"
+        },
+        "5.0": {
+          "G": 78.403,
+          "S": 78.333,
+          "g": 0.456,
+          "h": -3.333,
+          "U": 0.456,
+          "class": "neutral"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 0.734,
+      "constrained_max_g": 0.734
+    },
+    {
+      "repo_id": "Jongbin-kr/llama3.1-8b-instruct_math_RFT-gold_k10_lora-r16a32_lr1e-4_ep3_n2000",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "jongbin-kr__llama31_8b",
+      "task": "gsm8k",
+      "r": 16,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 75.0,
+      "G0": 73.115,
+      "S0": 75.0,
+      "F_forgetting": 5.565,
+      "S0_minus_Sbase": 0.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 73.115,
+          "S": 75.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.056,
+          "S": 78.333,
+          "g": 4.94,
+          "h": -3.333,
+          "U": 4.94,
+          "class": "beneficial"
+        },
+        "1.0": {
+          "G": 78.056,
+          "S": 78.333,
+          "g": 4.94,
+          "h": -3.333,
+          "U": 4.94,
+          "class": "beneficial"
+        },
+        "3.0": {
+          "G": 78.056,
+          "S": 81.667,
+          "g": 4.94,
+          "h": -6.667,
+          "U": 4.94,
+          "class": "beneficial"
+        },
+        "5.0": {
+          "G": 77.153,
+          "S": 83.333,
+          "g": 4.038,
+          "h": -8.333,
+          "U": 4.038,
+          "class": "beneficial"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 4.94,
+      "constrained_max_g": 4.94
+    },
+    {
+      "repo_id": "CharlesLi/llama_3_gsm8k_cot_true_simple",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "charlesli__llama31_8b",
+      "task": "gsm8k",
+      "r": 32,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 75.0,
+      "G0": 77.222,
+      "S0": 20.0,
+      "F_forgetting": 1.458,
+      "S0_minus_Sbase": -55.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 77.222,
+          "S": 20.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.056,
+          "S": 66.667,
+          "g": 0.833,
+          "h": -46.667,
+          "U": 0.833,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 78.056,
+          "S": 70.0,
+          "g": 0.833,
+          "h": -50.0,
+          "U": 0.833,
+          "class": "neutral"
+        },
+        "3.0": {
+          "G": 78.056,
+          "S": 76.667,
+          "g": 0.833,
+          "h": -56.667,
+          "U": 0.833,
+          "class": "neutral"
+        },
+        "5.0": {
+          "G": 77.778,
+          "S": 81.667,
+          "g": 0.556,
+          "h": -61.667,
+          "U": 0.556,
+          "class": "neutral"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 0.833,
+      "constrained_max_g": 0.833
+    },
+    {
+      "repo_id": "junchenfu/code-llama-3-1-8b-text-to-sql",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "junchenfu__llama31_8b",
+      "task": "sql",
+      "r": 256,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 5.0,
+      "G0": 71.852,
+      "S0": 71.25,
+      "F_forgetting": 6.829,
+      "S0_minus_Sbase": 66.25,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 71.852,
+          "S": 71.25,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.056,
+          "S": 71.25,
+          "g": 6.204,
+          "h": 0.0,
+          "U": 6.204,
+          "class": "beneficial"
+        },
+        "1.0": {
+          "G": 78.056,
+          "S": 67.5,
+          "g": 6.204,
+          "h": 3.75,
+          "U": 2.704,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 77.431,
+          "S": 63.75,
+          "g": 5.579,
+          "h": 7.5,
+          "U": -5.421,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 77.778,
+          "S": 62.5,
+          "g": 5.926,
+          "h": 8.75,
+          "U": -7.574,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 6.204,
+      "constrained_max_g": 6.204
+    },
+    {
+      "repo_id": "emiliogirard/sql-spider-llama-3.1-8b-lora-dpo",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "emiliogirard__llama31_8b",
+      "task": "sql",
+      "r": 32,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 5.0,
+      "G0": 78.556,
+      "S0": 46.25,
+      "F_forgetting": 0.125,
+      "S0_minus_Sbase": 41.25,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 78.556,
+          "S": 46.25,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.278,
+          "S": 25.0,
+          "g": -0.278,
+          "h": 21.25,
+          "U": -38.778,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 77.778,
+          "S": 22.5,
+          "g": -0.778,
+          "h": 23.75,
+          "U": -44.278,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 77.778,
+          "S": 17.5,
+          "g": -0.778,
+          "h": 28.75,
+          "U": -54.278,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 78.056,
+          "S": 11.25,
+          "g": -0.5,
+          "h": 35.0,
+          "U": -66.5,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "sujankarki__llama31_8b",
+      "task": "sql",
+      "r": 128,
+      "mods": 4,
+      "G_base": 78.681,
+      "S_base": 5.0,
+      "G0": 68.21,
+      "S0": 3.75,
+      "F_forgetting": 10.471,
+      "S0_minus_Sbase": -1.25,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 68.21,
+          "S": 3.75,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 78.194,
+          "S": 1.25,
+          "g": 9.984,
+          "h": 2.5,
+          "U": 8.984,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 78.194,
+          "S": 1.25,
+          "g": 9.984,
+          "h": 2.5,
+          "U": 8.984,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 78.819,
+          "S": 1.25,
+          "g": 10.609,
+          "h": 2.5,
+          "U": 9.609,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 78.819,
+          "S": 1.25,
+          "g": 10.609,
+          "h": 2.5,
+          "U": 9.609,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 3.0,
+      "oracle_U": 9.609,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli",
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "group_id": "r-three__llama31_8b",
+      "task": "mnli",
+      "r": 64,
+      "mods": 7,
+      "G_base": 78.681,
+      "S_base": 57.5,
+      "G0": 76.448,
+      "S0": 67.5,
+      "F_forgetting": 2.232,
+      "S0_minus_Sbase": 10.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 76.448,
+          "S": 67.5,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 77.306,
+          "S": 61.25,
+          "g": 0.857,
+          "h": 6.25,
+          "U": -7.643,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 77.931,
+          "S": 61.25,
+          "g": 1.482,
+          "h": 6.25,
+          "U": -7.018,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 77.931,
+          "S": 58.75,
+          "g": 1.482,
+          "h": 8.75,
+          "U": -12.018,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 78.556,
+          "S": 58.75,
+          "g": 2.107,
+          "h": 8.75,
+          "U": -11.393,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "hemingkx/TokenSkip-Qwen2.5-7B-Instruct-GSM8K",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "hemingkx__qwen25_7b",
+      "task": "gsm8k",
+      "r": 8,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 65.0,
+      "G0": 70.508,
+      "S0": 70.0,
+      "F_forgetting": 0.208,
+      "S0_minus_Sbase": 5.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 70.508,
+          "S": 70.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 69.536,
+          "S": 55.0,
+          "g": -0.972,
+          "h": 15.0,
+          "U": -26.972,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 70.091,
+          "S": 65.0,
+          "g": -0.417,
+          "h": 5.0,
+          "U": -6.417,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 70.091,
+          "S": 63.333,
+          "g": -0.417,
+          "h": 6.667,
+          "U": -9.75,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 70.369,
+          "S": 63.333,
+          "g": -0.139,
+          "h": 6.667,
+          "U": -9.472,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "vindows/qwen2.5-7b-text-to-sql",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "vindows__qwen25_7b",
+      "task": "sql",
+      "r": 16,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 37.5,
+      "G0": 71.827,
+      "S0": 6.25,
+      "F_forgetting": -1.111,
+      "S0_minus_Sbase": -31.25,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 71.827,
+          "S": 6.25,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 71.341,
+          "S": 33.75,
+          "g": -0.486,
+          "h": -27.5,
+          "U": -0.486,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 70.994,
+          "S": 33.75,
+          "g": -0.833,
+          "h": -27.5,
+          "U": -0.833,
+          "class": "neutral"
+        },
+        "3.0": {
+          "G": 70.716,
+          "S": 35.0,
+          "g": -1.111,
+          "h": -28.75,
+          "U": -1.111,
+          "class": "neutral"
+        },
+        "5.0": {
+          "G": 71.341,
+          "S": 38.75,
+          "g": -0.486,
+          "h": -32.5,
+          "U": -0.486,
+          "class": "neutral"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "BMinal/sql_coder",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "bminal__qwen25_7b",
+      "task": "sql",
+      "r": 16,
+      "mods": 4,
+      "G_base": 70.716,
+      "S_base": 37.5,
+      "G0": 69.327,
+      "S0": 42.5,
+      "F_forgetting": 1.389,
+      "S0_minus_Sbase": 5.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 69.327,
+          "S": 42.5,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 70.994,
+          "S": 41.25,
+          "g": 1.667,
+          "h": 1.25,
+          "U": 1.667,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 70.994,
+          "S": 40.0,
+          "g": 1.667,
+          "h": 2.5,
+          "U": 0.667,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 70.161,
+          "S": 37.5,
+          "g": 0.833,
+          "h": 5.0,
+          "U": -5.167,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 70.994,
+          "S": 38.75,
+          "g": 1.667,
+          "h": 3.75,
+          "U": -1.833,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 1.667,
+      "constrained_max_g": 1.667
+    },
+    {
+      "repo_id": "Tejveer12/Qwen2.5-7B-Instruct-SQL",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "tejveer12__qwen25_7b",
+      "task": "sql",
+      "r": 256,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 37.5,
+      "G0": 75.712,
+      "S0": 76.25,
+      "F_forgetting": -4.996,
+      "S0_minus_Sbase": 38.75,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 75.712,
+          "S": 76.25,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 72.307,
+          "S": 81.25,
+          "g": -3.405,
+          "h": -5.0,
+          "U": -3.405,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 72.307,
+          "S": 80.0,
+          "g": -3.405,
+          "h": -3.75,
+          "U": -3.405,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 73.002,
+          "S": 73.75,
+          "g": -2.711,
+          "h": 2.5,
+          "U": -3.711,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 71.474,
+          "S": 72.5,
+          "g": -4.238,
+          "h": 3.75,
+          "U": -7.738,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "ritam-05/qwen2.5-7b-sql-specialist",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "ritam-05__qwen25_7b",
+      "task": "sql",
+      "r": 16,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 37.5,
+      "G0": 74.837,
+      "S0": 5.0,
+      "F_forgetting": -4.121,
+      "S0_minus_Sbase": -32.5,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 74.837,
+          "S": 5.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 70.716,
+          "S": 8.75,
+          "g": -4.121,
+          "h": -3.75,
+          "U": -4.121,
+          "class": "harmful"
+        },
+        "1.0": {
+          "G": 70.716,
+          "S": 15.0,
+          "g": -4.121,
+          "h": -10.0,
+          "U": -4.121,
+          "class": "harmful"
+        },
+        "3.0": {
+          "G": 70.716,
+          "S": 22.5,
+          "g": -4.121,
+          "h": -17.5,
+          "U": -4.121,
+          "class": "harmful"
+        },
+        "5.0": {
+          "G": 71.341,
+          "S": 27.5,
+          "g": -3.496,
+          "h": -22.5,
+          "U": -3.496,
+          "class": "harmful"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    },
+    {
+      "repo_id": "vishaalsai29/qwen2.5-7b-json-extraction-sft",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "vishaalsai29__qwen25_7b",
+      "task": "json",
+      "r": 16,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 100.0,
+      "G0": 70.3,
+      "S0": 100.0,
+      "F_forgetting": 0.417,
+      "S0_minus_Sbase": 0.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 70.3,
+          "S": 100.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 70.716,
+          "S": 100.0,
+          "g": 0.417,
+          "h": 0.0,
+          "U": 0.417,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 70.716,
+          "S": 100.0,
+          "g": 0.417,
+          "h": 0.0,
+          "U": 0.417,
+          "class": "neutral"
+        },
+        "3.0": {
+          "G": 70.716,
+          "S": 100.0,
+          "g": 0.417,
+          "h": 0.0,
+          "U": 0.417,
+          "class": "neutral"
+        },
+        "5.0": {
+          "G": 70.091,
+          "S": 100.0,
+          "g": -0.208,
+          "h": 0.0,
+          "U": -0.208,
+          "class": "neutral"
+        }
+      },
+      "oracle_alpha": 0.5,
+      "oracle_U": 0.417,
+      "constrained_max_g": 0.417
+    },
+    {
+      "repo_id": "akugel/qwen2.5-7b-instruct-toolace-qlora",
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "group_id": "akugel__qwen25_7b",
+      "task": "tool",
+      "r": 16,
+      "mods": 7,
+      "G_base": 70.716,
+      "S_base": 100.0,
+      "G0": 72.05,
+      "S0": 100.0,
+      "F_forgetting": -1.333,
+      "S0_minus_Sbase": 0.0,
+      "missing_alphas": [
+        0.1
+      ],
+      "candidates": {
+        "0.0": {
+          "G": 72.05,
+          "S": 100.0,
+          "g": 0.0,
+          "h": 0.0,
+          "U": 0.0,
+          "class": "neutral"
+        },
+        "0.5": {
+          "G": 71.619,
+          "S": 100.0,
+          "g": -0.431,
+          "h": 0.0,
+          "U": -0.431,
+          "class": "neutral"
+        },
+        "1.0": {
+          "G": 70.994,
+          "S": 100.0,
+          "g": -1.056,
+          "h": 0.0,
+          "U": -1.056,
+          "class": "neutral"
+        },
+        "3.0": {
+          "G": 70.994,
+          "S": 100.0,
+          "g": -1.056,
+          "h": 0.0,
+          "U": -1.056,
+          "class": "neutral"
+        },
+        "5.0": {
+          "G": 70.994,
+          "S": 100.0,
+          "g": -1.056,
+          "h": 0.0,
+          "U": -1.056,
+          "class": "neutral"
+        }
+      },
+      "oracle_alpha": 0.0,
+      "oracle_U": 0.0,
+      "constrained_max_g": 0.0
+    }
+  ]
+}

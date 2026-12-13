@@ -1,0 +1,54 @@
+{
+  "primary_feature_set": "Full-Cov",
+  "primary_policy": "Binary-0.5_Point",
+  "selection_rule_used": "highest_dev_oof_U_with_harm<=0.10_and_rec>=0.20",
+  "dev_oof_stats": {
+    "dev_oof_mean_U": 0.107,
+    "dev_oof_harmful_rate": 0.0769,
+    "dev_oof_recommend_rate": 0.8077,
+    "dev_oof_abstain_rate": 0.0
+  },
+  "all_full_cov_dev_oof": {
+    "Binary-0.5_Margin": {
+      "dev_oof_mean_U": 0.0,
+      "dev_oof_harmful_rate": 0.0,
+      "dev_oof_recommend_rate": 0.0,
+      "dev_oof_abstain_rate": 0.8077
+    },
+    "Binary-1.0_Margin": {
+      "dev_oof_mean_U": 0.0,
+      "dev_oof_harmful_rate": 0.0,
+      "dev_oof_recommend_rate": 0.0,
+      "dev_oof_abstain_rate": 0.8077
+    },
+    "Multi-Alpha_Margin": {
+      "dev_oof_mean_U": 0.0,
+      "dev_oof_harmful_rate": 0.0,
+      "dev_oof_recommend_rate": 0.0,
+      "dev_oof_abstain_rate": 0.8462
+    },
+    "Binary-0.5_Point": {
+      "dev_oof_mean_U": 0.107,
+      "dev_oof_harmful_rate": 0.0769,
+      "dev_oof_recommend_rate": 0.8077,
+      "dev_oof_abstain_rate": 0.0
+    },
+    "Binary-1.0_Point": {
+      "dev_oof_mean_U": -0.1,
+      "dev_oof_harmful_rate": 0.0769,
+      "dev_oof_recommend_rate": 0.8077,
+      "dev_oof_abstain_rate": 0.0
+    },
+    "Multi-Alpha_Point": {
+      "dev_oof_mean_U": -0.08,
+      "dev_oof_harmful_rate": 0.1538,
+      "dev_oof_recommend_rate": 0.8462,
+      "dev_oof_abstain_rate": 0.0
+    }
+  },
+  "dev_best_fixed_alpha": 0.1,
+  "backbone_best_fixed_alpha": {
+    "NousResearch/Meta-Llama-3.1-8B-Instruct": 0.1,
+    "Qwen/Qwen2.5-7B-Instruct": 0.0
+  }
+}

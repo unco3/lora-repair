@@ -1,0 +1,14 @@
+[
+  {
+    "repo_id": "Kamyar-zeinalipour/TalkFa-Sentiment-Llama-3.1-8B-Instruct-LoRA",
+    "reason": "incomplete_cache_coverage:224/225"
+  },
+  {
+    "repo_id": "ybian-umd/Llama-3.1-8B-Instruct-gsm8k-1",
+    "reason": "invalid_shape:lm_head"
+  },
+  {
+    "repo_id": "ybian-umd/Qwen2.5-7B-Instruct-gsm8k-1",
+    "reason": "invalid_shape:model.layers.0.mlp.down_proj"
+  }
+]

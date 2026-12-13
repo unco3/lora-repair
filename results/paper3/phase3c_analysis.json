@@ -1,0 +1,2801 @@
+{
+  "note": "Phase 3C Exploratory Analysis (Post-Unsealing). Pre-locked primary verdict (REJECT_PRIMARY_CRITERIA) in metrics.json is UNCHANGED.",
+  "drop_adapter_vs_methods_external_30": {
+    "Original (a=0.0)": {
+      "n": 30,
+      "mean": 0.0,
+      "median": 0.0,
+      "trimmed_mean_10pct": 0.0,
+      "drop_max_gain_mean": 0.0,
+      "max_gain_val": 0.0,
+      "max_gain_id": "aamijar/Llama-3.1-8B-Instruct-lora-r8-hendrycks-math",
+      "drop_max_loss_mean": 0.0,
+      "max_loss_val": 0.0,
+      "max_loss_id": "aamijar/Llama-3.1-8B-Instruct-lora-r8-hendrycks-math",
+      "drop_both_ends_mean": 0.0,
+      "harmful_count": 0,
+      "harmful_rate": 0.0,
+      "mean_g": 0.0,
+      "mean_h": 0.0
+    },
+    "Drop-Adapter (Base)": {
+      "n": 30,
+      "mean": -2.006,
+      "median": 0.006,
+      "trimmed_mean_10pct": -1.152,
+      "drop_max_gain_mean": -4.015,
+      "max_gain_val": 56.238,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": -0.715,
+      "max_loss_val": -39.457,
+      "max_loss_id": "Hatim2221/qwen2.5-7b-arabic-math-cot",
+      "drop_both_ends_mean": -2.749,
+      "harmful_count": 8,
+      "harmful_rate": 0.2667,
+      "mean_g": 3.06,
+      "mean_h": -4.55
+    },
+    "Repair a=0.1": {
+      "n": 30,
+      "mean": 0.663,
+      "median": 0.43,
+      "trimmed_mean_10pct": 1.087,
+      "drop_max_gain_mean": -0.271,
+      "max_gain_val": 27.74,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 1.72,
+      "max_loss_val": -29.997,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.791,
+      "harmful_count": 4,
+      "harmful_rate": 0.1333,
+      "mean_g": 2.296,
+      "mean_h": -5.867
+    },
+    "Repair a=0.5": {
+      "n": 30,
+      "mean": 0.595,
+      "median": 0.132,
+      "trimmed_mean_10pct": 0.715,
+      "drop_max_gain_mean": -0.802,
+      "max_gain_val": 41.087,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 1.735,
+      "max_loss_val": -32.464,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.329,
+      "harmful_count": 8,
+      "harmful_rate": 0.2667,
+      "mean_g": 2.661,
+      "mean_h": -7.15
+    },
+    "Repair a=1.0": {
+      "n": 30,
+      "mean": 0.879,
+      "median": 0.431,
+      "trimmed_mean_10pct": 0.693,
+      "drop_max_gain_mean": -0.642,
+      "max_gain_val": 45.002,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 1.928,
+      "max_loss_val": -29.547,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.39,
+      "harmful_count": 6,
+      "harmful_rate": 0.2,
+      "mean_g": 2.912,
+      "mean_h": -7.8
+    },
+    "Repair a=3.0": {
+      "n": 30,
+      "mean": 0.781,
+      "median": 0.188,
+      "trimmed_mean_10pct": 0.686,
+      "drop_max_gain_mean": -0.943,
+      "max_gain_val": 50.784,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 1.997,
+      "max_loss_val": -34.48,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.254,
+      "harmful_count": 6,
+      "harmful_rate": 0.2,
+      "mean_g": 3.014,
+      "mean_h": -7.817
+    },
+    "Repair a=5.0": {
+      "n": 30,
+      "mean": 0.947,
+      "median": 0.256,
+      "trimmed_mean_10pct": 0.597,
+      "drop_max_gain_mean": -0.899,
+      "max_gain_val": 54.461,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 2.107,
+      "max_loss_val": -32.714,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.237,
+      "harmful_count": 6,
+      "harmful_rate": 0.2,
+      "mean_g": 3.113,
+      "mean_h": -7.867
+    },
+    "Backbone-Best-Fixed": {
+      "n": 30,
+      "mean": 1.674,
+      "median": 0.0,
+      "trimmed_mean_10pct": 0.578,
+      "drop_max_gain_mean": 0.775,
+      "max_gain_val": 27.74,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 1.79,
+      "max_loss_val": -1.685,
+      "max_loss_id": "ASethi04/meta-llama-Llama-3.1-8B-Instruct-dpo-abacusai-MetaMath_DPO_FewShot-first-2-5e-06",
+      "drop_both_ends_mean": 0.863,
+      "harmful_count": 1,
+      "harmful_rate": 0.0333,
+      "mean_g": 1.707,
+      "mean_h": -4.433
+    },
+    "Full-Cov (Primary)": {
+      "n": 30,
+      "mean": 1.045,
+      "median": 0.115,
+      "trimmed_mean_10pct": 0.885,
+      "drop_max_gain_mean": -0.336,
+      "max_gain_val": 41.087,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 2.201,
+      "max_loss_val": -32.464,
+      "max_loss_id": "Misalignment-Empirics/jayesh_qwen2.5-7b-it_mathematical-dpo-lora",
+      "drop_both_ends_mean": 0.812,
+      "harmful_count": 6,
+      "harmful_rate": 0.2,
+      "mean_g": 2.678,
+      "mean_h": -7.483
+    },
+    "Weight-Only-SVD": {
+      "n": 30,
+      "mean": 2.193,
+      "median": 0.0,
+      "trimmed_mean_10pct": 1.01,
+      "drop_max_gain_mean": 0.851,
+      "max_gain_val": 41.087,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 2.552,
+      "max_loss_val": -8.231,
+      "max_loss_id": "khayyam-math/khayyam-math-qwen2.5-7b-v6",
+      "drop_both_ends_mean": 1.176,
+      "harmful_count": 4,
+      "harmful_rate": 0.1333,
+      "mean_g": 2.626,
+      "mean_h": -8.167
+    },
+    "diagnose": {
+      "n": 30,
+      "mean": 2.134,
+      "median": 0.0,
+      "trimmed_mean_10pct": 0.487,
+      "drop_max_gain_mean": 0.329,
+      "max_gain_val": 54.461,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 2.576,
+      "max_loss_val": -10.705,
+      "max_loss_id": "s5s/Llama3.1-8B-Instruct_text_to_SQL",
+      "drop_both_ends_mean": 0.723,
+      "harmful_count": 2,
+      "harmful_rate": 0.0667,
+      "mean_g": 2.634,
+      "mean_h": -4.183
+    },
+    "Full-Alpha Oracle": {
+      "n": 30,
+      "mean": 3.439,
+      "median": 0.677,
+      "trimmed_mean_10pct": 1.455,
+      "drop_max_gain_mean": 1.679,
+      "max_gain_val": 54.461,
+      "max_gain_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+      "drop_max_loss_mean": 3.557,
+      "max_loss_val": 0.0,
+      "max_loss_id": "AlignmentResearch/Llama-3.1-8B-Instruct-math-lora-reference",
+      "drop_both_ends_mean": 1.739,
+      "harmful_count": 0,
+      "harmful_rate": 0.0,
+      "mean_g": 3.439,
+      "mean_h": -8.983
+    }
+  },
+  "quadrant_c_vs_base": {
+    "external_all7": {
+      "n": 7,
+      "repos": [
+        "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+        "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+        "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+        "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+        "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+        "maulikp163/llama3.1-8b-instruct-text-to-sql",
+        "wanglawrencelo/code-llama-3.1-8b-NER-test-0"
+      ],
+      "methods": {
+        "Original (a=0)": {
+          "mean_U": 0.0,
+          "median_U": 0.0,
+          "mean_S_minus_Base": -25.71,
+          "median_S_minus_Base": -11.5,
+          "mean_G_minus_Base": -12.47,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 7,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.0,
+              "S": 50.0,
+              "S_base": 61.5,
+              "S_minus_Base": -11.5,
+              "G": 65.45,
+              "G_base": 70.18,
+              "G_minus_Base": -4.73,
+              "U": 0.0
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.0,
+              "S": 54.0,
+              "S_base": 61.5,
+              "S_minus_Base": -7.5,
+              "G": 63.3,
+              "G_base": 70.18,
+              "G_minus_Base": -6.88,
+              "U": 0.0
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.0,
+              "S": 64.5,
+              "S_base": 71.5,
+              "S_minus_Base": -7.0,
+              "G": 64.26,
+              "G_base": 69.46,
+              "G_minus_Base": -5.2,
+              "U": 0.0
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.0,
+              "S": 23.0,
+              "S_base": 78.5,
+              "S_minus_Base": -55.5,
+              "G": 67.04,
+              "G_base": 70.18,
+              "G_minus_Base": -3.14,
+              "U": 0.0
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.0,
+              "S": 39.0,
+              "S_base": 79.0,
+              "S_minus_Base": -40.0,
+              "G": 63.0,
+              "G_base": 69.46,
+              "G_minus_Base": -6.46,
+              "U": 0.0
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 0.0,
+              "S": 5.0,
+              "S_base": 61.5,
+              "S_minus_Base": -56.5,
+              "G": 13.94,
+              "G_base": 70.18,
+              "G_minus_Base": -56.24,
+              "U": 0.0
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.0,
+              "S": 62.0,
+              "S_base": 64.0,
+              "S_minus_Base": -2.0,
+              "G": 65.51,
+              "G_base": 70.18,
+              "G_minus_Base": -4.67,
+              "U": 0.0
+            }
+          ]
+        },
+        "Drop-Adapter (Base)": {
+          "mean_U": 12.475,
+          "median_U": 5.204,
+          "mean_S_minus_Base": 0.0,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": 0.0,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 7,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 4.73
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 6.88
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": "drop",
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 5.2
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": "drop",
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 3.14
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": "drop",
+              "S": 79.0,
+              "S_base": 79.0,
+              "S_minus_Base": 0.0,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 6.46
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 56.24
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": "drop",
+              "S": 64.0,
+              "S_base": 64.0,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 4.67
+            }
+          ]
+        },
+        "Repair a=0.1": {
+          "mean_U": 8.326,
+          "median_U": 6.041,
+          "mean_S_minus_Base": -3.43,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": -4.15,
+          "beat_Base_specialist_count": 2,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 2,
+          "tradeoff_vs_Base_count": 3,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.1,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.46,
+              "G_base": 70.18,
+              "G_minus_Base": 0.28,
+              "U": 5.01
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.1,
+              "S": 65.0,
+              "S_base": 61.5,
+              "S_minus_Base": 3.5,
+              "G": 69.42,
+              "G_base": 70.18,
+              "G_minus_Base": -0.76,
+              "U": 6.12
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.1,
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.57,
+              "G_base": 70.18,
+              "G_minus_Base": 0.39,
+              "U": 3.53
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.1,
+              "S": 79.5,
+              "S_base": 79.0,
+              "S_minus_Base": 0.5,
+              "G": 69.05,
+              "G_base": 69.46,
+              "G_minus_Base": -0.41,
+              "U": 6.05
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 0.1,
+              "S": 37.5,
+              "S_base": 61.5,
+              "S_minus_Base": -24.0,
+              "G": 41.68,
+              "G_base": 70.18,
+              "G_minus_Base": -28.5,
+              "U": 27.74
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.1,
+              "S": 63.5,
+              "S_base": 64.0,
+              "S_minus_Base": -0.5,
+              "G": 69.31,
+              "G_base": 70.18,
+              "G_minus_Base": -0.87,
+              "U": 3.8
+            }
+          ]
+        },
+        "Repair a=0.5": {
+          "mean_U": 10.138,
+          "median_U": 5.598,
+          "mean_S_minus_Base": 1.93,
+          "median_S_minus_Base": 1.5,
+          "mean_G_minus_Base": -2.34,
+          "beat_Base_specialist_count": 4,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 5,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.5,
+              "S": 58.5,
+              "S_base": 61.5,
+              "S_minus_Base": -3.0,
+              "G": 70.15,
+              "G_base": 70.18,
+              "G_minus_Base": -0.03,
+              "U": 4.7
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.5,
+              "S": 64.5,
+              "S_base": 61.5,
+              "S_minus_Base": 3.0,
+              "G": 68.9,
+              "G_base": 70.18,
+              "G_minus_Base": -1.28,
+              "U": 5.6
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.5,
+              "S": 71.0,
+              "S_base": 71.5,
+              "S_minus_Base": -0.5,
+              "G": 70.07,
+              "G_base": 69.46,
+              "G_minus_Base": 0.61,
+              "U": 5.81
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.5,
+              "S": 81.5,
+              "S_base": 78.5,
+              "S_minus_Base": 3.0,
+              "G": 69.52,
+              "G_base": 70.18,
+              "G_minus_Base": -0.66,
+              "U": 2.48
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.5,
+              "S": 80.5,
+              "S_base": 79.0,
+              "S_minus_Base": 1.5,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 6.46
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 0.5,
+              "S": 71.5,
+              "S_base": 61.5,
+              "S_minus_Base": 10.0,
+              "G": 55.03,
+              "G_base": 70.18,
+              "G_minus_Base": -15.15,
+              "U": 41.09
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.5,
+              "S": 63.5,
+              "S_base": 64.0,
+              "S_minus_Base": -0.5,
+              "G": 70.34,
+              "G_base": 70.18,
+              "G_minus_Base": 0.16,
+              "U": 4.83
+            }
+          ]
+        },
+        "Repair a=1.0": {
+          "mean_U": 10.904,
+          "median_U": 5.787,
+          "mean_S_minus_Base": 4.36,
+          "median_S_minus_Base": 3.0,
+          "mean_G_minus_Base": -1.57,
+          "beat_Base_specialist_count": 4,
+          "beat_Base_both_strict_count": 1,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 5,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 1.0,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.22,
+              "G_base": 70.18,
+              "G_minus_Base": 0.04,
+              "U": 4.77
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 1.0,
+              "S": 66.0,
+              "S_base": 61.5,
+              "S_minus_Base": 4.5,
+              "G": 69.62,
+              "G_base": 70.18,
+              "G_minus_Base": -0.56,
+              "U": 6.32
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 1.0,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.05,
+              "G_base": 69.46,
+              "G_minus_Base": 0.58,
+              "U": 5.79
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 1.0,
+              "S": 81.5,
+              "S_base": 78.5,
+              "S_minus_Base": 3.0,
+              "G": 69.59,
+              "G_base": 70.18,
+              "G_minus_Base": -0.59,
+              "U": 2.55
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 1.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.69,
+              "G_base": 69.46,
+              "G_minus_Base": 0.23,
+              "U": 6.68
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 1.0,
+              "S": 86.5,
+              "S_base": 61.5,
+              "S_minus_Base": 25.0,
+              "G": 58.95,
+              "G_base": 70.18,
+              "G_minus_Base": -11.24,
+              "U": 45.0
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 1.0,
+              "S": 62.5,
+              "S_base": 64.0,
+              "S_minus_Base": -1.5,
+              "G": 70.73,
+              "G_base": 70.18,
+              "G_minus_Base": 0.55,
+              "U": 5.22
+            }
+          ]
+        },
+        "Repair a=3.0": {
+          "mean_U": 11.707,
+          "median_U": 5.525,
+          "mean_S_minus_Base": 5.21,
+          "median_S_minus_Base": 2.5,
+          "mean_G_minus_Base": -0.77,
+          "beat_Base_specialist_count": 4,
+          "beat_Base_both_strict_count": 2,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 2,
+          "tradeoff_vs_Base_count": 3,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 3.0,
+              "S": 58.5,
+              "S_base": 61.5,
+              "S_minus_Base": -3.0,
+              "G": 70.05,
+              "G_base": 70.18,
+              "G_minus_Base": -0.13,
+              "U": 4.6
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 3.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 70.36,
+              "G_base": 70.18,
+              "G_minus_Base": 0.18,
+              "U": 7.07
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 3.0,
+              "S": 71.0,
+              "S_base": 71.5,
+              "S_minus_Base": -0.5,
+              "G": 69.78,
+              "G_base": 69.46,
+              "G_minus_Base": 0.32,
+              "U": 5.53
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 3.0,
+              "S": 81.0,
+              "S_base": 78.5,
+              "S_minus_Base": 2.5,
+              "G": 69.75,
+              "G_base": 70.18,
+              "G_minus_Base": -0.43,
+              "U": 2.72
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 3.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.71,
+              "G_base": 69.46,
+              "G_minus_Base": 0.25,
+              "U": 6.71
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 3.0,
+              "S": 93.0,
+              "S_base": 61.5,
+              "S_minus_Base": 31.5,
+              "G": 64.73,
+              "G_base": 70.18,
+              "G_minus_Base": -5.45,
+              "U": 50.78
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 3.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "Repair a=5.0": {
+          "mean_U": 12.165,
+          "median_U": 5.732,
+          "mean_S_minus_Base": 5.5,
+          "median_S_minus_Base": 3.0,
+          "mean_G_minus_Base": -0.31,
+          "beat_Base_specialist_count": 4,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 6,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 5.0,
+              "S": 59.0,
+              "S_base": 61.5,
+              "S_minus_Base": -2.5,
+              "G": 70.3,
+              "G_base": 70.18,
+              "G_minus_Base": 0.12,
+              "U": 4.85
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 5.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 69.99,
+              "G_base": 70.18,
+              "G_minus_Base": -0.19,
+              "U": 6.69
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 5.0,
+              "S": 70.5,
+              "S_base": 71.5,
+              "S_minus_Base": -1.0,
+              "G": 69.99,
+              "G_base": 69.46,
+              "G_minus_Base": 0.53,
+              "U": 5.73
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 5.0,
+              "S": 82.5,
+              "S_base": 78.5,
+              "S_minus_Base": 4.0,
+              "G": 69.75,
+              "G_base": 70.18,
+              "G_minus_Base": -0.43,
+              "U": 2.72
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 5.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.16,
+              "G_base": 69.46,
+              "G_minus_Base": -0.3,
+              "U": 6.16
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 5.0,
+              "S": 93.5,
+              "S_base": 61.5,
+              "S_minus_Base": 32.0,
+              "G": 68.4,
+              "G_base": 70.18,
+              "G_minus_Base": -1.78,
+              "U": 54.46
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 5.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "diagnose": {
+          "mean_U": 10.86,
+          "median_U": 4.853,
+          "mean_S_minus_Base": -9.07,
+          "median_S_minus_Base": -1.0,
+          "mean_G_minus_Base": -1.61,
+          "beat_Base_specialist_count": 2,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 3,
+          "tradeoff_vs_Base_count": 3,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 5.0,
+              "S": 59.0,
+              "S_base": 61.5,
+              "S_minus_Base": -2.5,
+              "G": 70.3,
+              "G_base": 70.18,
+              "G_minus_Base": 0.12,
+              "U": 4.85
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.1,
+              "S": 65.0,
+              "S_base": 61.5,
+              "S_minus_Base": 3.5,
+              "G": 69.42,
+              "G_base": 70.18,
+              "G_minus_Base": -0.76,
+              "U": 6.12
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.0,
+              "S": 23.0,
+              "S_base": 78.5,
+              "S_minus_Base": -55.5,
+              "G": 67.04,
+              "G_base": 70.18,
+              "G_minus_Base": -3.14,
+              "U": 0.0
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.0,
+              "S": 39.0,
+              "S_base": 79.0,
+              "S_minus_Base": -40.0,
+              "G": 63.0,
+              "G_base": 69.46,
+              "G_minus_Base": -6.46,
+              "U": 0.0
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 5.0,
+              "S": 93.5,
+              "S_base": 61.5,
+              "S_minus_Base": 32.0,
+              "G": 68.4,
+              "G_base": 70.18,
+              "G_minus_Base": -1.78,
+              "U": 54.46
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 5.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "Full-Alpha Oracle": {
+          "mean_U": 12.575,
+          "median_U": 6.041,
+          "mean_S_minus_Base": 4.86,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": 0.1,
+          "beat_Base_specialist_count": 3,
+          "beat_Base_both_strict_count": 2,
+          "weakly_dominate_Base_count": 4,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 3,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.1,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.46,
+              "G_base": 70.18,
+              "G_minus_Base": 0.28,
+              "U": 5.01
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 3.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 70.36,
+              "G_base": 70.18,
+              "G_minus_Base": 0.18,
+              "U": 7.07
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.1,
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.57,
+              "G_base": 70.18,
+              "G_minus_Base": 0.39,
+              "U": 3.53
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 3.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.71,
+              "G_base": 69.46,
+              "G_minus_Base": 0.25,
+              "U": 6.71
+            },
+            {
+              "repo_id": "maulikp163/llama3.1-8b-instruct-text-to-sql",
+              "alpha": 5.0,
+              "S": 93.5,
+              "S_base": 61.5,
+              "S_minus_Base": 32.0,
+              "G": 68.4,
+              "G_base": 70.18,
+              "G_minus_Base": -1.78,
+              "U": 54.46
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 1.0,
+              "S": 62.5,
+              "S_base": 64.0,
+              "S_minus_Base": -1.5,
+              "G": 70.73,
+              "G_base": 70.18,
+              "G_minus_Base": 0.55,
+              "U": 5.22
+            }
+          ]
+        }
+      }
+    },
+    "external_drop_maulikp163_6": {
+      "n": 6,
+      "repos": [
+        "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+        "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+        "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+        "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+        "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+        "wanglawrencelo/code-llama-3.1-8b-NER-test-0"
+      ],
+      "methods": {
+        "Original (a=0)": {
+          "mean_U": 0.0,
+          "median_U": 0.0,
+          "mean_S_minus_Base": -20.58,
+          "median_S_minus_Base": -9.5,
+          "mean_G_minus_Base": -5.18,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 6,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.0,
+              "S": 50.0,
+              "S_base": 61.5,
+              "S_minus_Base": -11.5,
+              "G": 65.45,
+              "G_base": 70.18,
+              "G_minus_Base": -4.73,
+              "U": 0.0
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.0,
+              "S": 54.0,
+              "S_base": 61.5,
+              "S_minus_Base": -7.5,
+              "G": 63.3,
+              "G_base": 70.18,
+              "G_minus_Base": -6.88,
+              "U": 0.0
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.0,
+              "S": 64.5,
+              "S_base": 71.5,
+              "S_minus_Base": -7.0,
+              "G": 64.26,
+              "G_base": 69.46,
+              "G_minus_Base": -5.2,
+              "U": 0.0
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.0,
+              "S": 23.0,
+              "S_base": 78.5,
+              "S_minus_Base": -55.5,
+              "G": 67.04,
+              "G_base": 70.18,
+              "G_minus_Base": -3.14,
+              "U": 0.0
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.0,
+              "S": 39.0,
+              "S_base": 79.0,
+              "S_minus_Base": -40.0,
+              "G": 63.0,
+              "G_base": 69.46,
+              "G_minus_Base": -6.46,
+              "U": 0.0
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.0,
+              "S": 62.0,
+              "S_base": 64.0,
+              "S_minus_Base": -2.0,
+              "G": 65.51,
+              "G_base": 70.18,
+              "G_minus_Base": -4.67,
+              "U": 0.0
+            }
+          ]
+        },
+        "Drop-Adapter (Base)": {
+          "mean_U": 5.181,
+          "median_U": 4.967,
+          "mean_S_minus_Base": 0.0,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": 0.0,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 6,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 4.73
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 6.88
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": "drop",
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 5.2
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": "drop",
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 3.14
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": "drop",
+              "S": 79.0,
+              "S_base": 79.0,
+              "S_minus_Base": 0.0,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 6.46
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": "drop",
+              "S": 64.0,
+              "S_base": 64.0,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 4.67
+            }
+          ]
+        },
+        "Repair a=0.1": {
+          "mean_U": 5.091,
+          "median_U": 5.525,
+          "mean_S_minus_Base": 0.0,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": -0.09,
+          "beat_Base_specialist_count": 2,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 3,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.1,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.46,
+              "G_base": 70.18,
+              "G_minus_Base": 0.28,
+              "U": 5.01
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.1,
+              "S": 65.0,
+              "S_base": 61.5,
+              "S_minus_Base": 3.5,
+              "G": 69.42,
+              "G_base": 70.18,
+              "G_minus_Base": -0.76,
+              "U": 6.12
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.1,
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.57,
+              "G_base": 70.18,
+              "G_minus_Base": 0.39,
+              "U": 3.53
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.1,
+              "S": 79.5,
+              "S_base": 79.0,
+              "S_minus_Base": 0.5,
+              "G": 69.05,
+              "G_base": 69.46,
+              "G_minus_Base": -0.41,
+              "U": 6.05
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.1,
+              "S": 63.5,
+              "S_base": 64.0,
+              "S_minus_Base": -0.5,
+              "G": 69.31,
+              "G_base": 70.18,
+              "G_minus_Base": -0.87,
+              "U": 3.8
+            }
+          ]
+        },
+        "Repair a=0.5": {
+          "mean_U": 4.98,
+          "median_U": 5.214,
+          "mean_S_minus_Base": 0.58,
+          "median_S_minus_Base": 0.5,
+          "mean_G_minus_Base": -0.2,
+          "beat_Base_specialist_count": 3,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 4,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.5,
+              "S": 58.5,
+              "S_base": 61.5,
+              "S_minus_Base": -3.0,
+              "G": 70.15,
+              "G_base": 70.18,
+              "G_minus_Base": -0.03,
+              "U": 4.7
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.5,
+              "S": 64.5,
+              "S_base": 61.5,
+              "S_minus_Base": 3.0,
+              "G": 68.9,
+              "G_base": 70.18,
+              "G_minus_Base": -1.28,
+              "U": 5.6
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.5,
+              "S": 71.0,
+              "S_base": 71.5,
+              "S_minus_Base": -0.5,
+              "G": 70.07,
+              "G_base": 69.46,
+              "G_minus_Base": 0.61,
+              "U": 5.81
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.5,
+              "S": 81.5,
+              "S_base": 78.5,
+              "S_minus_Base": 3.0,
+              "G": 69.52,
+              "G_base": 70.18,
+              "G_minus_Base": -0.66,
+              "U": 2.48
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.5,
+              "S": 80.5,
+              "S_base": 79.0,
+              "S_minus_Base": 1.5,
+              "G": 69.46,
+              "G_base": 69.46,
+              "G_minus_Base": 0.0,
+              "U": 6.46
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 0.5,
+              "S": 63.5,
+              "S_base": 64.0,
+              "S_minus_Base": -0.5,
+              "G": 70.34,
+              "G_base": 70.18,
+              "G_minus_Base": 0.16,
+              "U": 4.83
+            }
+          ]
+        },
+        "Repair a=1.0": {
+          "mean_U": 5.221,
+          "median_U": 5.502,
+          "mean_S_minus_Base": 0.92,
+          "median_S_minus_Base": 1.5,
+          "mean_G_minus_Base": 0.04,
+          "beat_Base_specialist_count": 3,
+          "beat_Base_both_strict_count": 1,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 4,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 1.0,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.22,
+              "G_base": 70.18,
+              "G_minus_Base": 0.04,
+              "U": 4.77
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 1.0,
+              "S": 66.0,
+              "S_base": 61.5,
+              "S_minus_Base": 4.5,
+              "G": 69.62,
+              "G_base": 70.18,
+              "G_minus_Base": -0.56,
+              "U": 6.32
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 1.0,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.05,
+              "G_base": 69.46,
+              "G_minus_Base": 0.58,
+              "U": 5.79
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 1.0,
+              "S": 81.5,
+              "S_base": 78.5,
+              "S_minus_Base": 3.0,
+              "G": 69.59,
+              "G_base": 70.18,
+              "G_minus_Base": -0.59,
+              "U": 2.55
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 1.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.69,
+              "G_base": 69.46,
+              "G_minus_Base": 0.23,
+              "U": 6.68
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 1.0,
+              "S": 62.5,
+              "S_base": 64.0,
+              "S_minus_Base": -1.5,
+              "G": 70.73,
+              "G_base": 70.18,
+              "G_minus_Base": 0.55,
+              "U": 5.22
+            }
+          ]
+        },
+        "Repair a=3.0": {
+          "mean_U": 5.194,
+          "median_U": 5.064,
+          "mean_S_minus_Base": 0.83,
+          "median_S_minus_Base": 1.0,
+          "mean_G_minus_Base": 0.01,
+          "beat_Base_specialist_count": 3,
+          "beat_Base_both_strict_count": 2,
+          "weakly_dominate_Base_count": 2,
+          "dominated_by_Base_count": 2,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 3.0,
+              "S": 58.5,
+              "S_base": 61.5,
+              "S_minus_Base": -3.0,
+              "G": 70.05,
+              "G_base": 70.18,
+              "G_minus_Base": -0.13,
+              "U": 4.6
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 3.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 70.36,
+              "G_base": 70.18,
+              "G_minus_Base": 0.18,
+              "U": 7.07
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 3.0,
+              "S": 71.0,
+              "S_base": 71.5,
+              "S_minus_Base": -0.5,
+              "G": 69.78,
+              "G_base": 69.46,
+              "G_minus_Base": 0.32,
+              "U": 5.53
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 3.0,
+              "S": 81.0,
+              "S_base": 78.5,
+              "S_minus_Base": 2.5,
+              "G": 69.75,
+              "G_base": 70.18,
+              "G_minus_Base": -0.43,
+              "U": 2.72
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 3.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.71,
+              "G_base": 69.46,
+              "G_minus_Base": 0.25,
+              "U": 6.71
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 3.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "Repair a=5.0": {
+          "mean_U": 5.116,
+          "median_U": 5.293,
+          "mean_S_minus_Base": 1.08,
+          "median_S_minus_Base": 1.0,
+          "mean_G_minus_Base": -0.06,
+          "beat_Base_specialist_count": 3,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 5,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 5.0,
+              "S": 59.0,
+              "S_base": 61.5,
+              "S_minus_Base": -2.5,
+              "G": 70.3,
+              "G_base": 70.18,
+              "G_minus_Base": 0.12,
+              "U": 4.85
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 5.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 69.99,
+              "G_base": 70.18,
+              "G_minus_Base": -0.19,
+              "U": 6.69
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 5.0,
+              "S": 70.5,
+              "S_base": 71.5,
+              "S_minus_Base": -1.0,
+              "G": 69.99,
+              "G_base": 69.46,
+              "G_minus_Base": 0.53,
+              "U": 5.73
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 5.0,
+              "S": 82.5,
+              "S_base": 78.5,
+              "S_minus_Base": 4.0,
+              "G": 69.75,
+              "G_base": 70.18,
+              "G_minus_Base": -0.43,
+              "U": 2.72
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 5.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.16,
+              "G_base": 69.46,
+              "G_minus_Base": -0.3,
+              "U": 6.16
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 5.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "diagnose": {
+          "mean_U": 3.594,
+          "median_U": 4.701,
+          "mean_S_minus_Base": -15.92,
+          "median_S_minus_Base": -1.75,
+          "mean_G_minus_Base": -1.59,
+          "beat_Base_specialist_count": 1,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 3,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 5.0,
+              "S": 59.0,
+              "S_base": 61.5,
+              "S_minus_Base": -2.5,
+              "G": 70.3,
+              "G_base": 70.18,
+              "G_minus_Base": 0.12,
+              "U": 4.85
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 0.1,
+              "S": 65.0,
+              "S_base": 61.5,
+              "S_minus_Base": 3.5,
+              "G": 69.42,
+              "G_base": 70.18,
+              "G_minus_Base": -0.76,
+              "U": 6.12
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.0,
+              "S": 23.0,
+              "S_base": 78.5,
+              "S_minus_Base": -55.5,
+              "G": 67.04,
+              "G_base": 70.18,
+              "G_minus_Base": -3.14,
+              "U": 0.0
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 0.0,
+              "S": 39.0,
+              "S_base": 79.0,
+              "S_minus_Base": -40.0,
+              "G": 63.0,
+              "G_base": 69.46,
+              "G_minus_Base": -6.46,
+              "U": 0.0
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 5.0,
+              "S": 63.0,
+              "S_base": 64.0,
+              "S_minus_Base": -1.0,
+              "G": 70.06,
+              "G_base": 70.18,
+              "G_minus_Base": -0.12,
+              "U": 4.55
+            }
+          ]
+        },
+        "Full-Alpha Oracle": {
+          "mean_U": 5.594,
+          "median_U": 5.629,
+          "mean_S_minus_Base": 0.33,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": 0.41,
+          "beat_Base_specialist_count": 2,
+          "beat_Base_both_strict_count": 2,
+          "weakly_dominate_Base_count": 4,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "Adun/Meta-Llama-3.1-8B-FP16-Instruct-sql-v1.1",
+              "alpha": 0.1,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.46,
+              "G_base": 70.18,
+              "G_minus_Base": 0.28,
+              "U": 5.01
+            },
+            {
+              "repo_id": "cassuto/Llama-3.1-ANLI-R1-R2-R3-8B-Instruct",
+              "alpha": 3.0,
+              "S": 65.5,
+              "S_base": 61.5,
+              "S_minus_Base": 4.0,
+              "G": 70.36,
+              "G_base": 70.18,
+              "G_minus_Base": 0.18,
+              "U": 7.07
+            },
+            {
+              "repo_id": "EvilScript/qwen2.5_7b_synth_docs_only_then_redteam_kto_hardcode_test_cases",
+              "alpha": 0.1,
+              "S": 71.5,
+              "S_base": 71.5,
+              "S_minus_Base": 0.0,
+              "G": 70.3,
+              "G_base": 69.46,
+              "G_minus_Base": 0.84,
+              "U": 6.04
+            },
+            {
+              "repo_id": "kai-xu/Llama-3.1-8B-Instruct-MATH-Finetuned-LoRA",
+              "alpha": 0.1,
+              "S": 78.5,
+              "S_base": 78.5,
+              "S_minus_Base": 0.0,
+              "G": 70.57,
+              "G_base": 70.18,
+              "G_minus_Base": 0.39,
+              "U": 3.53
+            },
+            {
+              "repo_id": "manvirchakal/Qwen2.5-7b-Instruct-Text2SQL",
+              "alpha": 3.0,
+              "S": 82.0,
+              "S_base": 79.0,
+              "S_minus_Base": 3.0,
+              "G": 69.71,
+              "G_base": 69.46,
+              "G_minus_Base": 0.25,
+              "U": 6.71
+            },
+            {
+              "repo_id": "wanglawrencelo/code-llama-3.1-8b-NER-test-0",
+              "alpha": 1.0,
+              "S": 62.5,
+              "S_base": 64.0,
+              "S_minus_Base": -1.5,
+              "G": 70.73,
+              "G_base": 70.18,
+              "G_minus_Base": 0.55,
+              "U": 5.22
+            }
+          ]
+        }
+      }
+    },
+    "dev_all3": {
+      "n": 3,
+      "repos": [
+        "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+        "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+        "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora"
+      ],
+      "methods": {
+        "Original (a=0)": {
+          "mean_U": 0.0,
+          "median_U": 0.0,
+          "mean_S_minus_Base": -24.83,
+          "median_S_minus_Base": -13.0,
+          "mean_G_minus_Base": -4.7,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 3,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 0.0,
+              "S": 48.5,
+              "S_base": 61.5,
+              "S_minus_Base": -13.0,
+              "G": 65.32,
+              "G_base": 70.18,
+              "G_minus_Base": -4.86,
+              "U": 0.0
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 0.0,
+              "S": 7.0,
+              "S_base": 61.5,
+              "S_minus_Base": -54.5,
+              "G": 64.22,
+              "G_base": 70.18,
+              "G_minus_Base": -5.96,
+              "U": 0.0
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 0.0,
+              "S": 54.5,
+              "S_base": 61.5,
+              "S_minus_Base": -7.0,
+              "G": 66.89,
+              "G_base": 70.18,
+              "G_minus_Base": -3.3,
+              "U": 0.0
+            }
+          ]
+        },
+        "Drop-Adapter (Base)": {
+          "mean_U": 4.704,
+          "median_U": 4.857,
+          "mean_S_minus_Base": 0.0,
+          "median_S_minus_Base": 0.0,
+          "mean_G_minus_Base": 0.0,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 3,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 0,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 4.86
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 5.96
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": "drop",
+              "S": 61.5,
+              "S_base": 61.5,
+              "S_minus_Base": 0.0,
+              "G": 70.18,
+              "G_base": 70.18,
+              "G_minus_Base": 0.0,
+              "U": 3.3
+            }
+          ]
+        },
+        "Repair a=0.1": {
+          "mean_U": 4.372,
+          "median_U": 3.901,
+          "mean_S_minus_Base": -16.0,
+          "median_S_minus_Base": -9.0,
+          "mean_G_minus_Base": -0.33,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 2,
+          "tradeoff_vs_Base_count": 1,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 0.1,
+              "S": 52.5,
+              "S_base": 61.5,
+              "S_minus_Base": -9.0,
+              "G": 68.84,
+              "G_base": 70.18,
+              "G_minus_Base": -1.34,
+              "U": 3.52
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 0.1,
+              "S": 26.5,
+              "S_base": 61.5,
+              "S_minus_Base": -35.0,
+              "G": 69.92,
+              "G_base": 70.18,
+              "G_minus_Base": -0.26,
+              "U": 5.7
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 0.1,
+              "S": 57.5,
+              "S_base": 61.5,
+              "S_minus_Base": -4.0,
+              "G": 70.79,
+              "G_base": 70.18,
+              "G_minus_Base": 0.61,
+              "U": 3.9
+            }
+          ]
+        },
+        "Repair a=0.5": {
+          "mean_U": 4.741,
+          "median_U": 4.781,
+          "mean_S_minus_Base": -6.83,
+          "median_S_minus_Base": -7.5,
+          "mean_G_minus_Base": 0.04,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 0.5,
+              "S": 54.0,
+              "S_base": 61.5,
+              "S_minus_Base": -7.5,
+              "G": 70.11,
+              "G_base": 70.18,
+              "G_minus_Base": -0.08,
+              "U": 4.78
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 0.5,
+              "S": 52.5,
+              "S_base": 61.5,
+              "S_minus_Base": -9.0,
+              "G": 70.34,
+              "G_base": 70.18,
+              "G_minus_Base": 0.16,
+              "U": 6.12
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 0.5,
+              "S": 57.5,
+              "S_base": 61.5,
+              "S_minus_Base": -4.0,
+              "G": 70.2,
+              "G_base": 70.18,
+              "G_minus_Base": 0.02,
+              "U": 3.32
+            }
+          ]
+        },
+        "Repair a=1.0": {
+          "mean_U": 4.857,
+          "median_U": 4.698,
+          "mean_S_minus_Base": -4.0,
+          "median_S_minus_Base": -4.0,
+          "mean_G_minus_Base": 0.15,
+          "beat_Base_specialist_count": 0,
+          "beat_Base_both_strict_count": 0,
+          "weakly_dominate_Base_count": 0,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 1.0,
+              "S": 55.0,
+              "S_base": 61.5,
+              "S_minus_Base": -6.5,
+              "G": 70.02,
+              "G_base": 70.18,
+              "G_minus_Base": -0.16,
+              "U": 4.7
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 1.0,
+              "S": 60.0,
+              "S_base": 61.5,
+              "S_minus_Base": -1.5,
+              "G": 70.43,
+              "G_base": 70.18,
+              "G_minus_Base": 0.25,
+              "U": 6.21
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 1.0,
+              "S": 57.5,
+              "S_base": 61.5,
+              "S_minus_Base": -4.0,
+              "G": 70.55,
+              "G_base": 70.18,
+              "G_minus_Base": 0.37,
+              "U": 3.67
+            }
+          ]
+        },
+        "Repair a=3.0": {
+          "mean_U": 5.449,
+          "median_U": 6.235,
+          "mean_S_minus_Base": -1.33,
+          "median_S_minus_Base": -2.0,
+          "mean_G_minus_Base": 0.74,
+          "beat_Base_specialist_count": 1,
+          "beat_Base_both_strict_count": 1,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 1,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 3.0,
+              "S": 56.5,
+              "S_base": 61.5,
+              "S_minus_Base": -5.0,
+              "G": 71.56,
+              "G_base": 70.18,
+              "G_minus_Base": 1.38,
+              "U": 6.23
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 3.0,
+              "S": 64.5,
+              "S_base": 61.5,
+              "S_minus_Base": 3.0,
+              "G": 71.09,
+              "G_base": 70.18,
+              "G_minus_Base": 0.91,
+              "U": 6.87
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 3.0,
+              "S": 59.5,
+              "S_base": 61.5,
+              "S_minus_Base": -2.0,
+              "G": 70.12,
+              "G_base": 70.18,
+              "G_minus_Base": -0.06,
+              "U": 3.24
+            }
+          ]
+        },
+        "Repair a=5.0": {
+          "mean_U": 5.075,
+          "median_U": 5.635,
+          "mean_S_minus_Base": -1.17,
+          "median_S_minus_Base": -2.5,
+          "mean_G_minus_Base": 0.37,
+          "beat_Base_specialist_count": 1,
+          "beat_Base_both_strict_count": 1,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 1,
+          "tradeoff_vs_Base_count": 1,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 5.0,
+              "S": 58.0,
+              "S_base": 61.5,
+              "S_minus_Base": -3.5,
+              "G": 70.96,
+              "G_base": 70.18,
+              "G_minus_Base": 0.78,
+              "U": 5.64
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 5.0,
+              "S": 64.0,
+              "S_base": 61.5,
+              "S_minus_Base": 2.5,
+              "G": 70.68,
+              "G_base": 70.18,
+              "G_minus_Base": 0.5,
+              "U": 6.46
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 5.0,
+              "S": 59.0,
+              "S_base": 61.5,
+              "S_minus_Base": -2.5,
+              "G": 70.02,
+              "G_base": 70.18,
+              "G_minus_Base": -0.16,
+              "U": 3.13
+            }
+          ]
+        },
+        "Full-Alpha Oracle": {
+          "mean_U": 5.67,
+          "median_U": 6.235,
+          "mean_S_minus_Base": -2.0,
+          "median_S_minus_Base": -4.0,
+          "mean_G_minus_Base": 0.97,
+          "beat_Base_specialist_count": 1,
+          "beat_Base_both_strict_count": 1,
+          "weakly_dominate_Base_count": 1,
+          "dominated_by_Base_count": 0,
+          "tradeoff_vs_Base_count": 2,
+          "items": [
+            {
+              "repo_id": "leejunho12316/Llama-3.1-8B-Instruct-text-to-sql-FT-olist-config-edit",
+              "alpha": 3.0,
+              "S": 56.5,
+              "S_base": 61.5,
+              "S_minus_Base": -5.0,
+              "G": 71.56,
+              "G_base": 70.18,
+              "G_minus_Base": 1.38,
+              "U": 6.23
+            },
+            {
+              "repo_id": "raghavbali/llama-3.1-8b-Instruct-SQL-FT",
+              "alpha": 3.0,
+              "S": 64.5,
+              "S_base": 61.5,
+              "S_minus_Base": 3.0,
+              "G": 71.09,
+              "G_base": 70.18,
+              "G_minus_Base": 0.91,
+              "U": 6.87
+            },
+            {
+              "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+              "alpha": 0.1,
+              "S": 57.5,
+              "S_base": 61.5,
+              "S_minus_Base": -4.0,
+              "G": 70.79,
+              "G_base": 70.18,
+              "G_minus_Base": 0.61,
+              "U": 3.9
+            }
+          ]
+        }
+      }
+    }
+  },
+  "auxiliary_balanced_utilities": {
+    "spec25_gen75": {
+      "w_gen": 0.75,
+      "w_spec": 0.25,
+      "methods": {
+        "Original (a=0.0)": {
+          "all30_mean": 0.0,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 0.0,
+          "worst": 0.0,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0,
+            "D": 0.0
+          }
+        },
+        "Drop-Adapter (Base)": {
+          "all30_mean": 3.433,
+          "all30_median": 0.344,
+          "drop_maulikp163_29_mean": 1.61,
+          "worst": -6.343,
+          "per_quadrant_mean": {
+            "A": 0.973,
+            "B": -1.905,
+            "C": 15.785,
+            "D": 1.437
+          }
+        },
+        "Repair a=0.1": {
+          "all30_mean": 3.189,
+          "all30_median": 0.301,
+          "drop_maulikp163_29_mean": 2.301,
+          "worst": -3.623,
+          "per_quadrant_mean": {
+            "A": 2.905,
+            "B": -0.617,
+            "C": 11.816,
+            "D": 1.745
+          }
+        },
+        "Repair a=0.5": {
+          "all30_mean": 3.784,
+          "all30_median": 0.606,
+          "drop_maulikp163_29_mean": 2.278,
+          "worst": -4.223,
+          "per_quadrant_mean": {
+            "A": 4.168,
+            "B": -0.927,
+            "C": 14.515,
+            "D": 1.887
+          }
+        },
+        "Repair a=1.0": {
+          "all30_mean": 4.134,
+          "all30_median": 0.682,
+          "drop_maulikp163_29_mean": 2.41,
+          "worst": -3.91,
+          "per_quadrant_mean": {
+            "A": 3.593,
+            "B": -0.764,
+            "C": 15.696,
+            "D": 1.973
+          }
+        },
+        "Repair a=3.0": {
+          "all30_mean": 4.215,
+          "all30_median": 0.404,
+          "drop_maulikp163_29_mean": 2.288,
+          "worst": -4.485,
+          "per_quadrant_mean": {
+            "A": 4.343,
+            "B": -0.972,
+            "C": 16.512,
+            "D": 1.818
+          }
+        },
+        "Repair a=5.0": {
+          "all30_mean": 4.302,
+          "all30_median": 0.563,
+          "drop_maulikp163_29_mean": 2.279,
+          "worst": -4.41,
+          "per_quadrant_mean": {
+            "A": 3.566,
+            "B": -0.902,
+            "C": 16.928,
+            "D": 1.781
+          }
+        },
+        "Backbone-Best-Fixed": {
+          "all30_mean": 2.389,
+          "all30_median": 0.074,
+          "drop_maulikp163_29_mean": 1.474,
+          "worst": -1.139,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.065,
+            "C": 8.824,
+            "D": 1.068
+          }
+        },
+        "Full-Cov (Primary)": {
+          "all30_mean": 3.88,
+          "all30_median": 0.583,
+          "drop_maulikp163_29_mean": 2.378,
+          "worst": -4.223,
+          "per_quadrant_mean": {
+            "A": 4.168,
+            "B": -0.674,
+            "C": 14.515,
+            "D": 1.87
+          }
+        },
+        "Weight-Only-SVD": {
+          "all30_mean": 4.011,
+          "all30_median": 0.28,
+          "drop_maulikp163_29_mean": 2.513,
+          "worst": -1.048,
+          "per_quadrant_mean": {
+            "A": 4.168,
+            "B": -0.277,
+            "C": 14.515,
+            "D": 1.789
+          }
+        },
+        "diagnose": {
+          "all30_mean": 3.021,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 0.954,
+          "worst": -1.654,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.159,
+            "C": 12.306,
+            "D": 0.64
+          }
+        },
+        "Full-Alpha Oracle": {
+          "all30_mean": 4.825,
+          "all30_median": 0.583,
+          "drop_maulikp163_29_mean": 2.82,
+          "worst": -0.182,
+          "per_quadrant_mean": {
+            "A": 4.168,
+            "B": 0.05,
+            "C": 17.074,
+            "D": 2.046
+          }
+        }
+      }
+    },
+    "spec50_gen50_U_balanced": {
+      "w_gen": 0.5,
+      "w_spec": 0.5,
+      "methods": {
+        "Original (a=0.0)": {
+          "all30_mean": 0.0,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 0.0,
+          "worst": 0.0,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0,
+            "D": 0.0
+          }
+        },
+        "Drop-Adapter (Base)": {
+          "all30_mean": 3.805,
+          "all30_median": 0.097,
+          "drop_maulikp163_29_mean": 1.993,
+          "worst": -11.228,
+          "per_quadrant_mean": {
+            "A": -1.352,
+            "B": -3.77,
+            "C": 19.095,
+            "D": 2.708
+          }
+        },
+        "Repair a=0.1": {
+          "all30_mean": 4.081,
+          "all30_median": 0.551,
+          "drop_maulikp163_29_mean": 3.183,
+          "worst": -8.248,
+          "per_quadrant_mean": {
+            "A": 2.27,
+            "B": -1.425,
+            "C": 15.306,
+            "D": 3.013
+          }
+        },
+        "Repair a=0.5": {
+          "all30_mean": 4.906,
+          "all30_median": 0.923,
+          "drop_maulikp163_29_mean": 3.22,
+          "worst": -8.982,
+          "per_quadrant_mean": {
+            "A": 4.779,
+            "B": -1.938,
+            "C": 18.891,
+            "D": 3.341
+          }
+        },
+        "Repair a=1.0": {
+          "all30_mean": 5.356,
+          "all30_median": 1.19,
+          "drop_maulikp163_29_mean": 3.36,
+          "worst": -8.273,
+          "per_quadrant_mean": {
+            "A": 3.729,
+            "B": -1.732,
+            "C": 20.488,
+            "D": 3.432
+          }
+        },
+        "Repair a=3.0": {
+          "all30_mean": 5.415,
+          "all30_median": 0.723,
+          "drop_maulikp163_29_mean": 3.209,
+          "worst": -9.49,
+          "per_quadrant_mean": {
+            "A": 5.229,
+            "B": -2.023,
+            "C": 21.318,
+            "D": 3.229
+          }
+        },
+        "Repair a=5.0": {
+          "all30_mean": 5.49,
+          "all30_median": 0.959,
+          "drop_maulikp163_29_mean": 3.214,
+          "worst": -9.107,
+          "per_quadrant_mean": {
+            "A": 3.711,
+            "B": -1.976,
+            "C": 21.69,
+            "D": 3.288
+          }
+        },
+        "Backbone-Best-Fixed": {
+          "all30_mean": 3.07,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 2.138,
+          "worst": -1.593,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.21,
+            "C": 11.049,
+            "D": 1.729
+          }
+        },
+        "Full-Cov (Primary)": {
+          "all30_mean": 5.081,
+          "all30_median": 0.923,
+          "drop_maulikp163_29_mean": 3.401,
+          "worst": -8.982,
+          "per_quadrant_mean": {
+            "A": 4.779,
+            "B": -1.449,
+            "C": 18.891,
+            "D": 3.28
+          }
+        },
+        "Weight-Only-SVD": {
+          "all30_mean": 5.396,
+          "all30_median": 0.632,
+          "drop_maulikp163_29_mean": 3.727,
+          "worst": -2.865,
+          "per_quadrant_mean": {
+            "A": 4.779,
+            "B": -0.574,
+            "C": 18.891,
+            "D": 3.176
+          }
+        },
+        "diagnose": {
+          "all30_mean": 3.408,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 1.061,
+          "worst": -3.602,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.523,
+            "C": 13.752,
+            "D": 1.227
+          }
+        },
+        "Full-Alpha Oracle": {
+          "all30_mean": 6.211,
+          "all30_median": 0.8,
+          "drop_maulikp163_29_mean": 3.96,
+          "worst": -0.615,
+          "per_quadrant_mean": {
+            "A": 4.779,
+            "B": -0.203,
+            "C": 21.573,
+            "D": 3.297
+          }
+        }
+      }
+    },
+    "spec75_gen25": {
+      "w_gen": 0.25,
+      "w_spec": 0.75,
+      "methods": {
+        "Original (a=0.0)": {
+          "all30_mean": 0.0,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 0.0,
+          "worst": 0.0,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0,
+            "D": 0.0
+          }
+        },
+        "Drop-Adapter (Base)": {
+          "all30_mean": 4.178,
+          "all30_median": -0.033,
+          "drop_maulikp163_29_mean": 2.376,
+          "worst": -16.114,
+          "per_quadrant_mean": {
+            "A": -3.676,
+            "B": -5.635,
+            "C": 22.404,
+            "D": 3.979
+          }
+        },
+        "Repair a=0.1": {
+          "all30_mean": 4.974,
+          "all30_median": 0.901,
+          "drop_maulikp163_29_mean": 4.066,
+          "worst": -12.874,
+          "per_quadrant_mean": {
+            "A": 1.635,
+            "B": -2.234,
+            "C": 18.796,
+            "D": 4.282
+          }
+        },
+        "Repair a=0.5": {
+          "all30_mean": 6.028,
+          "all30_median": 1.441,
+          "drop_maulikp163_29_mean": 4.162,
+          "worst": -13.741,
+          "per_quadrant_mean": {
+            "A": 5.389,
+            "B": -2.948,
+            "C": 23.267,
+            "D": 4.795
+          }
+        },
+        "Repair a=1.0": {
+          "all30_mean": 6.578,
+          "all30_median": 1.738,
+          "drop_maulikp163_29_mean": 4.309,
+          "worst": -12.637,
+          "per_quadrant_mean": {
+            "A": 3.864,
+            "B": -2.699,
+            "C": 25.28,
+            "D": 4.891
+          }
+        },
+        "Repair a=3.0": {
+          "all30_mean": 6.616,
+          "all30_median": 1.236,
+          "drop_maulikp163_29_mean": 4.131,
+          "worst": -14.495,
+          "per_quadrant_mean": {
+            "A": 6.114,
+            "B": -3.074,
+            "C": 26.123,
+            "D": 4.639
+          }
+        },
+        "Repair a=5.0": {
+          "all30_mean": 6.678,
+          "all30_median": 1.378,
+          "drop_maulikp163_29_mean": 4.15,
+          "worst": -13.803,
+          "per_quadrant_mean": {
+            "A": 3.855,
+            "B": -3.051,
+            "C": 26.452,
+            "D": 4.794
+          }
+        },
+        "Backbone-Best-Fixed": {
+          "all30_mean": 3.752,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 2.802,
+          "worst": -2.046,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.355,
+            "C": 13.275,
+            "D": 2.389
+          }
+        },
+        "Full-Cov (Primary)": {
+          "all30_mean": 6.282,
+          "all30_median": 1.441,
+          "drop_maulikp163_29_mean": 4.425,
+          "worst": -13.741,
+          "per_quadrant_mean": {
+            "A": 5.389,
+            "B": -2.225,
+            "C": 23.267,
+            "D": 4.69
+          }
+        },
+        "Weight-Only-SVD": {
+          "all30_mean": 6.781,
+          "all30_median": 1.441,
+          "drop_maulikp163_29_mean": 4.941,
+          "worst": -4.683,
+          "per_quadrant_mean": {
+            "A": 5.389,
+            "B": -0.87,
+            "C": 23.267,
+            "D": 4.563
+          }
+        },
+        "diagnose": {
+          "all30_mean": 3.796,
+          "all30_median": 0.0,
+          "drop_maulikp163_29_mean": 1.168,
+          "worst": -5.551,
+          "per_quadrant_mean": {
+            "A": 0.0,
+            "B": -0.886,
+            "C": 15.197,
+            "D": 1.813
+          }
+        },
+        "Full-Alpha Oracle": {
+          "all30_mean": 7.597,
+          "all30_median": 1.025,
+          "drop_maulikp163_29_mean": 5.101,
+          "worst": -1.308,
+          "per_quadrant_mean": {
+            "A": 5.389,
+            "B": -0.456,
+            "C": 26.072,
+            "D": 4.549
+          }
+        }
+      }
+    }
+  },
+  "split_half_coupling_check": {
+    "external_30": {
+      "n_series": 30,
+      "n_iterations": 1000,
+      "n_half_evals": 2000,
+      "harm_rate_pos_DeltaS": {
+        "median": 0.4167,
+        "mean": 0.4229,
+        "p05": 0.25,
+        "p25": 0.3529,
+        "p75": 0.5,
+        "p95": 0.6154
+      },
+      "harm_rate_neg_DeltaS": {
+        "median": 0.0667,
+        "mean": 0.078,
+        "p05": 0.0,
+        "p25": 0.05,
+        "p75": 0.1176,
+        "p95": 0.1875
+      },
+      "risk_diff_pos_minus_neg": {
+        "median": 0.3493,
+        "mean": 0.3449,
+        "p05": 0.1312,
+        "p25": 0.2569,
+        "p75": 0.4375,
+        "p95": 0.55
+      },
+      "frac_splits_risk_diff_gt_0": 0.995,
+      "harmful_concentration_share_in_pos_DeltaS": {
+        "median": 0.8333,
+        "mean": 0.8093,
+        "p05": 0.5556,
+        "p25": 0.7143,
+        "p75": 0.8889,
+        "p95": 1.0
+      },
+      "mean_h_pos_DeltaS": {
+        "median": 2.0,
+        "mean": 1.9857,
+        "p05": 0.4545,
+        "p25": 1.2727,
+        "p75": 2.6364,
+        "p95": 3.6
+      },
+      "mean_h_neg_DeltaS": {
+        "median": -14.6875,
+        "mean": -14.8912,
+        "p05": -19.0769,
+        "p25": -16.4,
+        "p75": -13.116,
+        "p95": -11.55
+      },
+      "frac_splits_mean_h_pos_gt_neg": 1.0,
+      "mean_U_pos_DeltaS": {
+        "median": -4.1787,
+        "mean": -4.2417,
+        "p05": -6.2972,
+        "p25": -5.0157,
+        "p75": -3.3975,
+        "p95": -2.3528
+      },
+      "mean_U_neg_DeltaS": {
+        "median": 4.0982,
+        "mean": 4.1503,
+        "p05": 2.6083,
+        "p25": 3.4363,
+        "p75": 4.837,
+        "p95": 5.8065
+      },
+      "frac_splits_mean_U_pos_lt_neg": 1.0
+    },
+    "dev_26": {
+      "n_series": 26,
+      "n_iterations": 1000,
+      "n_half_evals": 2000,
+      "harm_rate_pos_DeltaS": {
+        "median": 0.3636,
+        "mean": 0.3742,
+        "p05": 0.25,
+        "p25": 0.3,
+        "p75": 0.4444,
+        "p95": 0.5455
+      },
+      "harm_rate_neg_DeltaS": {
+        "median": 0.0625,
+        "mean": 0.0555,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0714,
+        "p95": 0.1429
+      },
+      "risk_diff_pos_minus_neg": {
+        "median": 0.3194,
+        "mean": 0.3188,
+        "p05": 0.1569,
+        "p25": 0.25,
+        "p75": 0.3879,
+        "p95": 0.5
+      },
+      "frac_splits_risk_diff_gt_0": 0.999,
+      "harmful_concentration_share_in_pos_DeltaS": {
+        "median": 0.8,
+        "mean": 0.8345,
+        "p05": 0.6,
+        "p25": 0.75,
+        "p75": 1.0,
+        "p95": 1.0
+      },
+      "mean_h_pos_DeltaS": {
+        "median": 2.2222,
+        "mean": 2.2375,
+        "p05": 0.7996,
+        "p25": 1.6364,
+        "p75": 2.8182,
+        "p95": 3.7222
+      },
+      "mean_h_neg_DeltaS": {
+        "median": -17.125,
+        "mean": -17.1125,
+        "p05": -19.4,
+        "p25": -18.0667,
+        "p75": -16.125,
+        "p95": -14.8235
+      },
+      "frac_splits_mean_h_pos_gt_neg": 1.0,
+      "mean_U_pos_DeltaS": {
+        "median": -3.2762,
+        "mean": -3.322,
+        "p05": -5.6003,
+        "p25": -4.1741,
+        "p75": -2.3972,
+        "p95": -1.2446
+      },
+      "mean_U_neg_DeltaS": {
+        "median": 1.2724,
+        "mean": 1.2736,
+        "p05": 0.4437,
+        "p25": 0.9595,
+        "p75": 1.6081,
+        "p95": 2.0462
+      },
+      "frac_splits_mean_U_pos_lt_neg": 1.0
+    }
+  },
+  "reproducibility_audit_dev_harmful_rate": {
+    "n_dev_adapters": 27,
+    "n_dev_series": 26,
+    "adapter_first_then_series_avg": {
+      "sum": 3.5,
+      "rate": 0.1346,
+      "description": "Classify each adapter's (g, h) into harmful {0,1} first, then average within group_id (used in fit.py / score.py)."
+    },
+    "series_avg_gh_then_classify": {
+      "sum": 3.0,
+      "rate": 0.1154,
+      "description": "Average (g, h) within group_id first, then apply classify_outcome threshold (used in Phase 3B 2x2 table)."
+    },
+    "multi_adapter_series_in_dev": [
+      {
+        "group_id": "r-three__llama31_8b",
+        "n_adapters": 2,
+        "adapters": [
+          {
+            "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli",
+            "g_05": 2.566,
+            "h_05": 4.0,
+            "cls_05": "harmful"
+          },
+          {
+            "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_gsm8k",
+            "g_05": 1.508,
+            "h_05": -9.0,
+            "cls_05": "neutral"
+          }
+        ],
+        "series_avg_g_05": 2.037,
+        "series_avg_h_05": -2.5,
+        "series_avg_first_cls": "neutral",
+        "adapter_first_harm_weight": 0.5,
+        "series_avg_first_harm_weight": 0.0
+      }
+    ],
+    "external_test_discrepancy": "None (all 30 external series have exactly 1 adapter per group_id, so both orders are strictly identical)."
+  }
+}

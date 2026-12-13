@@ -1,0 +1,423 @@
+{
+  "dev_best_fixed_alpha": 0.1,
+  "backbone_best_fixed_alpha": {
+    "NousResearch/Meta-Llama-3.1-8B-Instruct": 0.1,
+    "Qwen/Qwen2.5-7B-Instruct": 0.0
+  },
+  "dev_fixed_U": {
+    "0.0": 0.0,
+    "0.1": 0.10238461538461398,
+    "0.5": -0.4300000000000008,
+    "1.0": -0.7120576923076929,
+    "3.0": -1.108750000000003,
+    "5.0": -1.7794807692307715
+  },
+  "primary_policy_lock": {
+    "primary_feature_set": "Full-Cov",
+    "primary_policy": "Binary-0.5_Point",
+    "selection_rule_used": "highest_dev_oof_U_with_harm<=0.10_and_rec>=0.20",
+    "dev_oof_stats": {
+      "dev_oof_mean_U": 0.107,
+      "dev_oof_harmful_rate": 0.0769,
+      "dev_oof_recommend_rate": 0.8077,
+      "dev_oof_abstain_rate": 0.0
+    },
+    "all_full_cov_dev_oof": {
+      "Binary-0.5_Margin": {
+        "dev_oof_mean_U": 0.0,
+        "dev_oof_harmful_rate": 0.0,
+        "dev_oof_recommend_rate": 0.0,
+        "dev_oof_abstain_rate": 0.8077
+      },
+      "Binary-1.0_Margin": {
+        "dev_oof_mean_U": 0.0,
+        "dev_oof_harmful_rate": 0.0,
+        "dev_oof_recommend_rate": 0.0,
+        "dev_oof_abstain_rate": 0.8077
+      },
+      "Multi-Alpha_Margin": {
+        "dev_oof_mean_U": 0.0,
+        "dev_oof_harmful_rate": 0.0,
+        "dev_oof_recommend_rate": 0.0,
+        "dev_oof_abstain_rate": 0.8462
+      },
+      "Binary-0.5_Point": {
+        "dev_oof_mean_U": 0.107,
+        "dev_oof_harmful_rate": 0.0769,
+        "dev_oof_recommend_rate": 0.8077,
+        "dev_oof_abstain_rate": 0.0
+      },
+      "Binary-1.0_Point": {
+        "dev_oof_mean_U": -0.1,
+        "dev_oof_harmful_rate": 0.0769,
+        "dev_oof_recommend_rate": 0.8077,
+        "dev_oof_abstain_rate": 0.0
+      },
+      "Multi-Alpha_Point": {
+        "dev_oof_mean_U": -0.08,
+        "dev_oof_harmful_rate": 0.1538,
+        "dev_oof_recommend_rate": 0.8462,
+        "dev_oof_abstain_rate": 0.0
+      }
+    },
+    "dev_best_fixed_alpha": 0.1,
+    "backbone_best_fixed_alpha": {
+      "NousResearch/Meta-Llama-3.1-8B-Instruct": 0.1,
+      "Qwen/Qwen2.5-7B-Instruct": 0.0
+    }
+  },
+  "feature_sets": {
+    "Full-Cov": {
+      "lam_g": 0.1,
+      "lam_h": 100.0,
+      "margin_g_q90": 1.884,
+      "margin_h_q90": 23.158,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8077
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8077
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8462
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": 0.107,
+          "dev_oof_harmful_rate": 0.0769,
+          "dev_oof_recommend_rate": 0.8077,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.1,
+          "dev_oof_harmful_rate": 0.0769,
+          "dev_oof_recommend_rate": 0.8077,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -0.08,
+          "dev_oof_harmful_rate": 0.1538,
+          "dev_oof_recommend_rate": 0.8462,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "D0-Alpha-Only": {
+      "lam_g": 1.0,
+      "lam_h": 10.0,
+      "margin_g_q90": 2.021,
+      "margin_h_q90": 24.847,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9423
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9423
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9615
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": -0.466,
+          "dev_oof_harmful_rate": 0.1346,
+          "dev_oof_recommend_rate": 0.9423,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.747,
+          "dev_oof_harmful_rate": 0.1346,
+          "dev_oof_recommend_rate": 0.9423,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -1.659,
+          "dev_oof_harmful_rate": 0.25,
+          "dev_oof_recommend_rate": 0.9615,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "D0-Da-Alpha": {
+      "lam_g": 1.0,
+      "lam_h": 10.0,
+      "margin_g_q90": 2.089,
+      "margin_h_q90": 25.989,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9231
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9231
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9423
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": -0.439,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.9231,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.722,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.9231,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -1.338,
+          "dev_oof_harmful_rate": 0.2115,
+          "dev_oof_recommend_rate": 0.9423,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "No-MLP-Cov": {
+      "lam_g": 0.1,
+      "lam_h": 100.0,
+      "margin_g_q90": 2.114,
+      "margin_h_q90": 23.793,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9423
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9038
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.9423
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": -0.422,
+          "dev_oof_harmful_rate": 0.1346,
+          "dev_oof_recommend_rate": 0.9423,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.769,
+          "dev_oof_harmful_rate": 0.1346,
+          "dev_oof_recommend_rate": 0.9038,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -1.167,
+          "dev_oof_harmful_rate": 0.25,
+          "dev_oof_recommend_rate": 0.9423,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "Permuted-Cache": {
+      "lam_g": 1.0,
+      "lam_h": 100.0,
+      "margin_g_q90": 1.68,
+      "margin_h_q90": 21.554,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.7885
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8269
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8269
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": 0.092,
+          "dev_oof_harmful_rate": 0.0962,
+          "dev_oof_recommend_rate": 0.7885,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.153,
+          "dev_oof_harmful_rate": 0.0962,
+          "dev_oof_recommend_rate": 0.8269,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -0.089,
+          "dev_oof_harmful_rate": 0.1731,
+          "dev_oof_recommend_rate": 0.8269,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "Identity-Cache": {
+      "lam_g": 1.0,
+      "lam_h": 100.0,
+      "margin_g_q90": 1.49,
+      "margin_h_q90": 23.032,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.6923
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.6923
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.217,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0385,
+          "dev_oof_abstain_rate": 0.7308
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": 0.12,
+          "dev_oof_harmful_rate": 0.0769,
+          "dev_oof_recommend_rate": 0.6923,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.083,
+          "dev_oof_harmful_rate": 0.0769,
+          "dev_oof_recommend_rate": 0.6923,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -0.541,
+          "dev_oof_harmful_rate": 0.1538,
+          "dev_oof_recommend_rate": 0.7692,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "Weight-Only-Basic": {
+      "lam_g": 1.0,
+      "lam_h": 10.0,
+      "margin_g_q90": 1.862,
+      "margin_h_q90": 24.258,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8462
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8462
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8846
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": -0.509,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.8462,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.795,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.8462,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -1.066,
+          "dev_oof_harmful_rate": 0.1538,
+          "dev_oof_recommend_rate": 0.8846,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    },
+    "Weight-Only-SVD": {
+      "lam_g": 1.0,
+      "lam_h": 100.0,
+      "margin_g_q90": 2.095,
+      "margin_h_q90": 24.125,
+      "oof_policies": {
+        "Binary-0.5_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8462
+        },
+        "Binary-1.0_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8462
+        },
+        "Multi-Alpha_Margin": {
+          "dev_oof_mean_U": 0.0,
+          "dev_oof_harmful_rate": 0.0,
+          "dev_oof_recommend_rate": 0.0,
+          "dev_oof_abstain_rate": 0.8846
+        },
+        "Binary-0.5_Point": {
+          "dev_oof_mean_U": -0.509,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.8462,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Binary-1.0_Point": {
+          "dev_oof_mean_U": -0.795,
+          "dev_oof_harmful_rate": 0.1154,
+          "dev_oof_recommend_rate": 0.8462,
+          "dev_oof_abstain_rate": 0.0
+        },
+        "Multi-Alpha_Point": {
+          "dev_oof_mean_U": -1.056,
+          "dev_oof_harmful_rate": 0.1538,
+          "dev_oof_recommend_rate": 0.8846,
+          "dev_oof_abstain_rate": 0.0
+        }
+      }
+    }
+  }
+}

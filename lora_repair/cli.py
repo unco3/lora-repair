@@ -31,6 +31,7 @@ from lora_repair.covariance import (
     save_covariance_cache,
 )
 from lora_repair.diagnose import diagnose_adapter, optimize_alpha
+from lora_repair.inspect_adapter import DEFAULT_CANDIDATE_ALPHAS, inspect_adapter
 from lora_repair.repair import (
     PRESETS,
     merge_peft_adapters,
@@ -272,6 +273,21 @@ def _cmd_merge(args: argparse.Namespace) -> None:
     print(json.dumps(manifest, indent=2))
 
 
+def _cmd_inspect(args: argparse.Namespace) -> None:
+    alphas = [float(x) for x in args.alphas.split(",")] if args.alphas else list(DEFAULT_CANDIDATE_ALPHAS)
+    res = inspect_adapter(
+        adapter_dir=args.adapter,
+        cov_cache_path=args.cov_cache,
+        candidate_alphas=alphas,
+        predictor_path=args.predictor,
+        features_only=args.features_only or (args.predictor is None),
+        cache_mode=args.cache_mode,
+        use_fast_path=not args.exact_direct,
+        expected_cache_sha256=args.cache_sha256,
+    )
+    print(json.dumps(res, indent=2))
+
+
 def main(argv: Optional[Sequence[str]] = None) -> None:
     parser = argparse.ArgumentParser(
         prog="lora-repair",
@@ -350,6 +366,19 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_mrg.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
     p_mrg.add_argument("--device", default=None)
     p_mrg.set_defaults(func=_cmd_merge)
+
+    # 6. inspect (CPU-only offline inspection & prediction)
+    p_ins = sub.add_parser("inspect", help="CPU-only offline LoRA inspection & repair prediction (zero LLM load).")
+    p_ins.add_argument("--adapter", required=True, help="Local PEFT adapter directory (safetensors).")
+    p_ins.add_argument("--cov-cache", required=True, help="Local precomputed woodbury_v1 cache (.pt).")
+    p_ins.add_argument("--predictor", default=None, help="Optional JSON predictor file.")
+    p_ins.add_argument("--features-only", action="store_true", help="Output raw features only (decision/alpha=null).")
+    p_ins.add_argument("--alphas", default=None, help="Comma-separated candidate alphas (default: 0,0.1,0.5,1,3,5).")
+    p_ins.add_argument("--cache-mode", default="real", choices=("real", "permuted", "identity"))
+    p_ins.add_argument("--exact-direct", action="store_true", help="Use direct low-rank path instead of fast eigen path.")
+    p_ins.add_argument("--cache-sha256", default=None, help="Optional expected SHA-256 of cov-cache.")
+    p_ins.add_argument("--json", action="store_true", help="Print JSON output (default).")
+    p_ins.set_defaults(func=_cmd_inspect)
 
     args = parser.parse_args(argv)
     args.func(args)

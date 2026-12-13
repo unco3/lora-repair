@@ -1,0 +1,75 @@
+{
+  "NousResearch/Meta-Llama-3.1-8B-Instruct": {
+    "tasks": {
+      "gsm8k": {
+        "task_score": 78.5,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "mbpp": {
+        "task_score": 64.0,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "mnli": {
+        "task_score": 61.5,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "sql": {
+        "task_score": 61.5,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "sst2": {
+        "task_score": 90.5,
+        "fmt_err_rate": 0.01,
+        "n_items": 200
+      }
+    },
+    "hotpot": 72.862,
+    "mmlu": 67.5,
+    "gen_avg": 70.181,
+    "mmlu_fmt_err": 0.0,
+    "gen_sec": 16.5
+  },
+  "Qwen/Qwen2.5-7B-Instruct": {
+    "tasks": {
+      "gsm8k": {
+        "task_score": 63.5,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "json": {
+        "task_score": 100.0,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "mbpp": {
+        "task_score": 71.5,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "mnli": {
+        "task_score": 88.0,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "sql": {
+        "task_score": 79.0,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      },
+      "tool": {
+        "task_score": 100.0,
+        "fmt_err_rate": 0.0,
+        "n_items": 200
+      }
+    },
+    "hotpot": 71.424,
+    "mmlu": 67.5,
+    "gen_avg": 69.462,
+    "mmlu_fmt_err": 0.0,
+    "gen_sec": 15.4
+  }
+}
