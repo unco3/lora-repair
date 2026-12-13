@@ -1,5 +1,7 @@
 # LoRA Repair
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/unco3/lora-repair/blob/main/examples/lora_repair_quickstart.ipynb)
+
 **Keep what your LoRA learned. Recover what it forgot.**  
 *Repair, protect, and merge LoRA adapters — without retraining.*
 
@@ -39,6 +41,14 @@ Using a precomputed **416 MB trace-preserving Woodbury `k=256` cache** (`0.09s` 
 | *(Base: SQL 8.3%, MMLU 75.0%)* | `WiSE-FT (0.50)` | `SQL_EX 63.3%` | 71.7% | 83.21% |
 | | **`lora-repair (α=1.0)`** | **`SQL_EX 63.3%`** | **`73.3%` (+10.0 pt)** | **83.62%** |
 
+#### Real Before / After Generations (`tianzl66/...MetaMathQA-50K-LoRA-Seed43`)
+
+| Prompt | Base | Original LoRA (Forgetting + Format Bleed) | **`lora-repair` (`strict`, 0.1s CPU)** |
+| :--- | :--- | :--- | :--- |
+| **MMLU College CS**: Purpose of ARP? *(Gold: D)* | `D` ✅ | `C\n#### 1\nThe answer is: C` ❌ | **`D`** ✅ |
+| **MMLU Macroeconomics**: Fed Board term? *(Gold: B)* | `B` ✅ | `A\nThe answer is: A` ❌ | **`B`** ✅ |
+| **Specialist Math**: Janet's apples *(Gold: 28)* | `... #### 28` ✅ | `... #### 28 The answer is: 28` ✅ | **`... #### 28`** ✅ |
+
 Across **21 wild third-party HF LoRAs** (`Qwen2.5-7B` & `Llama-3.1-8B`), all 9 adapters exhibiting forgetting (`drop ≤ -1.5 pt`) recovered from `62.29% → 75.10%` (`+12.81 pt` vs `WiSE-FT +8.47 pt` / `DG-Hard +1.86 pt`), including `higokri/RestoreKV-Llama-3.1-8B-Instruct` (`3.4% → 75.9%`).
 
 ### 3. Selective Capability Protection (`--protect`) & Multi-LoRA Merging (`merge`)
@@ -55,8 +65,8 @@ cd lora-repair
 pip install -e .
 ```
 
-### 1. One-Command Repair (Local Dir or Hugging Face Repo ID)
-If `--cov-cache` is omitted, `lora-repair` automatically reads `adapter_config.json`, builds a reusable **~416 MB Woodbury k=256 cache** once per base model, and repairs the adapter in `<0.1s` on CPU:
+### 1. One-Command Repair (Local Dir or Hugging Face Repo ID — CPU Only!)
+If `--cov-cache` is omitted, `lora-repair` automatically reads `adapter_config.json`, downloads the matching precomputed **~416 MB Woodbury `k=256` cache** from [`unco3/lora-repair-caches`](https://huggingface.co/datasets/unco3/lora-repair-caches) (for `Llama-3.1-8B-Instruct` & `Qwen2.5-7B-Instruct`, or builds one locally for any other base model), and repairs the adapter in **`~0.1s` on CPU** without downloading the base LLM:
 
 ```bash
 lora-repair repair \

@@ -14,10 +14,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional, Sequence
+from typing import Any, Dict, Optional, Sequence, Tuple
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -39,15 +40,47 @@ from lora_repair.repair import (
 )
 
 
-def _default_cache_path(base_model_id: str, protect_file: Optional[str], woodbury_rank: Optional[int]) -> Path:
-    cache_dir = Path.home() / ".cache" / "lora-repair"
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    slug = base_model_id.replace("/", "__")
+# Identical-weight base model mirrors so gated-repo LoRAs can reuse public caches seamlessly
+BASE_MODEL_CACHE_ALIASES: Dict[str, str] = {
+    "meta-llama/Llama-3.1-8B-Instruct": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "meta-llama/Meta-Llama-3.1-8B-Instruct": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+}
+
+
+def _cache_filename(base_model_id: str, protect_file: Optional[str], woodbury_rank: Optional[int]) -> str:
+    canonical_id = BASE_MODEL_CACHE_ALIASES.get(base_model_id, base_model_id)
+    slug = canonical_id.replace("/", "__")
     tag = f"wb{woodbury_rank}" if woodbury_rank else "full"
     if protect_file:
         h = hashlib.sha256(str(Path(protect_file).resolve()).encode("utf-8")).hexdigest()[:8]
         tag += f"_prot_{h}"
-    return cache_dir / f"{slug}_{tag}.pt"
+    return f"{slug}_{tag}.pt"
+
+
+def _default_cache_path(base_model_id: str, protect_file: Optional[str], woodbury_rank: Optional[int]) -> Path:
+    cache_dir = Path.home() / ".cache" / "lora-repair"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    return cache_dir / _cache_filename(base_model_id, protect_file, woodbury_rank)
+
+
+DEFAULT_CACHE_HUB_REPO = "unco3/lora-repair-caches"
+
+
+def _try_download_remote_cache(
+    cache_repo: Optional[str],
+    filename: str,
+) -> Optional[Path]:
+    repo = cache_repo or os.environ.get("LORA_REPAIR_CACHE_REPO") or DEFAULT_CACHE_HUB_REPO
+    if not repo or repo.lower() in ("none", "off", "false"):
+        return None
+    try:
+        from huggingface_hub import hf_hub_download
+
+        downloaded = hf_hub_download(repo_id=repo, filename=filename, repo_type="dataset")
+        print(f"[lora-repair] Downloaded precomputed cache from {repo}/{filename}")
+        return Path(downloaded)
+    except Exception:
+        return None
 
 
 def _load_or_build_covs(
@@ -59,6 +92,7 @@ def _load_or_build_covs(
     n_prompts: int = 128,
     dtype_str: str = "bfloat16",
     device_map: str = "auto",
+    cache_repo: Optional[str] = None,
 ) -> Tuple[str, Dict[str, Any]]:
     if cov_cache and Path(cov_cache).exists():
         b_id, covs, _ = load_covariance_cache(cov_cache)
@@ -82,6 +116,13 @@ def _load_or_build_covs(
         print(f"[lora-repair] Using cached covariance: {auto_path}")
         b_id, covs, _ = load_covariance_cache(auto_path)
         return b_id, covs
+
+    # Try downloading a precomputed Woodbury cache from HuggingFace Hub (enables CPU-only repair!)
+    if not protect_file:
+        remote = _try_download_remote_cache(cache_repo, _cache_filename(inferred_base, None, woodbury_rank))
+        if remote is not None:
+            b_id, covs, _ = load_covariance_cache(remote)
+            return b_id, covs
 
     print(f"[lora-repair] Building Trace-Preserving Woodbury (k={woodbury_rank}) covariance cache for {inferred_base}...")
     dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
@@ -147,6 +188,7 @@ def _cmd_repair(args: argparse.Namespace) -> None:
         protect_file=args.protect,
         woodbury_rank=args.woodbury_rank,
         dtype_str=args.dtype,
+        cache_repo=args.cache_repo,
     )
     manifest = repair_peft_adapter(
         adapter_dir=args.adapter,
@@ -254,6 +296,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_rep.add_argument("--adapter", required=True, help="Local PEFT adapter dir OR HuggingFace Hub repo ID.")
     p_rep.add_argument("--output", required=True)
     p_rep.add_argument("--cov-cache", default=None, help="Optional covariance cache (.pt). Auto-generated if omitted.")
+    p_rep.add_argument("--cache-repo", default=None, help="Optional HF dataset repo ID with precomputed Woodbury caches.")
     p_rep.add_argument("--base-model", default=None, help="Override base model ID if building cache automatically.")
     p_rep.add_argument("--protect", default=None, help="Optional .jsonl/.txt prompts specifying capability to protect.")
     p_rep.add_argument("--mode", default="balanced", choices=sorted(PRESETS))
