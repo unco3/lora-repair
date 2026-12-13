@@ -196,6 +196,44 @@ def test_default_prompts_nonempty():
     assert len(DEFAULT_GENERAL_PROMPTS) >= 24
 
 
+def test_merge_joint_global_optimality_and_cov_isoc():
+    torch.manual_seed(7)
+    d_out, d_in, r = 32, 48, 4
+    # Strongly anisotropic covariance to stress-test global optimality of `joint`
+    G = torch.randn(d_in, d_in)
+    S = (G @ G.T)
+    S = S * (d_in / float(S.trace().item()))
+    covs = {"model.layers.0.self_attn.q_proj": S}
+
+    def make_adp(scale_factor: float):
+        sd = {
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight": torch.randn(r, d_in) * scale_factor,
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight": torch.randn(d_out, r),
+        }
+        return sd, {"r": r, "lora_alpha": r}
+
+    adps = [make_adp(3.0), make_adp(0.5)]
+    M = sum(sd["base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"] @ sd["base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"] for sd, _ in adps)
+
+    alpha = 5.0
+    sd_jo, _, _ = merge_lora_state_dicts(adps, covs, alpha=alpha, method="joint", out_rank=r, device="cpu")
+    sd_cs, _, _ = merge_lora_state_dicts(adps, covs, alpha=alpha, method="covsum", out_rank=r, device="cpu")
+    sd_ic, _, _ = merge_lora_state_dicts(adps, covs, alpha=alpha, method="cov-isoc", out_rank=r, device="cpu")
+
+    def obj(sd):
+        X = sd["base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"] @ sd["base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"]
+        return float(((X - M) ** 2).sum().item() + alpha * torch.trace(X @ S @ X.T).item())
+
+    j_jo = obj(sd_jo)
+    j_cs = obj(sd_cs)
+    assert j_jo <= j_cs + 1e-4, f"JointOpt must achieve <= covsum objective: {j_jo} vs {j_cs}"
+
+    # Verify cov-isoc equalizes all r singular values of X_ic
+    X_ic = sd_ic["base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"] @ sd_ic["base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"]
+    sv = torch.linalg.svdvals(X_ic)[:r]
+    assert float((sv.max() - sv.min()).item()) < 1e-4, f"cov-isoc singular values should be equalized, got {sv}"
+
+
 if __name__ == "__main__":
     for fn in [
         test_alpha_zero_is_exact_identity,
@@ -208,6 +246,7 @@ if __name__ == "__main__":
         test_protect_cache_key_hashes_contents_not_path,
         test_diagnose_never_recommends_worse_than_original,
         test_default_prompts_nonempty,
+        test_merge_joint_global_optimality_and_cov_isoc,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")

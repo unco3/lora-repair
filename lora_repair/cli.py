@@ -336,13 +336,13 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_opt.set_defaults(func=_cmd_optimize)
 
     # 5. merge
-    p_mrg = sub.add_parser("merge", help="Data-free covariance-protected multi-LoRA merging (`covsum` / `fuse`).")
+    p_mrg = sub.add_parser("merge", help="Data-free covariance-protected multi-LoRA merging (`joint` / `covsum` / `cov-isoc` / `fuse`).")
     p_mrg.add_argument("--adapters", nargs="+", required=True, help="Two or more local dirs or HuggingFace repo IDs.")
     p_mrg.add_argument("--output", required=True)
     p_mrg.add_argument("--cov-cache", default=None)
     p_mrg.add_argument("--base-model", default=None)
     p_mrg.add_argument("--protect", default=None)
-    p_mrg.add_argument("--method", default="covsum", choices=("covsum", "fuse"))
+    p_mrg.add_argument("--method", default="covsum", choices=("joint", "covsum", "cov-isoc", "fuse"))
     p_mrg.add_argument("--alpha", type=float, default=1.0)
     p_mrg.add_argument("--out-rank", type=int, default=None)
     p_mrg.add_argument("--weights", default=None, help="Optional comma-separated merge weights.")

@@ -285,6 +285,52 @@ def repair_peft_adapter(
 
 
 @torch.no_grad()
+def _apply_cov_power_single(
+    A: torch.Tensor,
+    covariances: Dict[str, Any],
+    mod_name: str,
+    alpha: float,
+    power: float,
+) -> torch.Tensor:
+    """Computes A @ (I + alpha * Sigma_mod)^{power} for both woodbury_v1 and full FP32 caches."""
+    if alpha <= 0.0 or power == 0.0:
+        return A
+    if is_woodbury_cache(covariances):
+        mod_to_fac = covariances["module_to_factor"]
+        mk = _resolve_key(mod_name, mod_to_fac)
+        if mk is None:
+            return A
+        fac = covariances["factors"][mod_to_fac[mk]]
+        if A.shape[1] != fac["U"].shape[0]:
+            return A
+        dev = A.device
+        U = fac["U"].to(device=dev, dtype=torch.float32)
+        lam = fac["lam"].to(device=dev, dtype=torch.float32)
+        tau = float(fac["tau"])
+        g_tail = (1.0 + alpha * tau) ** power
+        g_k = (1.0 + alpha * lam) ** power
+        coeff = g_k - g_tail
+        return g_tail * A + ((A @ U) * coeff.unsqueeze(0)) @ U.T
+    else:
+        mk = _resolve_key(mod_name, covariances)
+        if mk is None:
+            return A
+        S = covariances[mk]
+        if S.shape[0] != A.shape[1]:
+            return A
+        dev = A.device
+        d = S.shape[0]
+        M = torch.eye(d, dtype=torch.float32, device=dev) + float(alpha) * S.to(device=dev, dtype=torch.float32)
+        M = 0.5 * (M + M.T)
+        if power == -1.0:
+            L = torch.linalg.cholesky(M)
+            return torch.cholesky_solve(A.T, L).T
+        evals, evecs = torch.linalg.eigh(M)
+        inv_p = evals.clamp(min=1e-12).pow(power)
+        return ((A @ evecs) * inv_p.unsqueeze(0)) @ evecs.T
+
+
+@torch.no_grad()
 def merge_lora_state_dicts(
     adapters: Sequence[Tuple[Dict[str, torch.Tensor], Dict[str, Any]]],
     covariances: Dict[str, Any],
@@ -295,31 +341,36 @@ def merge_lora_state_dicts(
     device: Optional[str] = None,
 ) -> Tuple[Dict[str, torch.Tensor], Dict[str, Any], Dict[str, Any]]:
     """
-    Data-free covariance-protected multi-LoRA merging (`LORA-FUSE` / `CovSum`).
-      - `covsum`: repairs each adapter with `alpha` and sums their deltas, then refactors to rank `out_rank`.
-      - `fuse`:   repairs each adapter with `alpha` + closed-form TSV polar orthogonalization, then refactors.
+    Data-free covariance-protected multi-LoRA merging:
+      - `joint`:    global optimal rank-r minimizer X* = [M C^{-1/2}]_r C^{-1/2} of ||X - M||_F^2 + alpha tr(X Sigma X^T).
+      - `covsum`:   Repair-then-Compress [M C^{-1}]_r (near-optimal backward-compatible default).
+      - `cov-isoc`: covariance filtering + Iso-C singular-value flattening Polar_r(M C^{-1}) (strong on heterogeneous-scale LoRAs).
+      - `fuse`:     covariance filtering + per-adapter TSV polar orthogonalization (backward-compatible).
     Returns `(merged_state_dict, merged_adapter_config, stats)`.
     """
     if len(adapters) < 2:
         raise ValueError("merge_lora_state_dicts requires at least 2 adapters.")
-    if method not in ("covsum", "fuse"):
-        raise ValueError(f"Unknown merge method '{method}'. Choose 'covsum' or 'fuse'.")
+    if method not in ("joint", "covsum", "cov-isoc", "fuse"):
+        raise ValueError(f"Unknown merge method '{method}'. Choose 'joint', 'covsum', 'cov-isoc', or 'fuse'.")
 
     t0 = time.perf_counter()
     run_dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
     ws = list(weights) if weights is not None else [1.0] * len(adapters)
 
-    # Step 1: Repair each adapter individually with base covariance
+    # Step 1: Extract (and for non-joint methods, repair) each adapter individually with base covariance
     repaired_pairs: List[Dict[str, Tuple[torch.Tensor, torch.Tensor, float, str, str]]] = []
     all_mods = set()
     max_r = 0
     for (sd, cfg), w_k in zip(adapters, ws):
-        rep_sd, _ = repair_lora_state_dict(sd, covariances, alpha=alpha, device="cpu" if is_woodbury_cache(covariances) else run_dev)
+        if method == "joint":
+            src_sd = sd
+        else:
+            src_sd, _ = repair_lora_state_dict(sd, covariances, alpha=alpha, device="cpu" if is_woodbury_cache(covariances) else run_dev)
         r_def = int(cfg.get("r", 16))
         a_def = float(cfg.get("lora_alpha", r_def))
         use_rs = bool(cfg.get("use_rslora", False))
         mod_dict: Dict[str, Dict[str, Any]] = {}
-        for k, v in rep_sd.items():
+        for k, v in src_sd.items():
             if ".lora_A" in k and k.endswith(".weight"):
                 m = _canonical_module_name(k)
                 mod_dict.setdefault(m, {})["A"] = v
@@ -332,6 +383,8 @@ def merge_lora_state_dicts(
         for m, d in mod_dict.items():
             if "A" in d and "B" in d:
                 r = d["A"].shape[0]
+                if r == 0 or d["B"].numel() == 0:
+                    continue
                 max_r = max(max_r, r)
                 sc = (a_def / math.sqrt(r) if use_rs else a_def / r) * float(w_k)
                 clean_mod[m] = (d["A"], d["B"], sc, d["A_key"], d["B_key"])
@@ -346,18 +399,27 @@ def merge_lora_state_dicts(
         ref_dtype = present[0][0].dtype
         a_key, b_key = present[0][3], present[0][4]
 
-        if method == "covsum":
+        if method in ("joint", "covsum", "cov-isoc"):
             # Exact O(d * R^2) low-rank factorization of sum_k (sc_k * B_k @ A_k) = B_cat @ A_cat
-            # Avoids forming or running full SVD on massive (4096 x 14336) dense matrices!
             B_cat = torch.cat([B.to(device=run_dev, dtype=torch.float32) * sc for _, B, sc, _, _ in present], dim=1)
             A_cat = torch.cat([A.to(device=run_dev, dtype=torch.float32) for A, _, _, _, _ in present], dim=0)
+            if method == "joint":
+                A_in = _apply_cov_power_single(A_cat, covariances, m, alpha=alpha, power=-0.5)
+            else:
+                A_in = A_cat
             Qb, Rb = torch.linalg.qr(B_cat, mode="reduced")
-            Qa, Ra = torch.linalg.qr(A_cat.T, mode="reduced")
+            Qa, Ra = torch.linalg.qr(A_in.T, mode="reduced")
             Um, S, Vhm = torch.linalg.svd(Rb @ Ra.T, full_matrices=False)
             k = min(target_rank, S.shape[0])
-            sq = torch.sqrt(S[:k].clamp(min=0.0))
+            S_k = S[:k]
+            if method == "cov-isoc":
+                orig_norm = torch.linalg.norm(S_k).clamp(min=1e-12)
+                S_k = torch.full_like(S_k, orig_norm / math.sqrt(max(1, k)))
+            sq = torch.sqrt(S_k.clamp(min=0.0))
             B_out = (Qb @ Um[:, :k]) * sq.unsqueeze(0)
             A_out = sq.unsqueeze(1) * (Vhm[:k, :] @ Qa.T)
+            if method == "joint":
+                A_out = _apply_cov_power_single(A_out, covariances, m, alpha=alpha, power=-0.5)
         else:
             # TSV Polar orthogonalization via thin QR-SVD per task (also O(d * R^2) without dense SVD!)
             Us, Ss, Vs = [], [], []

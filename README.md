@@ -128,12 +128,20 @@ lora-repair repair \
   --output ./my-domain-lora-custom
 ```
 
-### 5. Data-Free Multi-LoRA Merging (`covsum` / `fuse`)
+### 5. Data-Free Multi-LoRA Merging (`joint` / `covsum` / `cov-isoc` / `fuse`)
+* `--method joint` *(recommended)*: Closed-form global rank-$r$ minimizer $X^* = [M C^{-1/2}]_r C^{-1/2}$ of $\|X - M\|_F^2 + \alpha\,\mathrm{tr}(X\tilde{\Sigma}X^\top)$.
+* `--method covsum` *(default, backward-compatible)*: Repair-then-Compress $[M C^{-1}]_r$ (within `<=0.008%` excess objective of `joint` under Woodbury caches).
+* `--method cov-isoc`: Covariance filtering + Iso-C singular-value flattening $\mathrm{Polar}_r(M C^{-1})$ (strong candidate for heterogeneous-rank/scale public LoRAs).
+* `--method fuse` *(backward-compatible)*: Covariance filtering + per-adapter TSV orthogonalization.
+
 ```bash
 lora-repair merge \
-  --adapters ./sql-lora ./triage-lora r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli \
-  --method covsum \
+  --adapters junchenfu/code-llama-3-1-8b-text-to-sql \
+             tianzl66/Llama-3.1-8B-Instruct-MetaMathQA-50K-LoRA-Seed43 \
+             r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli \
+  --method joint \
   --alpha 1.0 \
+  --out-rank 64 \
   --output ./merged-lora
 ```
 
@@ -155,8 +163,10 @@ Repairing any LoRA's input projection $A_l$ then reduces to a closed-form Trace-
 
 $$A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\right)^{-1} \approx \frac{1}{1 + \alpha \tau_{\text{tail}}} \left(A_l - (A_l U_k)\mathrm{diag}\!\left(\frac{\alpha(\lambda_i - \tau_{\text{tail}})}{1 + \alpha\lambda_i}\right) U_k^\top\right)$$
 
-Full research paper (Japanese, v4.0): [paper/LORA_REPAIR_Paper.md](./paper/LORA_REPAIR_Paper.md).  
-Reproducible Hugging Face LoRA evaluation script: [examples/eval_wild_hf_lora.py](./examples/eval_wild_hf_lora.py).
+Full research papers (Japanese):
+- Paper I (`LORA-REPAIR`, v4.0 + Phase 2C): [paper/LORA_REPAIR_Paper.md](./paper/LORA_REPAIR_Paper.md)
+- Paper II (`Covariance-Regularized Multi-LoRA Merging`, v1.1): [paper/LORA_MERGE_Paper.md](./paper/LORA_MERGE_Paper.md) (per-item Phase 3C `EffNormMatch` + Exact McNemar JSON: [results/paper2_phase3c_effnorm.json](./results/paper2_phase3c_effnorm.json))
+- Reproducible Hugging Face LoRA evaluation script: [examples/eval_wild_hf_lora.py](./examples/eval_wild_hf_lora.py)
 
 ## Repository Layout
 
