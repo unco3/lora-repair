@@ -5,7 +5,7 @@
 **Keep what your LoRA learned. Recover what it forgot.**  
 *Repair, protect, and merge LoRA adapters — without retraining.*
 
-Post-hoc catastrophic forgetting repair, selective capability protection, and interference-free multi-LoRA merging for existing PEFT LoRA checkpoints.
+Post-hoc catastrophic forgetting repair, custom covariance calibration, and interference-free multi-LoRA merging for existing PEFT LoRA checkpoints.
 
 - **Zero retraining** — closed-form 1-line linear-algebra transform on `lora_A` only
 - **Zero original training data** — uses only unlabeled base-model input statistics
@@ -64,8 +64,18 @@ As an exploratory test beyond standard SFT ([`results/abliterated_orbench_study.
 
 Across **21 wild third-party HF LoRAs** (`Qwen2.5-7B` & `Llama-3.1-8B`), all 9 adapters exhibiting forgetting (`drop ≤ -1.5 pt`) recovered from `62.29% → 75.10%` (`+12.81 pt` vs `WiSE-FT +8.47 pt` / `DG-Hard +1.86 pt`), including `higokri/RestoreKV-Llama-3.1-8B-Instruct` (`3.4% → 75.9%`).
 
-### 3. Selective Capability Protection (`--protect`) & Multi-LoRA Merging (`merge`)
-* **`--protect <prompts.jsonl>`**: Pass unlabeled prompts for any capability you want to preserve (strictly disjoint train/eval splits). On a broken all-linear LoRA (`Triage 100%, Hotpot 24.6%, MMLU 50.0%`), `--protect math.jsonl` boosted `GSM8K` to `80.0%` (`+7.5 pt` over generic Alpaca protection) while keeping `Triage 100%`, whereas `--protect mmlu.jsonl` achieved `Triage 100% / Hotpot 82.6% / MMLU 73.3% / GSM8K 77.5%`.
+### 3. One Cache per Base Model: Cross-Lingual & Cross-Skill Recovery
+A single general-purpose covariance cache built from unlabeled English prompts transfers across languages and coding skills without language-specific or code-specific calibration. On all-linear broken English Triage LoRAs (`7 linear layers`, `α=5.0`, `Woodbury k=256`, `Triage = 100.0%` preserved in all rows):
+
+| Backbone & Capability | `Base` | `Broken LoRA` | `WiSE-FT (0.25)` | **`lora-repair` (English Cache Only)** |
+| :--- | :---: | :---: | :---: | :---: |
+| `Qwen2.5-7B` Japanese `MMMLU` (`n=80`) | 62.5% | 0.0% | 62.5% *(Tri 97.5%)* | **62.5%** (`+62.5 pt`, `p<0.0001`) |
+| `Qwen2.5-7B` English `HotpotQA` (`n=60`) | 78.93% | 0.00% | 76.14% | **78.46%** |
+| `Llama-3.1-8B` Japanese `MMMLU` (`n=80`) | 53.8% | 48.8% | 55.0% | **55.0%** (`hf128`) / **56.2%** (`alpaca64`) |
+| `Llama-3.1-8B` Python `MBPP` exec (`n=60`) | 71.7% | 60.0% | 68.3% | **71.7%** (`+11.7 pt`, `p=0.056`, Base 100%) |
+| `Llama-3.1-8B` English `HotpotQA` (`n=60`) | 79.86% | 25.56% | 59.25% | **68.97%** (`hf128`, `+43.42 pt`, `p<0.0001`) |
+
+* **Custom Calibration (`--protect <prompts.jsonl>`, Experimental)**: For standard repair, **use the default general-purpose cache**. In our controlled follow-up (`Llama-3.1-8B`, `α ∈ {0.5, 1.0, 2.0, 5.0}`, both Woodbury and Exact FP32), replacing the default general cache with narrow single-domain prompts (`python`-only or `japanese`-only) did not yield consistent domain-specific gains (`p ≥ 0.26`) and reduced out-of-domain English QA recovery by `-11.8 to -22.9 pt` (`p ≤ 0.0002`, persisting under norm-matched and Exact FP32 controls). If you supply custom `--protect` prompts, consider mixing them with general prompts.
 * **Data-Free Multi-LoRA Merging (`lora-repair merge`)**: Merging 3 tasks (`Triage + Text-to-SQL + HF MNLI`, equal weights, `q/v` layers) without target data reached **74.3% overall** (`ALL = 0.5 × TaskAvg + 0.5 × GenAvg`: `T_Avg 74.4% / Gen 74.2%`), beating `TaskArithmetic` (`66.8%`), `DARE` (`65.0%`), `TIES` (`61.8%`), and `TSV-Polar` (`57.2%`) by **+7.5 to +17.1 pt**.
 
 ---
@@ -108,13 +118,14 @@ lora-repair optimize \
   --output ./my-lora-opt
 ```
 
-### 4. Protect a Specific Capability (`--protect`)
+### 4. Custom Calibration Prompts (`--protect`, Experimental)
+*(Recommended default: omit `--protect` to use the general-purpose cache. Narrow single-domain prompt files can reduce out-of-domain recovery; if needed, mix domain prompts with general instructions.)*
 ```bash
 lora-repair repair \
   --adapter ./my-domain-lora \
-  --protect ./japanese_or_python_prompts.jsonl \
+  --protect ./custom_calibration_prompts.jsonl \
   --mode balanced \
-  --output ./my-domain-lora-protected
+  --output ./my-domain-lora-custom
 ```
 
 ### 5. Data-Free Multi-LoRA Merging (`covsum` / `fuse`)
