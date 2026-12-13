@@ -118,7 +118,7 @@ For each linear layer $l$, we collect the trace-normalized unlabeled input secon
 
 Repairing any LoRA's input projection $A_l$ then reduces to a closed-form Trace-Preserving Woodbury update in $O(r k d_{\text{in}})$ time on CPU:
 
-$$A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\right)^{-1} \approx \frac{1}{1 + \alpha \tau_{\text{tail}}} \left(A_l - (A_l U_k)\operatorname{diag}\!\left(\frac{\alpha(\lambda_i - \tau_{\text{tail}})}{1 + \alpha\lambda_i}\right) U_k^\top\right)$$
+$$A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\right)^{-1} \approx \frac{1}{1 + \alpha \tau_{\text{tail}}} \left(A_l - (A_l U_k)\mathrm{diag}\!\left(\frac{\alpha(\lambda_i - \tau_{\text{tail}})}{1 + \alpha\lambda_i}\right) U_k^\top\right)$$
 
 Full research paper (Japanese, v4.0): [paper/LORA_REPAIR_Paper.md](./paper/LORA_REPAIR_Paper.md).  
 Reproducible Hugging Face LoRA evaluation script: [examples/eval_wild_hf_lora.py](./examples/eval_wild_hf_lora.py).

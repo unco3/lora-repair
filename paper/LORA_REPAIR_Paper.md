@@ -50,7 +50,7 @@ $$\tilde{\Sigma}_{\text{gen}, l} = \frac{\mathbb{E}[x_l x_l^\top]}{\mathrm{tr}(\
 
 $$\min_{D} \; \|D - \Delta W_l\|_F^2 + \alpha \, \mathrm{tr}\!\left(D \tilde{\Sigma}_{\text{gen}, l} D^\top\right) \quad \Longrightarrow \quad A_l^{\text{repaired}} = A_l \left(I + \alpha \tilde{\Sigma}_{\text{gen}, l}\right)^{-1}$$
 
-固有値分解 $\tilde{\Sigma}_{\text{gen}, l} = V_l \operatorname{diag}(\lambda_{l,1}, \dots, \lambda_{l,d}) V_l^\top$ を用いると、方向ごとの減衰率は $\frac{1}{1 + \alpha \lambda_{l,i}} \in (0, 1]$ で与えられ、以下の 4 つの性質が数学的に保証される：
+固有値分解 $\tilde{\Sigma}_{\text{gen}, l} = V_l \mathrm{diag}(\lambda_{l,1}, \dots, \lambda_{l,d}) V_l^\top$ を用いると、方向ごとの減衰率は $\frac{1}{1 + \alpha \lambda_{l,i}} \in (0, 1]$ で与えられ、以下の 4 つの性質が数学的に保証される：
 1. **No-Repair Identity**: $\alpha = 0 \Rightarrow A_l^{\text{repaired}} = A_l$。
 2. **厳密な縮小写像**: 変換行列は対称正定値であり最大特異値 $\le 1$（重み膨張が原理的に起きない）。
 3. **ランク不変・推論コストゼロ**: $B_l$ は不変、$A_l^{\text{repaired}}$ は元と完全同一形状のため既存 PEFT / vLLM / llama.cpp へそのまま差し替え可能。
