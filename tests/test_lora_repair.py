@@ -1,4 +1,4 @@
-"""Unit tests for `lora-repair` (offline, CPU-safe, fast)."""
+"""Unit tests for `lora-repair` v0.3.0 (offline, CPU-safe, fast)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,9 @@ from safetensors.torch import load_file, save_file
 from lora_repair import (
     DEFAULT_GENERAL_PROMPTS,
     PRESETS,
+    compress_covariance_to_woodbury,
+    load_prompts_from_file,
+    merge_lora_state_dicts,
     repair_lora_state_dict,
     repair_peft_adapter,
 )
@@ -50,9 +53,36 @@ def test_strict_contraction_and_b_untouched():
     rep, stats = repair_lora_state_dict(sd, covs, alpha=5.0, device="cpu")
     assert stats["modules_repaired"] == 1
     assert stats["modules_skipped"] == 0
+    assert stats["coverage_ratio"] == 1.0
     assert rep[kA].shape == sd[kA].shape
     assert float(rep[kA].norm()) < float(sd[kA].norm())
     assert torch.equal(rep[kB], sd[kB])
+
+
+def test_woodbury_matches_exact_cholesky():
+    torch.manual_seed(7)
+    d = 64
+    kA = "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"
+    kB = "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"
+    sd = {kA: torch.randn(8, d), kB: torch.randn(d, 8)}
+    # Low-rank dominated covariance (rank 12 + small isotropic tail, matching LLM residual spectra)
+    g = torch.Generator().manual_seed(7)
+    U_true = torch.randn((d, 12), generator=g)
+    S = U_true @ U_true.T + 0.05 * torch.eye(d)
+    S = S / (S.trace() / d)
+
+    full_covs = {"model.layers.0.self_attn.q_proj": S}
+    wb_covs = {
+        "format": "woodbury_v1",
+        "rank": 16,
+        "factors": {"f0": compress_covariance_to_woodbury(S, rank=16, device="cpu")},
+        "module_to_factor": {"model.layers.0.self_attn.q_proj": "f0"},
+    }
+    rep_full, _ = repair_lora_state_dict(sd, full_covs, alpha=5.0, device="cpu")
+    rep_wb, stats_wb = repair_lora_state_dict(sd, wb_covs, alpha=5.0, device="cpu")
+    assert stats_wb["cache_format"] == "woodbury_v1"
+    rel_err = float((rep_wb[kA] - rep_full[kA]).norm() / rep_full[kA].norm())
+    assert rel_err < 0.01, f"Woodbury relative error too high: {rel_err}"
 
 
 def test_peft_safetensors_roundtrip():
@@ -76,11 +106,59 @@ def test_peft_safetensors_roundtrip():
         assert manifest["alpha"] == PRESETS["strict"]
         assert manifest["modules_repaired"] == 1
         assert (out_dir / "adapter_config.json").exists()
-        assert (out_dir / "repair_manifest.json").exists()
+        assert (out_dir / "lora_repair_manifest.json").exists()
         loaded = load_file(str(out_dir / "adapter_model.safetensors"))
         assert float(loaded[kA].norm()) < float(sd[kA].norm())
         assert torch.equal(loaded[kB], sd[kB])
 
 
+def test_merge_covsum_and_fuse():
+    torch.manual_seed(9)
+    d = 32
+    kA = "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"
+    kB = "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"
+    sd1 = {kA: torch.randn(4, d), kB: torch.randn(d, 4)}
+    sd2 = {kA: torch.randn(4, d), kB: torch.randn(d, 4)}
+    cfg = {"peft_type": "LORA", "r": 4, "lora_alpha": 8, "target_modules": ["q_proj"]}
+    S = _make_spd_cov(d, seed=4)
+    wb_covs = {
+        "format": "woodbury_v1",
+        "rank": 16,
+        "factors": {"f0": compress_covariance_to_woodbury(S, rank=16, device="cpu")},
+        "module_to_factor": {"model.layers.0.self_attn.q_proj": "f0"},
+    }
+    for method in ("covsum", "fuse"):
+        m_sd, m_cfg, stats = merge_lora_state_dicts([(sd1, cfg), (sd2, cfg)], wb_covs, alpha=1.0, method=method, out_rank=6, device="cpu")
+        assert stats["method"] == method
+        assert m_cfg["r"] == 6 and m_cfg["lora_alpha"] == 6
+        assert m_sd[kA].shape == (6, d) and m_sd[kB].shape == (d, 6)
+        assert torch.isfinite(m_sd[kA]).all() and torch.isfinite(m_sd[kB]).all()
+
+
+def test_load_protect_prompts_jsonl_and_txt():
+    with tempfile.TemporaryDirectory() as td:
+        p_jsonl = Path(td) / "prot.jsonl"
+        p_jsonl.write_text('{"prompt": "Hello Japanese"}\n{"instruction": "Write Python"}\n', encoding="utf-8")
+        assert load_prompts_from_file(p_jsonl) == ["Hello Japanese", "Write Python"]
+
+        p_txt = Path(td) / "prot.txt"
+        p_txt.write_text("Prompt 1\n\nPrompt 2\n", encoding="utf-8")
+        assert load_prompts_from_file(p_txt) == ["Prompt 1", "Prompt 2"]
+
+
 def test_default_prompts_nonempty():
     assert len(DEFAULT_GENERAL_PROMPTS) >= 24
+
+
+if __name__ == "__main__":
+    for fn in [
+        test_alpha_zero_is_exact_identity,
+        test_strict_contraction_and_b_untouched,
+        test_woodbury_matches_exact_cholesky,
+        test_peft_safetensors_roundtrip,
+        test_merge_covsum_and_fuse,
+        test_load_protect_prompts_jsonl_and_txt,
+        test_default_prompts_nonempty,
+    ]:
+        fn()
+        print(f"PASS: {fn.__name__}")

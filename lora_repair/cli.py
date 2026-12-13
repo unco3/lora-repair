@@ -1,121 +1,312 @@
-"""Command-line interface for `lora-repair`."""
+"""
+Command-line interface for `lora-repair` v0.3.0.
+
+Commands:
+  1. `lora-repair cache-cov` — Collect & compress base-model input covariance (Woodbury k=256, ~416 MB)
+  2. `lora-repair repair`    — One-command post-hoc repair (local dir or HF repo; auto-caches if omitted)
+  3. `lora-repair diagnose`  — Measure forgetting & preview light/balanced/strict recovery
+  4. `lora-repair optimize`  — Search alpha maximizing general recovery s.t. specialist retention >= threshold
+  5. `lora-repair merge`     — Data-free covariance-protected multi-LoRA merging (`covsum` / `fuse`)
+"""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
+import time
 from pathlib import Path
+from typing import Any, Dict, Optional, Sequence
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from lora_repair.covariance import (
+    ALL_LINEAR_SUFFIXES,
     collect_base_covariances,
     load_covariance_cache,
+    load_prompts_from_file,
     save_covariance_cache,
 )
-from lora_repair.repair import PRESETS, repair_peft_adapter
+from lora_repair.diagnose import diagnose_adapter, optimize_alpha
+from lora_repair.repair import (
+    PRESETS,
+    merge_peft_adapters,
+    read_adapter_config,
+    repair_peft_adapter,
+    resolve_adapter_dir,
+)
 
 
-def _cmd_cache_cov(args: argparse.Namespace) -> int:
-    print(f"[lora-repair] Loading frozen base model: {args.base_model}", flush=True)
-    tokenizer = AutoTokenizer.from_pretrained(args.base_model)
-    if tokenizer.pad_token_id is None:
-        tokenizer.pad_token_id = tokenizer.eos_token_id
-    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        args.base_model,
-        torch_dtype=dtype,
-        device_map="auto" if torch.cuda.is_available() else None,
-    )
-    suffixes = [s.strip() for s in args.target_modules.split(",") if s.strip()]
+def _default_cache_path(base_model_id: str, protect_file: Optional[str], woodbury_rank: Optional[int]) -> Path:
+    cache_dir = Path.home() / ".cache" / "lora-repair"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    slug = base_model_id.replace("/", "__")
+    tag = f"wb{woodbury_rank}" if woodbury_rank else "full"
+    if protect_file:
+        h = hashlib.sha256(str(Path(protect_file).resolve()).encode("utf-8")).hexdigest()[:8]
+        tag += f"_prot_{h}"
+    return cache_dir / f"{slug}_{tag}.pt"
+
+
+def _load_or_build_covs(
+    cov_cache: Optional[str],
+    base_model: Optional[str],
+    adapter_ref: Optional[str],
+    protect_file: Optional[str],
+    woodbury_rank: Optional[int] = 256,
+    n_prompts: int = 128,
+    dtype_str: str = "bfloat16",
+    device_map: str = "auto",
+) -> Tuple[str, Dict[str, Any]]:
+    if cov_cache and Path(cov_cache).exists():
+        b_id, covs, _ = load_covariance_cache(cov_cache)
+        return b_id, covs
+
+    target_suffixes = list(ALL_LINEAR_SUFFIXES)
+    inferred_base = base_model
+    if adapter_ref:
+        cfg = read_adapter_config(adapter_ref)
+        inferred_base = inferred_base or cfg.get("base_model_name_or_path")
+        tmods = cfg.get("target_modules")
+        if isinstance(tmods, list) and tmods:
+            # Always include all matched suffixes; default to all 7 if standard Transformer names
+            target_suffixes = sorted(set(target_suffixes) | set(tmods))
+
+    if not inferred_base:
+        raise ValueError("Provide --cov-cache or --base-model (or an adapter with base_model_name_or_path).")
+
+    auto_path = Path(cov_cache) if cov_cache else _default_cache_path(inferred_base, protect_file, woodbury_rank)
+    if auto_path.exists():
+        print(f"[lora-repair] Using cached covariance: {auto_path}")
+        b_id, covs, _ = load_covariance_cache(auto_path)
+        return b_id, covs
+
+    print(f"[lora-repair] Building Trace-Preserving Woodbury (k={woodbury_rank}) covariance cache for {inferred_base}...")
+    dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
+    custom_prompts = load_prompts_from_file(protect_file, max_prompts=n_prompts) if protect_file else None
+    tok = AutoTokenizer.from_pretrained(inferred_base)
+    model = AutoModelForCausalLM.from_pretrained(inferred_base, dtype=dtype_map[dtype_str], device_map=device_map)
     covs = collect_base_covariances(
-        model, tokenizer, target_module_suffixes=suffixes, n_prompts=args.n_prompts, max_len=args.max_len
+        model,
+        tok,
+        target_module_suffixes=target_suffixes,
+        n_prompts=n_prompts,
+        custom_prompts=custom_prompts,
+        woodbury_rank=woodbury_rank,
+    )
+    save_covariance_cache(auto_path, inferred_base, covs, metadata={"protect_file": protect_file, "woodbury_rank": woodbury_rank})
+    print(f"[lora-repair] Saved reusable cache -> {auto_path}")
+    del model
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return inferred_base, covs
+
+
+def _cmd_cache_cov(args: argparse.Namespace) -> None:
+    t0 = time.perf_counter()
+    dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
+    suffixes = [s.strip() for s in args.target_modules.split(",") if s.strip()]
+    custom_prompts = load_prompts_from_file(args.protect, max_prompts=args.n_prompts) if args.protect else None
+
+    print(f"[lora-repair] Loading base model: {args.base_model}")
+    tok = AutoTokenizer.from_pretrained(args.base_model)
+    model = AutoModelForCausalLM.from_pretrained(args.base_model, dtype=dtype_map[args.dtype], device_map=args.device_map)
+    wb_rank = None if args.full else args.woodbury_rank
+    covs = collect_base_covariances(
+        model=model,
+        tokenizer=tok,
+        target_module_suffixes=suffixes,
+        n_prompts=args.n_prompts,
+        max_len=args.max_len,
+        custom_prompts=custom_prompts,
+        woodbury_rank=wb_rank,
+        seed=args.seed,
     )
     out = save_covariance_cache(
         args.output,
         base_model_id=args.base_model,
         covariances=covs,
-        metadata={"target_modules": suffixes, "n_prompts": args.n_prompts, "max_len": args.max_len},
+        metadata={
+            "target_modules": suffixes,
+            "n_prompts": args.n_prompts,
+            "woodbury_rank": wb_rank,
+            "protect_file": args.protect,
+        },
     )
-    print(f"[lora-repair] Saved {len(covs)} normalized layer covariances -> {out}", flush=True)
-    return 0
+    size_mb = out.stat().st_size / (1024 ** 2)
+    print(f"[lora-repair] Saved covariance cache ({size_mb:.1f} MB) -> {out} in {time.perf_counter() - t0:.1f}s")
 
 
-def _cmd_repair(args: argparse.Namespace) -> int:
-    if args.cov_cache:
-        base_id, covs, _ = load_covariance_cache(args.cov_cache)
-        print(f"[lora-repair] Loaded cached covariances ({len(covs)} modules, base={base_id})", flush=True)
-    else:
-        if not args.base_model:
-            print("Error: Provide either --cov-cache or --base-model.", file=sys.stderr)
-            return 2
-        cfg_path = Path(args.adapter) / "adapter_config.json"
-        if cfg_path.exists():
-            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-            suffixes = cfg.get("target_modules") or ["q_proj", "k_proj", "v_proj", "o_proj"]
-        else:
-            suffixes = ["q_proj", "k_proj", "v_proj", "o_proj"]
-        print(f"[lora-repair] Loading base model {args.base_model} for covariance collection ({suffixes})...", flush=True)
-        tokenizer = AutoTokenizer.from_pretrained(args.base_model)
-        if tokenizer.pad_token_id is None:
-            tokenizer.pad_token_id = tokenizer.eos_token_id
-        dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-        model = AutoModelForCausalLM.from_pretrained(
-            args.base_model,
-            torch_dtype=dtype,
-            device_map="auto" if torch.cuda.is_available() else None,
-        )
-        covs = collect_base_covariances(
-            model, tokenizer, target_module_suffixes=suffixes, n_prompts=args.n_prompts, max_len=args.max_len
-        )
-        if args.save_cov_cache:
-            save_covariance_cache(args.save_cov_cache, args.base_model, covs)
-            print(f"[lora-repair] Cached covariances -> {args.save_cov_cache}", flush=True)
-
+def _cmd_repair(args: argparse.Namespace) -> None:
+    _, covs = _load_or_build_covs(
+        cov_cache=args.cov_cache,
+        base_model=args.base_model,
+        adapter_ref=args.adapter,
+        protect_file=args.protect,
+        woodbury_rank=args.woodbury_rank,
+        dtype_str=args.dtype,
+    )
     manifest = repair_peft_adapter(
         adapter_dir=args.adapter,
         output_dir=args.output,
         covariances=covs,
         alpha=args.alpha,
         mode=args.mode,
+        device=args.device,
     )
-    print(f"[lora-repair] Repaired PEFT adapter saved -> {args.output}", flush=True)
-    print(json.dumps(manifest, indent=2), flush=True)
-    return 0
+    print(json.dumps(manifest, indent=2))
+    if manifest["coverage_ratio"] < 1.0:
+        print(
+            f"[lora-repair] WARNING: Repaired {manifest['modules_repaired']}/{manifest['modules_repaired'] + manifest['modules_skipped']} "
+            f"modules ({manifest['coverage_ratio']*100:.1f}% coverage). Rebuild cache with all target modules for 100% coverage.",
+            file=sys.stderr,
+        )
 
 
-def main(argv: list[str] | None = None) -> int:
+def _cmd_diagnose(args: argparse.Namespace) -> None:
+    base_id, covs = _load_or_build_covs(
+        cov_cache=args.cov_cache,
+        base_model=args.base_model,
+        adapter_ref=args.adapter,
+        protect_file=args.protect,
+        woodbury_rank=args.woodbury_rank,
+        dtype_str=args.dtype,
+    )
+    rep = diagnose_adapter(
+        adapter_dir=args.adapter,
+        covariances=covs,
+        base_model_id=args.base_model or base_id,
+        n_probes=args.n_probes,
+    )
+    print(json.dumps(rep, indent=2))
+
+
+def _cmd_optimize(args: argparse.Namespace) -> None:
+    base_id, covs = _load_or_build_covs(
+        cov_cache=args.cov_cache,
+        base_model=args.base_model,
+        adapter_ref=args.adapter,
+        protect_file=args.protect,
+        woodbury_rank=args.woodbury_rank,
+        dtype_str=args.dtype,
+    )
+    res = optimize_alpha(
+        adapter_dir=args.adapter,
+        output_dir=args.output,
+        covariances=covs,
+        eval_data_path=args.eval_data,
+        base_model_id=args.base_model or base_id,
+        min_retention=args.min_retention,
+        n_probes=args.n_probes,
+    )
+    print(json.dumps(res, indent=2))
+
+
+def _cmd_merge(args: argparse.Namespace) -> None:
+    _, covs = _load_or_build_covs(
+        cov_cache=args.cov_cache,
+        base_model=args.base_model,
+        adapter_ref=args.adapters[0],
+        protect_file=args.protect,
+        woodbury_rank=args.woodbury_rank,
+        dtype_str=args.dtype,
+    )
+    weights = [float(w) for w in args.weights.split(",")] if args.weights else None
+    manifest = merge_peft_adapters(
+        adapter_dirs=args.adapters,
+        output_dir=args.output,
+        covariances=covs,
+        alpha=args.alpha,
+        method=args.method,
+        out_rank=args.out_rank,
+        weights=weights,
+        device=args.device,
+    )
+    print(json.dumps(manifest, indent=2))
+
+
+def main(argv: Optional[Sequence[str]] = None) -> None:
     parser = argparse.ArgumentParser(
         prog="lora-repair",
-        description="Zero-retraining closed-form post-hoc catastrophic forgetting repair for PEFT LoRA adapters.",
+        description="Keep what your LoRA learned. Recover what it forgot.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_cov = sub.add_parser("cache-cov", help="Precompute and cache normalized base-model general chat covariances.")
-    p_cov.add_argument("--base-model", required=True, help="HuggingFace model ID or local path.")
-    p_cov.add_argument("--output", required=True, help="Output .pt cache file path.")
-    p_cov.add_argument("--target-modules", default="q_proj,k_proj,v_proj,o_proj", help="Comma-separated linear suffixes.")
+    # 1. cache-cov
+    p_cov = sub.add_parser("cache-cov", help="Collect and cache base-model input covariance (Woodbury k=256 default).")
+    p_cov.add_argument("--base-model", required=True)
+    p_cov.add_argument("--output", required=True)
+    p_cov.add_argument("--target-modules", default=",".join(ALL_LINEAR_SUFFIXES))
+    p_cov.add_argument("--protect", default=None, help="Optional .jsonl/.txt file of unlabeled prompts to protect.")
+    p_cov.add_argument("--woodbury-rank", type=int, default=256)
+    p_cov.add_argument("--full", action="store_true", help="Save exact full FP32 matrices instead of Woodbury factors.")
     p_cov.add_argument("--n-prompts", type=int, default=128)
-    p_cov.add_argument("--max-len", type=int, default=96)
+    p_cov.add_argument("--max-len", type=int, default=128)
+    p_cov.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
+    p_cov.add_argument("--device-map", default="auto")
+    p_cov.add_argument("--seed", type=int, default=42)
     p_cov.set_defaults(func=_cmd_cache_cov)
 
-    p_rep = sub.add_parser("repair", help="Repair an existing PEFT LoRA adapter directory without retraining.")
-    p_rep.add_argument("--adapter", required=True, help="Input PEFT LoRA directory (containing adapter_model.safetensors/bin).")
-    p_rep.add_argument("--output", required=True, help="Output directory for the repaired PEFT LoRA.")
-    p_rep.add_argument("--cov-cache", default=None, help="Precomputed covariance .pt file (enables <1s repair without loading base LLM).")
-    p_rep.add_argument("--base-model", default=None, help="Base LLM ID/path if --cov-cache is not supplied.")
-    p_rep.add_argument("--save-cov-cache", default=None, help="Optional path to save computed covariances for reuse.")
-    p_rep.add_argument("--mode", choices=sorted(PRESETS.keys()), default="balanced", help="Preset repair strength: balanced (alpha=1.0) or strict (alpha=5.0).")
-    p_rep.add_argument("--alpha", type=float, default=None, help="Explicit Tikhonov repair strength alpha (overrides --mode).")
-    p_rep.add_argument("--n-prompts", type=int, default=128)
-    p_rep.add_argument("--max-len", type=int, default=96)
+    # 2. repair
+    p_rep = sub.add_parser("repair", help="Post-hoc repair a local or HuggingFace PEFT LoRA checkpoint.")
+    p_rep.add_argument("--adapter", required=True, help="Local PEFT adapter dir OR HuggingFace Hub repo ID.")
+    p_rep.add_argument("--output", required=True)
+    p_rep.add_argument("--cov-cache", default=None, help="Optional covariance cache (.pt). Auto-generated if omitted.")
+    p_rep.add_argument("--base-model", default=None, help="Override base model ID if building cache automatically.")
+    p_rep.add_argument("--protect", default=None, help="Optional .jsonl/.txt prompts specifying capability to protect.")
+    p_rep.add_argument("--mode", default="balanced", choices=sorted(PRESETS))
+    p_rep.add_argument("--alpha", type=float, default=None)
+    p_rep.add_argument("--woodbury-rank", type=int, default=256)
+    p_rep.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
+    p_rep.add_argument("--device", default=None)
     p_rep.set_defaults(func=_cmd_repair)
 
+    # 3. diagnose
+    p_diag = sub.add_parser("diagnose", help="Measure forgetting and preview repair candidates.")
+    p_diag.add_argument("--adapter", required=True)
+    p_diag.add_argument("--cov-cache", default=None)
+    p_diag.add_argument("--base-model", default=None)
+    p_diag.add_argument("--protect", default=None)
+    p_diag.add_argument("--n-probes", type=int, default=40)
+    p_diag.add_argument("--woodbury-rank", type=int, default=256)
+    p_diag.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
+    p_diag.set_defaults(func=_cmd_diagnose)
+
+    # 4. optimize
+    p_opt = sub.add_parser("optimize", help="Optimize alpha given specialist eval JSONL and min retention.")
+    p_opt.add_argument("--adapter", required=True)
+    p_opt.add_argument("--eval-data", required=True, help="Specialist eval JSONL with `prompt` and `answer` fields.")
+    p_opt.add_argument("--output", required=True)
+    p_opt.add_argument("--cov-cache", default=None)
+    p_opt.add_argument("--base-model", default=None)
+    p_opt.add_argument("--protect", default=None)
+    p_opt.add_argument("--min-retention", type=float, default=0.98)
+    p_opt.add_argument("--n-probes", type=int, default=40)
+    p_opt.add_argument("--woodbury-rank", type=int, default=256)
+    p_opt.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
+    p_opt.set_defaults(func=_cmd_optimize)
+
+    # 5. merge
+    p_mrg = sub.add_parser("merge", help="Data-free covariance-protected multi-LoRA merging (`covsum` / `fuse`).")
+    p_mrg.add_argument("--adapters", nargs="+", required=True, help="Two or more local dirs or HuggingFace repo IDs.")
+    p_mrg.add_argument("--output", required=True)
+    p_mrg.add_argument("--cov-cache", default=None)
+    p_mrg.add_argument("--base-model", default=None)
+    p_mrg.add_argument("--protect", default=None)
+    p_mrg.add_argument("--method", default="covsum", choices=("covsum", "fuse"))
+    p_mrg.add_argument("--alpha", type=float, default=1.0)
+    p_mrg.add_argument("--out-rank", type=int, default=None)
+    p_mrg.add_argument("--weights", default=None, help="Optional comma-separated merge weights.")
+    p_mrg.add_argument("--woodbury-rank", type=int, default=256)
+    p_mrg.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))
+    p_mrg.add_argument("--device", default=None)
+    p_mrg.set_defaults(func=_cmd_merge)
+
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    args.func(args)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
