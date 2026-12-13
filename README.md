@@ -29,17 +29,30 @@ On `Llama-3.1-8B-Instruct` (strict Val/Test split, zero target data):
 
 On **all 7 linear layers (224 modules, 3 seeds)**, `lora-repair` beats `Spectral Unforgetting (DG-Hard)` (`arXiv:2605.20296`) by **+57.63 pt** on HotpotQA (`74.05%` vs `16.43%`) and **+16.25 pt** on MMLU (`75.8%` vs `59.6%`).
 
-### 2. Proven on Real Third-Party Hugging Face LoRAs (Specialist + General Jointly)
-Using a precomputed **416 MB trace-preserving Woodbury `k=256` cache** (`0.09s` CPU repair compute, zero target data; `GSM8K n=40`, `SQL_EX n=60`, `HotpotQA n=40`, `MMLU n=60`):
+### 2. Proven on Real Third-Party Hugging Face LoRAs (Specialist + General Pareto Curves)
+Across **15 public HF LoRAs** (`Llama-3.1-8B` & `Qwen2.5-7B`, full raw JSON in [`results/p1_15_public_pareto.json`](./results/p1_15_public_pareto.json); `GSM8K n=60`, `SQL_EX n=80` with populated synthetic SQLite tables, `HotpotQA n=60`, `MMLU n=80`) using precomputed **416 MB Woodbury `k=256` caches** (`~0.1–1.0s` CPU repair, zero target data), `lora-repair` dominated all three tested `WiSE-FT` points (`β ∈ {0.75, 0.50, 0.25}`) on **all 3/3 functional adapters exhibiting substantial forgetting (`GenAvg ≤ -5 pt`)** — both at a **single fixed setting (`α=0.5` vs `β=0.5`)** and across the measured frontier:
 
-| Public Hugging Face LoRA (`Llama-3.1-8B`) | Method | Specialist Task | `MMLU` (General) | `HotpotQA` (General) |
-| :--- | :--- | :---: | :---: | :---: |
-| `tianzl66/...MetaMathQA-50K-LoRA-Seed43` | Original LoRA | `GSM8K 82.5%` | 61.7% (`-13.3 pt`) | 85.31% |
-| *(Base: GSM8K 75.0%, MMLU 75.0%)* | `WiSE-FT (0.25)` | `GSM8K 80.0%` | 75.0% | 85.12% |
-| | **`lora-repair (α=5.0)`** | **`GSM8K 85.0%`** | **`75.0%` (+13.3 pt)** | **85.12%** |
-| `junchenfu/code-llama-3-1-8b-text-to-sql` | Original LoRA (`r=256`) | `SQL_EX 71.7%` | 63.3% (`-11.7 pt`) | 83.10% |
-| *(Base: SQL 8.3%, MMLU 75.0%)* | `WiSE-FT (0.50)` | `SQL_EX 63.3%` | 71.7% | 83.21% |
-| | **`lora-repair (α=1.0)`** | **`SQL_EX 63.3%`** | **`73.3%` (+10.0 pt)** | **83.62%** |
+| Public Hugging Face LoRA (`Llama-3.1-8B`) | Method | Specialist Task | `MMLU` (General) | `HotpotQA` (General) | `GenAvg` |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `junchenfu/code-llama-3-1-8b-text-to-sql` | Original LoRA | `SQL_EX 71.2%` | 63.7% (`-13.8 pt`) | 79.95% | 71.85% |
+| *(r=256, 7 linear; Base: SQL 5.0%, GenAvg 78.68%)* | Fixed `WiSE-FT (β=0.50)` | `SQL_EX 66.2%` | 73.8% | 79.31% | 76.53% |
+| | **`lora-repair` Fixed `α=0.5` (1.02s)** | **`SQL_EX 71.2%` (100% kept)** | **`76.2%` (+12.5 pt)** | **79.86%** | **78.06%** |
+| `tianzl66/...MetaMathQA-50K-LoRA-Seed43` | Original LoRA | `GSM8K 76.7%` | 62.5% (`-15.0 pt`) | 80.99% | 71.74% |
+| *(r=16, 7 linear; Base: GSM8K 75.0%)* | Fixed `WiSE-FT (β=0.50)` | `GSM8K 81.7%` | 71.2% | 80.86% | 76.06% |
+| | **`lora-repair` Fixed `α=0.5` (0.13s)** | **`GSM8K 85.0%`** | **`75.0%` (+12.5 pt)** | **80.86%** | **77.93%** |
+| `Jongbin-kr/...math_RFT-gold_k10` | Original LoRA | `GSM8K 75.0%` | 68.8% (`-8.7 pt`) | 77.48% | 73.12% |
+| *(r=16, 7 linear)* | Fixed `WiSE-FT (β=0.50)` | `GSM8K 78.3%` | 73.8% | 78.19% | 75.97% |
+| | **`lora-repair` Fixed `α=0.5` (0.11s)** | **`GSM8K 78.3%`** | **`76.2%` (+7.4 pt)** | **79.86%** | **78.06%** |
+| | *(Best sweep `α=3.0`)* | *`GSM8K 81.7%`* | *`76.2%`* | *`79.86%`* | *`78.06%`* |
+
+#### When does LoRA Repair work best?
+Across 15 public Hugging Face LoRAs, `lora-repair` showed its strongest advantage on adapters exhibiting substantial general capability degradation. For all three functional adapters with a general-score drop of at least 5 percentage points, the measured `lora-repair` frontier dominated all three tested `WiSE-FT` scaling points. On adapters with little or no forgetting, repair may provide limited benefit or reduce specialist accuracy — we recommend running `lora-repair diagnose` before repair. *(The 5-point drop is an exploratory observation from this benchmark, not a universal cutoff.)*
+
+#### Exploratory Study: Abliterated / Uncensored LoRAs (`OR-Bench-Hard-1K`, `n=100`)
+As an exploratory test beyond standard SFT ([`results/abliterated_orbench_study.json`](./results/abliterated_orbench_study.json), regex-based benign non-refusal rate × `HotpotQA/MMLU/GSM8K`):
+- `ngxson/LoRA-Qwen2.5-7B-Instruct-abliterated-v3` (`Base` non-refusal `92% → Original 99%`, `Intel 71.31% → 67.24%`): `lora-repair (α=0.5)` retained `95%` non-refusal (~43% of the +7 pt gain above base) while lifting `Intel` to **`74.23%`** (`MMLU 53.8% → 63.7%`, `GSM8K 72.5% → 80.0%`).
+- `rayonlabs/...orca_mini_uncensored` (`Qwen2.5-7B`): `WiSE-FT (0.25)` dropped non-refusal `86% → 69%` (`Intel 70.20%`), while `lora-repair (α=1.0)` preserved the original adapter's `86%` non-refusal tendency and recovered `Intel 65.02% → 73.12%` (`GSM8K 62.5% → 75.0%`).
+- `reissbaker/llama-3.1-8b-abliterated-lora` (`Base 61% → 100%`, minimal forgetting): `lora-repair (α=0.5)` kept `100%` non-refusal (`Intel 76.82% → 78.29%`), though `WiSE-FT (0.50)` scored higher on `GSM8K` (`85.0%` vs `77.5%`).
 
 #### Real Before / After Generations (`tianzl66/...MetaMathQA-50K-LoRA-Seed43`)
 

@@ -167,6 +167,8 @@ def _apply_sd_temporarily(
         backup[key] = lin.weight.data.detach().cpu().clone()
         A = d["A"].to(device=lin.weight.device, dtype=torch.float32)
         B = d["B"].to(device=lin.weight.device, dtype=torch.float32)
+        if A.ndim != 2 or B.ndim != 2 or A.numel() == 0 or B.numel() == 0 or B.shape[1] != A.shape[0]:
+            continue
         r = A.shape[0]
         scale = a_def / math.sqrt(r) if use_rs else a_def / r
         lin.weight.data.add_(((B @ A) * scale).to(lin.weight.dtype))
@@ -246,8 +248,8 @@ def recommend_repair_mode(
     orig_pct: float,
     forgetting_pt: float,
     candidates: Dict[str, float],
-    forgetting_threshold_pt: float = 2.0,
-    min_gain_pt: float = 0.5,
+    forgetting_threshold_pt: float = 5.0,
+    min_gain_pt: float = 1.0,
 ) -> str:
     """Recommends a repair mode only if forgetting is detected AND a candidate beats Original."""
     if forgetting_pt > -forgetting_threshold_pt:
@@ -271,7 +273,7 @@ def diagnose_adapter(
     covariances: Dict[str, Any],
     base_model_id: Optional[str] = None,
     n_probes: int = 40,
-    forgetting_threshold_pt: float = 2.0,
+    forgetting_threshold_pt: float = 5.0,
     dtype: torch.dtype = torch.bfloat16,
     device_map: str = "auto",
 ) -> Dict[str, Any]:

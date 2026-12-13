@@ -142,6 +142,9 @@ def repair_lora_state_dict(
                 n_skipped += 1
                 continue
             fac = factors[mod_to_fac[mk]]
+            if tensor.ndim != 2 or tensor.shape[0] == 0 or tensor.shape[1] != fac["U"].shape[0]:
+                n_skipped += 1
+                continue
             A = tensor.to(device=run_device, dtype=torch.float32)
             old_norm = float(A.norm().item())
             A_new = _repair_A_woodbury(A, fac, alpha)
@@ -174,6 +177,9 @@ def repair_lora_state_dict(
                 continue
 
             cov = covariances[cov_key]
+            if tensor.ndim != 2 or tensor.shape[0] == 0 or tensor.shape[1] != cov.shape[0]:
+                n_skipped += 1
+                continue
             ptr = cov.data_ptr()
             if ptr not in chol_cache:
                 S = cov.to(device=run_device, dtype=torch.float32)

@@ -1,0 +1,1012 @@
+{
+  "eval_sizes": {
+    "hotpot": 60,
+    "mmlu": 80,
+    "gsm8k": 60,
+    "sql": 80,
+    "mnli": 80,
+    "json": 60,
+    "tool": 60
+  },
+  "backbones": {
+    "NousResearch/Meta-Llama-3.1-8B-Instruct": {
+      "hotpot": 0.798611111111111,
+      "mmlu": 0.775,
+      "gen_avg": 0.7868055555555555,
+      "tasks": {
+        "gsm8k": 0.75,
+        "mnli": 0.575,
+        "sql": 0.05
+      }
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "hotpot": 0.7893253968253968,
+      "mmlu": 0.625,
+      "gen_avg": 0.7071626984126984,
+      "tasks": {
+        "gsm8k": 0.65,
+        "json": 1.0,
+        "sql": 0.375,
+        "tool": 1.0
+      }
+    }
+  },
+  "adapters": [
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "tianzl66/Llama-3.1-8B-Instruct-MetaMathQA-50K-LoRA-Seed43",
+      "task": "gsm8k",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.7666666666666667,
+          "hotpot": 0.8098737373737374,
+          "mmlu": 0.625,
+          "gen_avg": 0.7174368686868686,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.75,
+          "hotpot": 0.815429292929293,
+          "mmlu": 0.6875,
+          "gen_avg": 0.7514646464646465,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7125,
+          "gen_avg": 0.7605555555555555,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.7166666666666667,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.85,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7793055555555555,
+          "repair_sec": 0.131
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.1132
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7793055555555555,
+          "repair_sec": 0.1205
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.8,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.1236
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_gsm8k",
+      "task": "gsm8k",
+      "r": 64,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.75,
+          "hotpot": 0.796431623931624,
+          "mmlu": 0.7625,
+          "gen_avg": 0.779465811965812,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.7166666666666667,
+          "hotpot": 0.797542735042735,
+          "mmlu": 0.75,
+          "gen_avg": 0.7737713675213675,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.8666666666666667,
+          "hotpot": 0.797542735042735,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7800213675213674,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.8333333333333334,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.775,
+          "gen_avg": 0.7868055555555555,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.85,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.775,
+          "gen_avg": 0.7868055555555555,
+          "repair_sec": 0.2597
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.8666666666666667,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.775,
+          "gen_avg": 0.7868055555555555,
+          "repair_sec": 0.3019
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.3014
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.7833333333333333,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.775,
+          "gen_avg": 0.7840277777777778,
+          "repair_sec": 0.2952
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "Jongbin-kr/llama3.1-8b-instruct_math_RFT-gold_k10_lora-r16a32_lr1e-4_ep3_n2000",
+      "task": "gsm8k",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.75,
+          "hotpot": 0.7748015873015873,
+          "mmlu": 0.6875,
+          "gen_avg": 0.7311507936507937,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.7333333333333333,
+          "hotpot": 0.7748015873015873,
+          "mmlu": 0.7125,
+          "gen_avg": 0.7436507936507937,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.7833333333333333,
+          "hotpot": 0.7819444444444444,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7597222222222222,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.8,
+          "hotpot": 0.7763888888888888,
+          "mmlu": 0.75,
+          "gen_avg": 0.7631944444444444,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.7833333333333333,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1077
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.7833333333333333,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1034
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.101
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.8333333333333334,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.75,
+          "gen_avg": 0.7715277777777778,
+          "repair_sec": 0.1072
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "CharlesLi/llama_3_gsm8k_cot_true_simple",
+      "task": "gsm8k",
+      "r": 32,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.2,
+          "hotpot": 0.8069444444444446,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7722222222222224,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.2833333333333333,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7694444444444444,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.75,
+          "gen_avg": 0.7756944444444445,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.6666666666666666,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1635
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.7,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1524
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.7666666666666667,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1483
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.8166666666666667,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7777777777777777,
+          "repair_sec": 0.1406
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "junchenfu/code-llama-3-1-8b-text-to-sql",
+      "task": "sql",
+      "r": 256,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.7125,
+          "hotpot": 0.7995370370370369,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7185185185185184,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.7125,
+          "hotpot": 0.7891666666666666,
+          "mmlu": 0.6875,
+          "gen_avg": 0.7383333333333333,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.6625,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7652777777777777,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.5625,
+          "hotpot": 0.7958333333333333,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7666666666666666,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.7125,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 1.0193
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.675,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 1.0295
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.6375,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7743055555555556,
+          "repair_sec": 1.0309
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.625,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7777777777777777,
+          "repair_sec": 3.5093
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "emiliogirard/sql-spider-llama-3.1-8b-lora-dpo",
+      "task": "sql",
+      "r": 32,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.4625,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.4,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.35,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7793055555555555,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.1875,
+          "hotpot": 0.8030555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7827777777777778,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.25,
+          "hotpot": 0.8030555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7827777777777778,
+          "repair_sec": 0.3534
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.225,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7777777777777777,
+          "repair_sec": 0.2356
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.175,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7777777777777777,
+          "repair_sec": 0.203
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.1125,
+          "hotpot": 0.798611111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7805555555555554,
+          "repair_sec": 0.1524
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "SujanKarki/Meta_Llama3.1_8b_instruct_text_to_sql_qlora",
+      "task": "sql",
+      "r": 128,
+      "mods": 4,
+      "methods": {
+        "Original": {
+          "task_score": 0.0375,
+          "hotpot": 0.7766991341991343,
+          "mmlu": 0.5875,
+          "gen_avg": 0.6820995670995671,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.0375,
+          "hotpot": 0.80246632996633,
+          "mmlu": 0.6625,
+          "gen_avg": 0.732483164983165,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.0375,
+          "hotpot": 0.7943181818181818,
+          "mmlu": 0.7,
+          "gen_avg": 0.7471590909090908,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.0125,
+          "hotpot": 0.7930555555555555,
+          "mmlu": 0.775,
+          "gen_avg": 0.7840277777777778,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.0125,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7819444444444443,
+          "repair_sec": 0.307
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.0125,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7819444444444443,
+          "repair_sec": 0.427
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.0125,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.775,
+          "gen_avg": 0.7881944444444444,
+          "repair_sec": 0.4752
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.0125,
+          "hotpot": 0.8013888888888888,
+          "mmlu": 0.775,
+          "gen_avg": 0.7881944444444444,
+          "repair_sec": 4.788
+        }
+      }
+    },
+    {
+      "backbone": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "repo_id": "r-three/lora_baseline_lr3e-4_step400_rank64_glue_mnli",
+      "task": "mnli",
+      "r": 64,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.675,
+          "hotpot": 0.7789682539682539,
+          "mmlu": 0.75,
+          "gen_avg": 0.7644841269841269,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.6375,
+          "hotpot": 0.7808333333333333,
+          "mmlu": 0.775,
+          "gen_avg": 0.7779166666666666,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.6375,
+          "hotpot": 0.8141666666666667,
+          "mmlu": 0.75,
+          "gen_avg": 0.7820833333333334,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.575,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7730555555555556,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.6125,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7375,
+          "gen_avg": 0.7730555555555556,
+          "repair_sec": 0.2497
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.6125,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7793055555555555,
+          "repair_sec": 0.2518
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.5875,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.75,
+          "gen_avg": 0.7793055555555555,
+          "repair_sec": 0.2545
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.5875,
+          "hotpot": 0.8086111111111111,
+          "mmlu": 0.7625,
+          "gen_avg": 0.7855555555555556,
+          "repair_sec": 0.245
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "hemingkx/TokenSkip-Qwen2.5-7B-Instruct-GSM8K",
+      "task": "gsm8k",
+      "r": 8,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.7,
+          "hotpot": 0.7726587301587301,
+          "mmlu": 0.6375,
+          "gen_avg": 0.705079365079365,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.6166666666666667,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7134126984126984,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.5666666666666667,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.6333333333333333,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.55,
+          "hotpot": 0.7782142857142856,
+          "mmlu": 0.6125,
+          "gen_avg": 0.6953571428571428,
+          "repair_sec": 0.1
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.65,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6125,
+          "gen_avg": 0.7009126984126984,
+          "repair_sec": 0.0871
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.6333333333333333,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6125,
+          "gen_avg": 0.7009126984126984,
+          "repair_sec": 0.0877
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.6333333333333333,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.6125,
+          "gen_avg": 0.7036904761904761,
+          "repair_sec": 0.0848
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "vindows/qwen2.5-7b-text-to-sql",
+      "task": "sql",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.0625,
+          "hotpot": 0.7990476190476189,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7182738095238095,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.2625,
+          "hotpot": 0.7865476190476189,
+          "mmlu": 0.65,
+          "gen_avg": 0.7182738095238095,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.3375,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.65,
+          "gen_avg": 0.7224404761904761,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.375,
+          "hotpot": 0.7726587301587301,
+          "mmlu": 0.6125,
+          "gen_avg": 0.692579365079365,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.3375,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7134126984126984,
+          "repair_sec": 0.1062
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.3375,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.088
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.35,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.0893
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.3875,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7134126984126984,
+          "repair_sec": 0.0857
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "BMinal/sql_coder",
+      "task": "sql",
+      "r": 16,
+      "mods": 4,
+      "methods": {
+        "Original": {
+          "task_score": 0.425,
+          "hotpot": 0.7615476190476189,
+          "mmlu": 0.625,
+          "gen_avg": 0.6932738095238095,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.425,
+          "hotpot": 0.7782142857142856,
+          "mmlu": 0.625,
+          "gen_avg": 0.7016071428571429,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.45,
+          "hotpot": 0.7782142857142856,
+          "mmlu": 0.625,
+          "gen_avg": 0.7016071428571429,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.4125,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.4125,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0428
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.4,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0364
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.375,
+          "hotpot": 0.7782142857142856,
+          "mmlu": 0.625,
+          "gen_avg": 0.7016071428571429,
+          "repair_sec": 0.0383
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.3875,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0271
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "Tejveer12/Qwen2.5-7B-Instruct-SQL",
+      "task": "sql",
+      "r": 256,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.7625,
+          "hotpot": 0.8392460317460316,
+          "mmlu": 0.675,
+          "gen_avg": 0.7571230158730158,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.7625,
+          "hotpot": 0.8268975468975468,
+          "mmlu": 0.625,
+          "gen_avg": 0.7259487734487734,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.7625,
+          "hotpot": 0.7753102453102453,
+          "mmlu": 0.6625,
+          "gen_avg": 0.7189051226551226,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.65,
+          "hotpot": 0.7753102453102453,
+          "mmlu": 0.675,
+          "gen_avg": 0.7251551226551227,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.8125,
+          "hotpot": 0.8086435786435786,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7230717893217893,
+          "repair_sec": 0.8926
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.8,
+          "hotpot": 0.8086435786435786,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7230717893217893,
+          "repair_sec": 1.3366
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.7375,
+          "hotpot": 0.7975324675324676,
+          "mmlu": 0.6625,
+          "gen_avg": 0.7300162337662338,
+          "repair_sec": 4.0954
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.725,
+          "hotpot": 0.7919769119769119,
+          "mmlu": 0.6375,
+          "gen_avg": 0.714738455988456,
+          "repair_sec": 2.9012
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "ritam-05/qwen2.5-7b-sql-specialist",
+      "task": "sql",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 0.05,
+          "hotpot": 0.7842460317460317,
+          "mmlu": 0.7125,
+          "gen_avg": 0.7483730158730159,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 0.05,
+          "hotpot": 0.7742460317460317,
+          "mmlu": 0.6875,
+          "gen_avg": 0.7308730158730159,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 0.0625,
+          "hotpot": 0.800436507936508,
+          "mmlu": 0.6375,
+          "gen_avg": 0.718968253968254,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 0.2875,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7134126984126984,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 0.0875,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 1.0561
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 0.15,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.6357
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 0.225,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.4859
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 0.275,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7134126984126984,
+          "repair_sec": 0.1307
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "vishaalsai29/qwen2.5-7b-json-extraction-sft",
+      "task": "json",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 1.0,
+          "hotpot": 0.7809920634920634,
+          "mmlu": 0.625,
+          "gen_avg": 0.7029960317460318,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 1.0,
+          "hotpot": 0.7809920634920634,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7092460317460316,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.1227
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.1346
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.625,
+          "gen_avg": 0.7071626984126984,
+          "repair_sec": 0.1193
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7893253968253968,
+          "mmlu": 0.6125,
+          "gen_avg": 0.7009126984126984,
+          "repair_sec": 0.1074
+        }
+      }
+    },
+    {
+      "backbone": "Qwen/Qwen2.5-7B-Instruct",
+      "repo_id": "akugel/qwen2.5-7b-instruct-toolace-qlora",
+      "task": "tool",
+      "r": 16,
+      "mods": 7,
+      "methods": {
+        "Original": {
+          "task_score": 1.0,
+          "hotpot": 0.8034920634920634,
+          "mmlu": 0.6375,
+          "gen_avg": 0.7204960317460316,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.75": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.50": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0
+        },
+        "WiSE_FT_0.25": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.0
+        },
+        "LORA_REPAIR_a0.5": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.6375,
+          "gen_avg": 0.716190476190476,
+          "repair_sec": 0.0998
+        },
+        "LORA_REPAIR_a1.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.1255
+        },
+        "LORA_REPAIR_a3.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.1058
+        },
+        "LORA_REPAIR_a5.0": {
+          "task_score": 1.0,
+          "hotpot": 0.7948809523809522,
+          "mmlu": 0.625,
+          "gen_avg": 0.7099404761904762,
+          "repair_sec": 0.1286
+        }
+      }
+    }
+  ],
+  "elapsed_sec": 878.898551940918
+}
