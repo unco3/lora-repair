@@ -146,6 +146,52 @@ def test_load_protect_prompts_jsonl_and_txt():
         assert load_prompts_from_file(p_txt) == ["Prompt 1", "Prompt 2"]
 
 
+def test_strict_scorer_no_false_positives():
+    from lora_repair.diagnose import score_prediction
+
+    # Exact mode rejects substring false positives
+    assert score_prediction("128", "28", match_mode="exact") == 0.0
+    assert score_prediction("unpaid", "paid", match_mode="exact") == 0.0
+    assert score_prediction("  28. ", "28", match_mode="exact") == 1.0
+    # Numeric mode extracts final standalone number
+    assert score_prediction("The total is 128", "28", match_mode="numeric") == 0.0
+    assert score_prediction("Step 1: 3*12=36. #### 28", "28", match_mode="numeric") == 1.0
+    # Word mode enforces word boundaries
+    assert score_prediction("Status: unpaid", "paid", match_mode="word") == 0.0
+    assert score_prediction("Status: paid!", "paid", match_mode="word") == 1.0
+
+
+def test_protect_cache_key_hashes_contents_not_path():
+    from lora_repair.cli import _cache_filename
+
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "protect.jsonl"
+        p.write_text('{"prompt": "Math prompt"}\n', encoding="utf-8")
+        key1 = _cache_filename("Qwen/Qwen2.5-7B-Instruct", str(p), 256)
+        p.write_text('{"prompt": "Japanese conversation prompt"}\n', encoding="utf-8")
+        key2 = _cache_filename("Qwen/Qwen2.5-7B-Instruct", str(p), 256)
+        assert key1 != key2, "Editing protect.jsonl contents must invalidate cache key!"
+
+
+def test_diagnose_never_recommends_worse_than_original():
+    from lora_repair.diagnose import recommend_repair_mode
+
+    # Forgetting detected (-10pt), but all repair candidates are worse than original (60.0%)
+    rec = recommend_repair_mode(
+        orig_pct=60.0,
+        forgetting_pt=-10.0,
+        candidates={"light": 58.0, "balanced": 55.0, "strict": 52.0},
+    )
+    assert rec.startswith("identity"), f"Should not recommend degrading repair, got {rec}"
+    # When balanced improves clearly over original, recommend balanced
+    rec2 = recommend_repair_mode(
+        orig_pct=60.0,
+        forgetting_pt=-10.0,
+        candidates={"light": 62.0, "balanced": 68.0, "strict": 68.5},
+    )
+    assert rec2 == "balanced"
+
+
 def test_default_prompts_nonempty():
     assert len(DEFAULT_GENERAL_PROMPTS) >= 24
 
@@ -158,6 +204,9 @@ if __name__ == "__main__":
         test_peft_safetensors_roundtrip,
         test_merge_covsum_and_fuse,
         test_load_protect_prompts_jsonl_and_txt,
+        test_strict_scorer_no_false_positives,
+        test_protect_cache_key_hashes_contents_not_path,
+        test_diagnose_never_recommends_worse_than_original,
         test_default_prompts_nonempty,
     ]:
         fn()

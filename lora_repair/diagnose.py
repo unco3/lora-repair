@@ -184,13 +184,86 @@ def _score_mc(model, tokenizer, probes: List[Dict[str, str]]) -> float:
     return float(np.mean([1.0 if _parse_mc_letter(p) == x["answer"] else 0.0 for p, x in zip(preds, probes)]))
 
 
-def _score_specialist(model, tokenizer, eval_items: List[Dict[str, str]], max_new_tokens: int = 32) -> float:
+def _normalize_exact(s: str) -> str:
+    s = s.strip().lower()
+    s = re.sub(r"[\s]+", " ", s)
+    return s.strip(" .,:;\"'`")
+
+
+def _extract_last_number(s: str) -> str:
+    m = re.search(r"####\s*(-?[\d,]+(?:\.\d+)?)", s)
+    if m:
+        return m.group(1).replace(",", "")
+    nums = re.findall(r"(?<![A-Za-z0-9_])-?\d+(?:,\d{3})*(?:\.\d+)?(?![A-Za-z0-9_])", s)
+    return nums[-1].replace(",", "") if nums else ""
+
+
+def score_prediction(pred: str, gold: str, match_mode: str = "exact") -> float:
+    """
+    Strict specialist evaluation scorer (avoids false-positive substring matches like '28' in '128'
+    or 'paid' in 'unpaid').
+      - `exact`:   normalized full-string exact match (default)
+      - `numeric`: extracts `#### <num>` or final standalone number and compares exact numeric equality
+      - `word`:    standalone word-boundary regex match
+    """
+    if match_mode == "exact":
+        return 1.0 if _normalize_exact(pred) == _normalize_exact(gold) else 0.0
+    elif match_mode == "numeric":
+        p_num = _extract_last_number(pred)
+        g_num = _extract_last_number(gold)
+        if not p_num or not g_num:
+            return 0.0
+        try:
+            return 1.0 if abs(float(p_num) - float(g_num)) < 1e-6 else 0.0
+        except ValueError:
+            return 1.0 if p_num == g_num else 0.0
+    elif match_mode == "word":
+        pat = rf"(?<![A-Za-z0-9_]){re.escape(gold.strip())}(?![A-Za-z0-9_])"
+        return 1.0 if re.search(pat, pred, flags=re.IGNORECASE) else 0.0
+    else:
+        raise ValueError(f"Unknown match_mode '{match_mode}'. Choose from 'exact', 'numeric', 'word'.")
+
+
+def _score_specialist(
+    model,
+    tokenizer,
+    eval_items: List[Dict[str, str]],
+    max_new_tokens: int = 32,
+    match_mode: str = "exact",
+    score_fn=None,
+) -> float:
     preds = _batch_generate(model, tokenizer, [x["prompt"] for x in eval_items], max_new_tokens=max_new_tokens, batch_size=8)
-    ok = 0
+    scores = []
     for pred, ex in zip(preds, eval_items):
-        if ex["answer"].lower() in pred.lower():
-            ok += 1
-    return ok / max(1, len(eval_items))
+        if score_fn is not None:
+            scores.append(float(score_fn(pred, ex["answer"])))
+        else:
+            scores.append(score_prediction(pred, ex["answer"], match_mode=match_mode))
+    return float(np.mean(scores)) if scores else 0.0
+
+
+def recommend_repair_mode(
+    orig_pct: float,
+    forgetting_pt: float,
+    candidates: Dict[str, float],
+    forgetting_threshold_pt: float = 2.0,
+    min_gain_pt: float = 0.5,
+) -> str:
+    """Recommends a repair mode only if forgetting is detected AND a candidate beats Original."""
+    if forgetting_pt > -forgetting_threshold_pt:
+        return "identity (no repair needed)"
+    best_score = max(candidates.values()) if candidates else orig_pct
+    if best_score < orig_pct + min_gain_pt:
+        return "identity (no candidate improved over original)"
+    if candidates.get("strict", -1e9) >= max(orig_pct + min_gain_pt, candidates.get("balanced", -1e9) + 2.0):
+        return "strict"
+    if candidates.get("balanced", -1e9) >= max(orig_pct + min_gain_pt, candidates.get("light", -1e9) + 1.0):
+        return "balanced"
+    if candidates.get("light", -1e9) >= orig_pct + min_gain_pt:
+        return "light"
+    # Fallback to whichever single candidate actually beat original
+    best_mode = max(candidates, key=lambda k: candidates[k])
+    return best_mode if candidates[best_mode] >= orig_pct + min_gain_pt else "identity (no candidate improved over original)"
 
 
 def diagnose_adapter(
@@ -233,16 +306,13 @@ def diagnose_adapter(
         candidates[mode_name] = round(_score_mc(model, tokenizer, probes) * 100.0, 2)
         _restore_backup(mod_map, b)
 
-    if forgetting_pt > -forgetting_threshold_pt:
-        recommended = "identity (no repair needed)"
-    else:
-        # Prefer balanced unless strict yields a meaningful >=2 pt additional recovery
-        if candidates["strict"] >= candidates["balanced"] + 2.0:
-            recommended = "strict"
-        elif candidates["balanced"] >= candidates["light"] + 1.0:
-            recommended = "balanced"
-        else:
-            recommended = "light"
+    orig_pct = round(orig_score * 100.0, 2)
+    recommended = recommend_repair_mode(
+        orig_pct=orig_pct,
+        forgetting_pt=forgetting_pt,
+        candidates=candidates,
+        forgetting_threshold_pt=forgetting_threshold_pt,
+    )
 
     return {
         "adapter": str(adapter_dir),
@@ -263,6 +333,8 @@ def optimize_alpha(
     eval_data_path: str | Path,
     base_model_id: Optional[str] = None,
     min_retention: float = 0.98,
+    match_mode: str = "exact",
+    score_fn=None,
     alpha_grid: Sequence[float] = (0.0, 0.1, 0.3, 0.5, 1.0, 2.0, 3.0, 5.0),
     n_probes: int = 40,
     max_new_tokens: int = 32,
@@ -290,7 +362,7 @@ def optimize_alpha(
 
     orig_sd, _, _ = load_adapter_weights(src)
     orig_b = _apply_sd_temporarily(mod_map, orig_sd, cfg)
-    orig_spec = _score_specialist(model, tokenizer, eval_items, max_new_tokens=max_new_tokens)
+    orig_spec = _score_specialist(model, tokenizer, eval_items, max_new_tokens=max_new_tokens, match_mode=match_mode, score_fn=score_fn)
     orig_gen = _score_mc(model, tokenizer, probes)
     _restore_backup(mod_map, orig_b)
 
@@ -302,7 +374,7 @@ def optimize_alpha(
     for a in alpha_grid:
         rep_sd, _ = repair_lora_state_dict(orig_sd, covariances, alpha=float(a))
         b = _apply_sd_temporarily(mod_map, rep_sd, cfg)
-        spec = _score_specialist(model, tokenizer, eval_items, max_new_tokens=max_new_tokens)
+        spec = _score_specialist(model, tokenizer, eval_items, max_new_tokens=max_new_tokens, match_mode=match_mode, score_fn=score_fn)
         gen = _score_mc(model, tokenizer, probes)
         _restore_backup(mod_map, b)
         feasible = spec >= min_spec_target - 1e-9

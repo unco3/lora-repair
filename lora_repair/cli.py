@@ -52,7 +52,9 @@ def _cache_filename(base_model_id: str, protect_file: Optional[str], woodbury_ra
     slug = canonical_id.replace("/", "__")
     tag = f"wb{woodbury_rank}" if woodbury_rank else "full"
     if protect_file:
-        h = hashlib.sha256(str(Path(protect_file).resolve()).encode("utf-8")).hexdigest()[:8]
+        # Hash file CONTENTS (not file path!) so editing protect.jsonl never reuses a stale cache
+        content_bytes = Path(protect_file).read_bytes()
+        h = hashlib.sha256(content_bytes).hexdigest()[:12]
         tag += f"_prot_{h}"
     return f"{slug}_{tag}.pt"
 
@@ -241,6 +243,7 @@ def _cmd_optimize(args: argparse.Namespace) -> None:
         eval_data_path=args.eval_data,
         base_model_id=args.base_model or base_id,
         min_retention=args.min_retention,
+        match_mode=args.match_mode,
         n_probes=args.n_probes,
     )
     print(json.dumps(res, indent=2))
@@ -326,6 +329,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     p_opt.add_argument("--base-model", default=None)
     p_opt.add_argument("--protect", default=None)
     p_opt.add_argument("--min-retention", type=float, default=0.98)
+    p_opt.add_argument("--match-mode", default="exact", choices=("exact", "numeric", "word"))
     p_opt.add_argument("--n-probes", type=int, default=40)
     p_opt.add_argument("--woodbury-rank", type=int, default=256)
     p_opt.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float16", "float32"))

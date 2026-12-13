@@ -83,13 +83,14 @@ lora-repair diagnose \
   --adapter ./my-lora
 ```
 
-### 3. Optimize `alpha` With a Specialist Retention Guarantee
-Automatically search `alpha` to maximize general recovery while keeping your specialist metric `>= 98%` of original:
+### 3. Optimize `alpha` on Your Specialist Eval Set
+Automatically search `alpha` to maximize general recovery while keeping your score on `--eval-data` `>= 98%` of original (supports `--match-mode exact|numeric|word`, or custom `score_fn` in Python):
 
 ```bash
 lora-repair optimize \
   --adapter ./my-lora \
   --eval-data ./specialist_eval.jsonl \
+  --match-mode exact \
   --min-retention 0.98 \
   --output ./my-lora-opt
 ```
