@@ -130,7 +130,7 @@ lora-repair repair \
 
 ### 5. Data-Free Multi-LoRA Merging (`joint` / `covsum` / `cov-isoc` / `fuse`)
 * `--method joint` *(recommended)*: Closed-form global rank-$r$ minimizer $X^* = [M C^{-1/2}]_r C^{-1/2}$ of $\|X - M\|_F^2 + \alpha\,\mathrm{tr}(X\tilde{\Sigma}X^\top)$.
-* `--method covsum` *(default, backward-compatible)*: Repair-then-Compress $[M C^{-1}]_r$ (within `<=0.008%` excess objective of `joint` under Woodbury caches).
+* `--method covsum` *(default, backward-compatible)*: Repair-then-Compress $[M C^{-1}]_r$ (within `<=0.008%` excess objective of `joint` under Woodbury caches in our evaluated benchmarks).
 * `--method cov-isoc`: Covariance filtering + Iso-C singular-value flattening $\mathrm{Polar}_r(M C^{-1})$ (strong candidate for heterogeneous-rank/scale public LoRAs).
 * `--method fuse` *(backward-compatible)*: Covariance filtering + per-adapter TSV orthogonalization.
 

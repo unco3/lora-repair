@@ -234,6 +234,67 @@ def test_merge_joint_global_optimality_and_cov_isoc():
     assert float((sv.max() - sv.min()).item()) < 1e-4, f"cov-isoc singular values should be equalized, got {sv}"
 
 
+def test_merge_rejects_mismatched_weights_length():
+    torch.manual_seed(0)
+    d_out, d_in, r = 16, 16, 2
+    covs = {"model.layers.0.self_attn.q_proj": torch.eye(d_in)}
+    adp = (
+        {
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight": torch.randn(r, d_in),
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight": torch.randn(d_out, r),
+        },
+        {"r": r, "lora_alpha": r},
+    )
+    raised = False
+    try:
+        merge_lora_state_dicts([adp, adp, adp], covs, alpha=1.0, method="joint", weights=[1.0, 1.0], device="cpu")
+    except ValueError:
+        raised = True
+    assert raised, "merge_lora_state_dicts must raise ValueError when len(weights) != len(adapters)"
+
+
+def test_merge_rejects_unmatched_covariance_cache():
+    torch.manual_seed(1)
+    d_out, d_in, r = 16, 16, 2
+    adp = (
+        {
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight": torch.randn(r, d_in),
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight": torch.randn(d_out, r),
+        },
+        {"r": r, "lora_alpha": r},
+    )
+    for meth in ("joint", "covsum", "cov-isoc", "fuse"):
+        raised = False
+        try:
+            merge_lora_state_dicts([adp, adp], {}, alpha=1.0, method=meth, device="cpu")
+        except ValueError:
+            raised = True
+        assert raised, f"{meth} must raise ValueError on 0% covariance cache match when alpha > 0"
+        # alpha=0.0 must still succeed with empty cache
+        _, _, st = merge_lora_state_dicts([adp, adp], {}, alpha=0.0, method=meth, device="cpu")
+        assert st["alpha"] == 0.0
+
+
+def test_cov_isoc_does_not_amplify_zero_singular_directions():
+    torch.manual_seed(2)
+    d_out, d_in = 16, 16
+    # Strictly rank-1 LoRA duplicated twice, merged at out_rank=2
+    u = torch.randn(d_out, 1)
+    v = torch.randn(1, d_in)
+    adp = (
+        {
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight": torch.cat([v, torch.zeros_like(v)], dim=0),
+            "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight": torch.cat([u, torch.zeros_like(u)], dim=1),
+        },
+        {"r": 2, "lora_alpha": 2},
+    )
+    covs = {"model.layers.0.self_attn.q_proj": torch.eye(d_in)}
+    sd_ic, _, _ = merge_lora_state_dicts([adp, adp], covs, alpha=1.0, method="cov-isoc", out_rank=2, device="cpu")
+    X = sd_ic["base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight"] @ sd_ic["base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight"]
+    sv = torch.linalg.svdvals(X)
+    assert float(sv[0].item()) > 1.0 and float(sv[1].item()) < 1e-4, f"Second singular value must stay ~0, got {sv[:2]}"
+
+
 if __name__ == "__main__":
     for fn in [
         test_alpha_zero_is_exact_identity,
@@ -247,6 +308,9 @@ if __name__ == "__main__":
         test_diagnose_never_recommends_worse_than_original,
         test_default_prompts_nonempty,
         test_merge_joint_global_optimality_and_cov_isoc,
+        test_merge_rejects_mismatched_weights_length,
+        test_merge_rejects_unmatched_covariance_cache,
+        test_cov_isoc_does_not_amplify_zero_singular_directions,
     ]:
         fn()
         print(f"PASS: {fn.__name__}")
